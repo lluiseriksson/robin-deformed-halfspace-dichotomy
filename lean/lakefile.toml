@@ -1,0 +1,10 @@
+name = "robin_halfspace_dichotomy"
+version = "0.1.0"
+defaultTargets = ["RobinHalfSpaceDichotomy", "AuditAxioms"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "RobinHalfSpaceDichotomy"
+
+[[lean_lib]]
+name = "AuditAxioms"

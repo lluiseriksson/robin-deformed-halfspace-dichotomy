@@ -1,0 +1,976 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Rp}{\mathbb{R}^n_+}
+\newcommand{\ess}{\mathrm{ess}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\eff}{\mathrm{eff}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\dist}{\operatorname{dist}}
+
+\title{Sharp Dimensional Dichotomy and Exact Critical Coupling for Negative Robin Eigenvalues on Locally Deformed Half-Spaces}
+\author{Lluis Eriksson}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We completely resolve Problem~1.4 of the 2017 American Institute of Mathematics (AIM) Problem List on \emph{Shape Optimization with Surface Interactions} (posed by V.~Lotoreichik), which asks whether the Robin Laplacian $-\Delta_\alpha^\Omega$ with negative boundary parameter $\alpha = -\beta < 0$ on a locally deformed half-space $\Omega \subset \R^n$ always admits discrete eigenvalues strictly below the essential spectrum threshold $-\alpha^2$. We establish a sharp dimensional phase transition between $n \in \{2,3\}$ and $n \ge 4$. First, we prove that $\sigma_{\ess}(-\Delta_{-\beta}^\Omega) = [-\beta^2,\infty)$ for every locally deformed Lipschitz half-space $\Omega \subset \R^n$ in all dimensions $n \ge 2$ and every $\beta > 0$. Second, via an exact normal-tilt divergence identity, we resolve the problem affirmatively in dimensions $n = 2$ and $n = 3$ for every nontrivial Lipschitz local deformation (removing both smoothness and graph assumptions) and every $\beta > 0$, with explicit quantitative binding bounds. Third, we refute the conjecture in every dimension $n \ge 4$: combining exact gauge-factorized flattening, a sharp one-dimensional orthogonal-complement trace inequality, an exact pointwise Schur-complement elimination valid for all slopes $|\nabla' f| < 2\sqrt{2}$, and the sharp $(n-1)$-dimensional Hardy and Sobolev inequalities, we derive explicit absence thresholds $\beta_0(f,n) > 0$ below which $\sigma_{\disc}(-\Delta_{-\beta}^{\Omega_f}) = \emptyset$. In particular, for every $n \ge 4$ and every $\alpha = -\beta < 0$, the explicit $C^{2,1}$ locally deformed half-spaces $\Omega_{n,\beta}^\pm = \{x_n > \pm \frac{1}{4\beta}(1 - \beta^2 |x'|^2)_+^3\}$ satisfy $\sigma(-\Delta_\alpha^{\Omega_{n,\beta}^\pm}) = [-\alpha^2,\infty)$ with no discrete spectrum. Fourth, we give a self-contained proof of strong-coupling existence in all dimensions $n \ge 4$ for every nontrivial $C^2$ compactly supported graph (and every Lipschitz outward protrusion). Fifth, for weak $C^2$ deformations $\Omega_\varepsilon = \{x_n > \varepsilon \varphi(x')\}$ in any dimension $n \ge 4$, we determine the exact critical coupling asymptotics $\lim_{\varepsilon \to 0^+} \varepsilon \beta_-(\Omega_\varepsilon) = \lim_{\varepsilon \to 0^+} \varepsilon \beta_+(\Omega_\varepsilon) = \kappa_*(\varphi)$, where $\kappa_*(\varphi)$ is the principal Birman-Schwinger threshold of $-\Delta' - \kappa (\Delta' \varphi)$ on $\R^{n-1}$, and exhibit exact closed-form radial benchmarks demonstrating strict outward versus inward binding asymmetry. Finally, we prove a general eigenvalue-count lower bound in terms of an effective $(n-1)$-dimensional weighted Schr\"odinger operator.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+Let $n \ge 2$ and write $x = (x', x_n) \in \R^{n-1} \times \R$, with the flat upper half-space denoted by $\Rp := \{x \in \R^n : x_n > 0\}$. A fundamental phenomenon in spectral geometry with attractive surface interactions is the emergence of curvature-induced or geometry-induced discrete eigenvalues below the bottom of the essential spectrum. On the flat half-space $\Rp$, the Robin Laplacian $-\Delta_\alpha^{\Rp}$ with negative boundary parameter $\alpha = -\beta < 0$ ($\beta > 0$), corresponding formally to $-\Delta u = \lambda u$ in $\Rp$ and $\partial_\nu u + \alpha u = 0$ (that is, $\partial_\nu u = \beta u$) on $\partial\Rp$ where $\nu$ is the outward unit normal, separates variables into the one-dimensional half-line Robin operator and the transverse Laplacian $-\Delta_{x'}$ on $\R^{n-1}$. Because the half-line Robin operator has a unique bound state $\phi_\beta(x_n) = \sqrt{2\beta}\,e^{-\beta x_n}$ at energy $-\beta^2$ and continuous spectrum $[0,\infty)$, one obtains $\sigma(-\Delta_{-\beta}^{\Rp}) = \sigma_{\ess}(-\Delta_{-\beta}^{\Rp}) = [-\beta^2,\infty)$ with empty discrete spectrum.
+
+When the boundary of $\Rp$ is locally deformed inside a bounded region, it is natural to ask whether geometric deviation from flatness always creates discrete eigenvalues below $-\beta^2$. In dimension $n = 2$, Exner and Minakov~\cite{ExnerMinakov2014} showed that every smooth nontrivial local deformation of a half-plane produces a nonempty discrete spectrum below $-\beta^2$ for all $\beta > 0$, and derived strong-coupling curvature asymptotics. In general dimensions $n \ge 2$, Pankrashkin and Popoff~\cite{PankrashkinPopoff2015,PankrashkinPopoff2016} established strong-coupling asymptotics as $\beta \to +\infty$ controlled by the maximum inward mean curvature $H_{\max}$ of the boundary. Motivated by these results, V.~Lotoreichik posed the following open problem at the 2017 AIM Workshop on \emph{Shape Optimization with Surface Interactions}~\cite{AIMShapeSurface2017}:
+
+\medskip
+\noindent\textbf{AIM Problem 1.4 (\texttt{shapesurface}, V.~Lotoreichik, 2017).}
+\emph{Consider the Robin Laplacian with a negative boundary parameter $\alpha < 0$ on a locally perturbed half-space (its boundary is a hyperplane away from a bounded region). The essential spectrum of this operator is expected to be $[-\alpha^2, \infty)$. Prove or disprove that there are always negative eigenvalues below $-\alpha^2$.}
+\medskip
+
+In the present paper we resolve AIM Problem~1.4 completely across all dimensions $n \ge 2$. The answer exhibits a sharp dimensional phase transition between $n \in \{2,3\}$ (affirmative for every nontrivial Lipschitz deformation and every $\alpha < 0$) and $n \ge 4$ (negative for every $\alpha < 0$, with an exact critical coupling transition from absence at weak coupling to existence at strong coupling governed by the $(n-1)$-dimensional Hardy-Sobolev-Birman-Schwinger theory).
+
+\begin{definition}[Locally deformed Lipschitz half-space]
+An open connected set $\Omega \subset \R^n$ ($n \ge 2$) is called a \emph{locally deformed Lipschitz half-space} if $\Omega$ has Lipschitz boundary $\partial\Omega$ (each boundary point admits a neighborhood in which, after a rigid motion, $\Omega$ is the epigraph of a Lipschitz function) and there exists $R_0 > 0$ such that
+\begin{equation}\label{eq:local_def}
+  \Omega \setminus \overline{B_{R_0}} = \Rp \setminus \overline{B_{R_0}},
+\end{equation}
+where $B_{R_0} = \{x \in \R^n : |x| < R_0\}$. We call $\Omega$ \emph{nontrivial} if $\Omega \ne \Rp$. When $\Omega$ is the epigraph of a compactly supported Lipschitz function $f \in W^{1,\infty}_c(\R^{n-1})$, we write
+\begin{equation}\label{eq:graph_domain}
+  \Omega_f := \{(x',x_n) \in \R^{n-1} \times \R : x_n > f(x')\}.
+\end{equation}
+\end{definition}
+
+For any locally deformed Lipschitz half-space $\Omega \subset \R^n$ and any $\beta = -\alpha > 0$, we define the symmetric quadratic form
+\begin{equation}\label{eq:robin_form}
+  Q_{-\beta}^\Omega[u] := \int_\Omega |\nabla u|^2 \, dx - \beta \int_{\partial\Omega} |u|^2 \, d\sigma,
+  \qquad \operatorname{dom}(Q_{-\beta}^\Omega) := H^1(\Omega),
+\end{equation}
+where $d\sigma$ denotes $(n-1)$-dimensional Hausdorff measure $\mathcal{H}^{n-1}$ on $\partial\Omega$ and the boundary integral is understood via the bounded Sobolev trace operator $\gamma : H^1(\Omega) \to L^2(\partial\Omega)$. As verified in Section~\ref{sec:ess}, $Q_{-\beta}^\Omega$ is closed and lower semibounded on $L^2(\Omega)$, hence uniquely defines a self-adjoint operator $-\Delta_{-\beta}^\Omega$ by Kato's first representation theorem~\cite{Kato1995}.
+
+Our first theorem confirms the essential spectrum expectation stated in AIM Problem~1.4 in complete generality.
+
+\begin{theorem}[Essential spectrum stability in all dimensions]\label{thm:ess}
+For every $n \ge 2$, every locally deformed Lipschitz half-space $\Omega \subset \R^n$, and every $\beta > 0$,
+\begin{equation}\label{eq:ess_spec}
+  \sigma_{\ess}(-\Delta_{-\beta}^\Omega) = [-\beta^2, \infty).
+\end{equation}
+\end{theorem}
+
+Our second theorem resolves AIM Problem~1.4 affirmatively in dimensions $n = 2$ and $n = 3$ without any smoothness or graph hypothesis, via an exact geometric identity involving the \emph{normal-tilt functional}
+\begin{equation}\label{eq:normal_tilt}
+  I_\beta(\Omega) := \int_{\partial\Omega} e^{-2\beta x_n}\bigl(1 + \nu_n(x)\bigr)\, d\sigma(x)
+  = \frac{1}{2} \int_{\partial\Omega} e^{-2\beta x_n} |\nu(x) + e_n|^2 \, d\sigma(x),
+\end{equation}
+where $\nu = (\nu', \nu_n)$ is the outward unit normal to $\partial\Omega$ and $e_n = (0,\dots,0,1)$. We also denote $V_\beta(\Omega) := \int_{\Omega \cap \{|x'| \le R_0\}} e^{-2\beta x_n}\, dx < \infty$.
+
+\begin{theorem}[Normal-tilt divergence identity and affirmative resolution in $n \in \{2,3\}$]\label{thm:n23}
+Let $n \ge 2$, let $\Omega \subset \R^n$ be a locally deformed Lipschitz half-space satisfying \eqref{eq:local_def}, and let $\beta > 0$.
+\begin{enumerate}[label=(\alph*)]
+\item For every $\chi \in H^1(\R^{n-1}; \R)$ satisfying $\chi(x') = 1$ for a.e.\ $|x'| \le R_0$, the function $u(x', x_n) := \chi(x') e^{-\beta x_n}$ belongs to $H^1(\Omega)$ and satisfies the exact identity
+\begin{equation}\label{eq:div_id}
+  Q_{-\beta}^\Omega[\chi e^{-\beta x_n}] + \beta^2 \|\chi e^{-\beta x_n}\|_{L^2(\Omega)}^2
+  = \frac{1}{2\beta} \int_{\R^{n-1}} |\nabla' \chi(x')|^2 \, dx' - \beta\, I_\beta(\Omega).
+\end{equation}
+Moreover, $I_\beta(\Omega) > 0$ if and only if $\Omega$ is nontrivial ($\Omega \ne \Rp$).
+\item If $n \in \{2,3\}$ and $\Omega$ is nontrivial, then for every $\beta > 0$ we have $\inf \sigma(-\Delta_{-\beta}^\Omega) < -\beta^2$; consequently, $-\Delta_{-\beta}^\Omega$ possesses at least one discrete eigenvalue $\lambda_1(-\Delta_{-\beta}^\Omega) < -\beta^2$.
+\item Explicitly, the lowest eigenvalue satisfies the quantitative binding bounds
+\begin{equation}\label{eq:n2_bound}
+  \lambda_1(-\Delta_{-\beta}^\Omega) \le -\beta^2 - \frac{\beta^4 I_\beta(\Omega)^2}{1 + 2\beta^3 V_\beta(\Omega) I_\beta(\Omega)}
+  \qquad (n = 2),
+\end{equation}
+and, for every $L > \pi / (\beta^2 I_\beta(\Omega))$,
+\begin{equation}\label{eq:n3_bound_gen}
+  \lambda_1(-\Delta_{-\beta}^\Omega) \le -\beta^2
+  - \frac{\beta I_\beta(\Omega) - \frac{\pi}{\beta L}}{V_\beta(\Omega) + \frac{\pi R_0^2}{4\beta L^2} e^{2L}}
+  \qquad (n = 3).
+\end{equation}
+In particular, setting $L = 2\pi / (\beta^2 I_\beta(\Omega))$ yields
+\begin{equation}\label{eq:n3_bound}
+  \lambda_1(-\Delta_{-\beta}^\Omega) \le -\beta^2
+  - \frac{\beta I_\beta(\Omega)}{2 V_\beta(\Omega) + \frac{\beta^3 R_0^2 I_\beta(\Omega)^2}{8\pi}\exp\!\left(\frac{4\pi}{\beta^2 I_\beta(\Omega)}\right)}
+  \qquad (n = 3).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Note that in $n = 2$, as $I_\beta(\Omega) \to 0^+$, the bound \eqref{eq:n2_bound} behaves as $-\beta^2 - \beta^4 I_\beta(\Omega)^2(1 + o(1))$, matching the exact sharp constant $1$ of the one-dimensional shallow-well formula $-\frac{1}{4}(\int V)^2$ for the effective potential $V \approx 2\beta^2(\sqrt{1+(f')^2}-1)$ with $\int V \approx 2\beta^2 I_\beta$.
+
+Our third theorem refutes AIM Problem~1.4 in every dimension $n \ge 4$. For $r \ge 1$, define
+\begin{equation}\label{eq:K_def}
+  K(r) := r^2 - \frac{r - 1}{2} = \left(r - \frac{1}{4}\right)^2 + \frac{7}{16} \ge 1.
+\end{equation}
+For $f \in W^{1,\infty}_c(\R^{n-1})$, let $M := \|\nabla' f\|_{L^\infty(\R^{n-1})}$, $R_M := \sqrt{1 + M^2}$, $K_M := K(R_M)$, and $\osc(f) := \operatorname{ess\,sup} f - \operatorname{ess\,inf} f$. For $d = n - 1 \ge 3$, let
+\begin{equation}\label{eq:sobolev_const}
+  S_{n-1} := \pi (n-1)(n-3)\left(\frac{\Gamma\bigl(\frac{n-1}{2}\bigr)}{\Gamma(n-1)}\right)^{\frac{2}{n-1}}
+\end{equation}
+be the sharp Aubin-Talenti Sobolev constant~\cite{Aubin1976,Talenti1976} for $\|\nabla' w\|_{L^2(\R^{n-1})}^2 \ge S_{n-1}\|w\|_{L^{2^*}(\R^{n-1})}^2$ with $2^* = 2(n-1)/(n-3)$.
+
+\begin{theorem}[Definitive refutation in all dimensions $n \ge 4$]\label{thm:n4_refute}
+Let $n \ge 4$, let $f \in W^{1,\infty}_c(\R^{n-1})$ satisfy $M = \|\nabla' f\|_{L^\infty} < 2\sqrt{2}$ (equivalently $R_M = \sqrt{1+M^2} < 3$), and let $\beta > 0$. Set $s(y') := \sqrt{1 + |\nabla' f(y')|^2} - 1$. If either the Hardy condition
+\begin{equation}\label{eq:hardy_crit}
+  \frac{32 K_M}{(3 - R_M)^2}\,\beta^2\, e^{2\beta \osc(f)}
+  \operatorname*{ess\,sup}_{y' \in \R^{n-1}} \Bigl(|y'|^2 s(y')\Bigr) \le \frac{(n - 3)^2}{4},
+\end{equation}
+or the translation-invariant Sobolev condition
+\begin{equation}\label{eq:sobolev_crit}
+  \frac{32 K_M}{(3 - R_M)^2}\,\beta^2\, e^{2\beta \osc(f)}
+  \|s\|_{L^{(n-1)/2}(\R^{n-1})} \le S_{n-1},
+\end{equation}
+holds, then
+\begin{equation}\label{eq:form_nonneg}
+  Q_{-\beta}^{\Omega_f}[u] \ge -\beta^2 \|u\|_{L^2(\Omega_f)}^2 \qquad \forall\, u \in H^1(\Omega_f),
+\end{equation}
+and consequently $\sigma(-\Delta_{-\beta}^{\Omega_f}) = [-\beta^2,\infty)$ with $\sigma_{\disc}(-\Delta_{-\beta}^{\Omega_f}) = \emptyset$. In particular, for every $n \ge 4$ and every nontrivial $f \in W^{1,\infty}_c(\R^{n-1})$ with $\|\nabla' f\|_{L^\infty} < 2\sqrt{2}$, there exists an explicit threshold $\beta_0(f,n) > 0$ such that $-\Delta_{-\beta}^{\Omega_f}$ has no eigenvalues below $-\beta^2$ for all $\beta \in (0, \beta_0(f,n)]$.
+\end{theorem}
+
+Specializing Theorem~\ref{thm:n4_refute} to a concrete radial $C^{2,1}$ profile yields a universal explicit counterexample to AIM Problem~1.4 in every dimension $n \ge 4$ and for every negative Robin parameter $\alpha < 0$.
+
+\begin{corollary}[Universal explicit $C^{2,1}$ counterexample in all dimensions $n \ge 4$]\label{cor:universal_ce}
+Let $\varphi_3(x') := (1 - |x'|^2)_+^3 \in C_c^{2,1}(\R^{n-1})$. For every integer $n \ge 4$ and every $\alpha = -\beta < 0$ ($\beta > 0$), both the outward bump $\Omega_{n,\beta}^-$ and the inward indentation $\Omega_{n,\beta}^+$ defined by
+\begin{equation}\label{eq:universal_ce}
+  \Omega_{n,\beta}^\pm := \left\{(x', x_n) \in \R^{n-1} \times \R : x_n > \pm \frac{1}{4\beta}\bigl(1 - \beta^2 |x'|^2\bigr)_+^3\right\}
+\end{equation}
+are nontrivial $C^{2,1}$ locally deformed half-spaces satisfying $\sigma(-\Delta_\alpha^{\Omega_{n,\beta}^\pm}) = [-\alpha^2, \infty)$ and $\sigma_{\disc}(-\Delta_\alpha^{\Omega_{n,\beta}^\pm}) = \emptyset$.
+\end{corollary}
+
+In dimensions $n \ge 4$, although weak coupling fails to produce bound states, strong coupling always restores them. We provide a completely self-contained proof (without relying on semiclassical black boxes) for both outward Lipschitz protrusions and arbitrary nontrivial $C^2$ compactly supported graphs, including purely inward indentations $f \ge 0$.
+
+\begin{theorem}[Strong-coupling existence in all dimensions $n \ge 4$]\label{thm:strong}
+Let $n \ge 4$.
+\begin{enumerate}[label=(\alph*)]
+\item Let $\Omega \subset \R^n$ be a locally deformed Lipschitz half-space such that $\mathcal{H}^{n-1}(\{x \in \partial\Omega : x_n < 0,\, \nu_n(x) > -1\}) > 0$. Then there exists $\beta_1(\Omega) < \infty$ such that $\sigma_{\disc}(-\Delta_{-\beta}^\Omega) \ne \emptyset$ for all $\beta \ge \beta_1(\Omega)$.
+\item Let $f \in C_c^2(\R^{n-1}) \setminus \{0\}$. Then $\partial\Omega_f$ admits a point $p_0 = (x_0', f(x_0'))$ of strictly positive inward mean curvature $H(p_0) > 0$, and there exists $\beta_1(\Omega_f) < \infty$ such that $\sigma_{\disc}(-\Delta_{-\beta}^{\Omega_f}) \ne \emptyset$ for all $\beta \ge \beta_1(\Omega_f)$.
+\end{enumerate}
+\end{theorem}
+
+Combining Theorems~\ref{thm:n4_refute} and \ref{thm:strong}, for every nontrivial $f \in C_c^2(\R^{n-1})$ with $\|\nabla' f\|_{L^\infty} < 2\sqrt{2}$ in dimension $n \ge 4$, the lower absence threshold and upper existence threshold
+\begin{align}
+  \beta_-(\Omega_f) &:= \sup\bigl\{\beta > 0 : \sigma_{\disc}(-\Delta_{-\gamma}^{\Omega_f}) = \emptyset \text{ for all } \gamma \in (0,\beta]\bigr\}, \label{eq:beta_minus}\\
+  \beta_+(\Omega_f) &:= \inf\bigl\{\beta > 0 : \sigma_{\disc}(-\Delta_{-\gamma}^{\Omega_f}) \ne \emptyset \text{ for all } \gamma \ge \beta\bigr\} \label{eq:beta_plus}
+\end{align}
+satisfy $0 < \beta_-(\Omega_f) \le \beta_+(\Omega_f) < \infty$. Our fifth theorem identifies their exact universal weak-deformation asymptotic limit without assuming monotonicity of the discrete spectrum in $\beta$.
+
+\begin{theorem}[Exact weak-deformation critical coupling law in all $n \ge 4$]\label{thm:critical}
+Let $n \ge 4$ and let $\varphi \in C_c^2(\R^{n-1}) \setminus \{0\}$. Set $\Omega_\varepsilon := \{x_n > \varepsilon \varphi(x')\}$ for $\varepsilon > 0$. Define the principal Birman-Schwinger threshold
+\begin{equation}\label{eq:kappa_star}
+  \kappa_*(\varphi) := \left(\sup_{0 \ne w \in \dot{H}^1(\R^{n-1})} \frac{\int_{\R^{n-1}} (\Delta' \varphi(x')) |w(x')|^2 \, dx'}{\int_{\R^{n-1}} |\nabla' w(x')|^2 \, dx'}\right)^{-1}.
+\end{equation}
+Then $\kappa_*(\varphi) \in (0,\infty)$, and both critical thresholds satisfy the exact asymptotic law
+\begin{equation}\label{eq:crit_law}
+  \lim_{\varepsilon \to 0^+} \varepsilon\,\beta_-(\Omega_\varepsilon)
+  = \lim_{\varepsilon \to 0^+} \varepsilon\,\beta_+(\Omega_\varepsilon)
+  = \kappa_*(\varphi).
+\end{equation}
+\end{theorem}
+
+The Birman-Schwinger functional $\kappa_*(\varphi)$ reveals an intrinsic geometric asymmetry between outward bumps ($\varphi \le 0$, where $\Delta' \varphi > 0$ at the central tip) and their reflected inward indentations ($-\varphi \ge 0$, where $\Delta'(-\varphi) > 0$ only on a surrounding collar).
+
+\begin{proposition}[Radial reduction and exact outward versus inward asymmetry]\label{prop:radial}
+Let $n \ge 4$ ($d = n - 1 \ge 3$).
+\begin{enumerate}[label=(\alph*)]
+\item If $\varphi \in W^{2,\infty}_c(\R^d) \setminus \{0\}$ is radial, then the supremum in \eqref{eq:kappa_star} is attained exclusively in the radial ($\ell = 0$) spherical-harmonic sector.
+\item In dimension $n = 4$ ($d = 3$), for the radial $C_c^{1,1}(\R^3)$ profile
+\begin{equation}\label{eq:phi_pw}
+  \varphi_{\mathrm{pw}}(r) :=
+  \begin{cases}
+    \frac{7}{6} r^2 - \frac{1}{2}, & 0 \le r \le \frac{1}{2}, \\[4pt]
+    -\frac{1}{3r} - \frac{r^2}{6} + \frac{1}{2}, & \frac{1}{2} \le r \le 1, \\[4pt]
+    0, & r \ge 1,
+  \end{cases}
+\end{equation}
+whose Laplacian equals $+7$ on $B_{1/2}'$ and $-1$ on $B_1' \setminus \overline{B_{1/2}'}$, the outward threshold $\kappa_*(\varphi_{\mathrm{pw}}) = 4\mu_{\mathrm{out}}^2$ and the inward threshold $\kappa_*(-\varphi_{\mathrm{pw}}) = 4\mu_{\mathrm{in}}^2$ are determined by the unique roots $\mu_{\mathrm{out}} \in (\frac{\pi}{2\sqrt{7}}, \frac{\pi}{\sqrt{7}})$ and $\mu_{\mathrm{in}} \in (0, \frac{\pi}{2})$ of the exact transcendental equations
+\begin{equation}\label{eq:transcendental}
+  \sqrt{7}\cot(\sqrt{7}\mu_{\mathrm{out}}) = -\tanh(\mu_{\mathrm{out}}),
+  \qquad
+  \sqrt{7}\coth(\sqrt{7}\mu_{\mathrm{in}}) = \tan(\mu_{\mathrm{in}}),
+\end{equation}
+yielding
+\begin{align*}
+  \kappa_*(\varphi_{\mathrm{pw}}) &= 1.830790271133\dots, \qquad
+  \kappa_*(-\varphi_{\mathrm{pw}}) = 5.861443071630\dots, \\
+  \frac{\kappa_*(-\varphi_{\mathrm{pw}})}{\kappa_*(\varphi_{\mathrm{pw}})} &= 3.201591773809\dots > 3.2.
+\end{align*}
+\end{enumerate}
+\end{proposition}
+
+Finally, the variational trial space $u(x', x_n) = \tilde{c}(x') e^{-\beta x_n}$ yields an exact eigenvalue-count lower bound across all dimensions $n \ge 2$.
+
+\begin{theorem}[Effective weighted Schr\"odinger eigenvalue-count lower bound]\label{thm:count}
+Let $n \ge 2$, let $f \in W^{1,\infty}_c(\R^{n-1})$, and let $\beta > 0$. Let $H_{\eff}(\beta, f)$ denote the self-adjoint operator on $L^2(\R^{n-1}, e^{-2\beta f(x')}\,dx')$ associated with the closed semibounded quadratic form
+\begin{equation}\label{eq:q_eff}
+  q_{\eff}[\tilde{c}] := \int_{\R^{n-1}} e^{-2\beta f(x')}\Bigl(|\nabla' \tilde{c}(x')|^2 - 2\beta^2\bigl(\sqrt{1 + |\nabla' f(x')|^2} - 1\bigr)|\tilde{c}(x')|^2\Bigr)\, dx',
+  \qquad \tilde{c} \in H^1(\R^{n-1}).
+\end{equation}
+Then the number of discrete eigenvalues (counted with multiplicity) of $-\Delta_{-\beta}^{\Omega_f}$ strictly below $-\beta^2$ satisfies
+\begin{equation}\label{eq:count_bound}
+  N(-\beta^2; -\Delta_{-\beta}^{\Omega_f}) \ge N_-\bigl(H_{\eff}(\beta, f)\bigr),
+\end{equation}
+where $N_-(H_{\eff}(\beta, f))$ denotes the number of strictly negative eigenvalues of $H_{\eff}(\beta, f)$.
+\end{theorem}
+
+Table~\ref{tab:phase} summarizes the complete all-dimension resolution of AIM Problem~1.4.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Complete phase diagram of discrete eigenvalues below $-\alpha^2$ for $-\Delta_\alpha^\Omega$ ($\alpha = -\beta < 0$) on a nontrivial locally deformed half-space $\Omega \subset \R^n$.}
+\label{tab:phase}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{5.5cm}l@{}}
+\toprule
+Dim. & Coupling / Deformation Regime & $\sigma_{\disc}(-\Delta_{-\beta}^\Omega)$ below $-\beta^2$ & Reference \\
+\midrule
+$n = 2$ & All Lipschitz $\Omega$, all $\beta > 0$ & Nonempty; gap $\ge \frac{\beta^4 I_\beta^2}{1 + 2\beta^3 V_\beta I_\beta}$ & Thm.~\ref{thm:n23} \\
+$n = 3$ & All Lipschitz $\Omega$, all $\beta > 0$ & Nonempty; $\exp(-4\pi/(\beta^2 I_\beta))$ bound & Thm.~\ref{thm:n23} \\
+$n \ge 4$ & $f \in W^{1,\infty}_c$, $\|\nabla' f\|_\infty < 2\sqrt{2}$, $\beta \le \beta_0$ & Empty ($\sigma = [-\beta^2,\infty)$); explicit $C^{2,1}$ examples & Thm.~\ref{thm:n4_refute}, Cor.~\ref{cor:universal_ce} \\
+$n \ge 4$ & $f \in C_c^2 \setminus \{0\}$ or outward Lipschitz, $\beta \ge \beta_1$ & Nonempty (Fermi curvature / divergence) & Thm.~\ref{thm:strong} \\
+$n \ge 4$ & Weak $C_c^2$ deformation $f_\varepsilon = \varepsilon \varphi$, $\varepsilon \to 0^+$ & Sharp transition $\varepsilon \beta_\pm(\Omega_\varepsilon) \to \kappa_*(\varphi)$ & Thm.~\ref{thm:critical} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Essential Spectrum Stability in All Dimensions}\label{sec:ess}
+
+We first verify that $Q_{-\beta}^\Omega$ is closed and lower semibounded on $H^1(\Omega)$, and then prove Theorem~\ref{thm:ess}.
+
+\begin{lemma}[Form closedness and semiboundedness]\label{lem:klmn}
+Let $\Omega \subset \R^n$ ($n \ge 2$) be a locally deformed Lipschitz half-space satisfying \eqref{eq:local_def}. For every $\delta > 0$, there exists $C(\delta, \Omega) > 0$ such that
+\begin{equation}\label{eq:trace_eps}
+  \int_{\partial\Omega} |u|^2 \, d\sigma \le \delta \int_\Omega |\nabla u|^2 \, dx + C(\delta, \Omega) \int_\Omega |u|^2 \, dx
+  \qquad \forall\, u \in H^1(\Omega).
+\end{equation}
+Consequently, for every $\beta > 0$, the quadratic form $Q_{-\beta}^\Omega$ in \eqref{eq:robin_form} is closed and lower semibounded on $H^1(\Omega)$, and its form norm is equivalent to the standard $H^1(\Omega)$ norm.
+\end{lemma}
+
+\begin{proof}
+Choose smooth cutoffs $\eta_1, \eta_2 \in C^\infty(\R^n; [0,1])$ with $\eta_1^2 + \eta_2^2 = 1$, $\eta_1 \equiv 1$ on $B_{R_0}$, $\supp(\eta_1) \subset B_{2R_0}$, and $|\nabla \eta_1|^2 + |\nabla \eta_2|^2 \le C_0$. For every $u \in H^1(\Omega)$, the IMS localization identity yields
+\[
+  \int_\Omega |\nabla u|^2 \, dx
+  = \int_\Omega |\nabla(\eta_1 u)|^2 \, dx + \int_\Omega |\nabla(\eta_2 u)|^2 \, dx
+  - \int_\Omega \bigl(|\nabla \eta_1|^2 + |\nabla \eta_2|^2\bigr) |u|^2 \, dx,
+\]
+and $\int_{\partial\Omega} |u|^2 \, d\sigma = \int_{\partial\Omega} |\eta_1 u|^2 \, d\sigma + \int_{\partial\Omega} |\eta_2 u|^2 \, d\sigma$.
+
+On $\supp(\eta_2 u) \subset \Omega \setminus B_{R_0} = \Rp \setminus B_{R_0}$, we have $\eta_2 u \in H^1(\Rp)$. For any $w \in C_c^\infty(\overline{\Rp})$ (and hence for all $w \in H^1(\Rp)$ by density), the fundamental theorem of calculus and Young's inequality give
+\[
+  \int_{\R^{n-1}} |w(x',0)|^2 \, dx'
+  = -2 \operatorname{Re} \int_{\Rp} w \overline{\partial_n w} \, dx
+  \le \delta \int_{\Rp} |\partial_n w|^2 \, dx + \frac{1}{\delta} \int_{\Rp} |w|^2 \, dx.
+\]
+On the bounded Lipschitz domain $\Omega_{2R_0} := \Omega \cap B_{2R_0}$, the trace operator $H^1(\Omega_{2R_0}) \to L^2(\partial\Omega_{2R_0})$ is compact (see, for example,~\cite{EvansGariepy2015}). By Ehrling's lemma, for every $\delta > 0$ there exists $C_1(\delta, \Omega) > 0$ such that
+\[
+  \int_{\partial\Omega \cap B_{2R_0}} |\eta_1 u|^2 \, d\sigma
+  \le \delta \int_{\Omega_{2R_0}} |\nabla(\eta_1 u)|^2 \, dx + C_1(\delta, \Omega) \int_{\Omega_{2R_0}} |\eta_1 u|^2 \, dx.
+\]
+Summing the two estimates and applying the IMS identity yields \eqref{eq:trace_eps} with $C(\delta,\Omega) = \max(\delta^{-1}, C_1(\delta,\Omega)) + \delta C_0$. Choosing $\delta = (2\beta)^{-1}$ shows that $Q_{-\beta}^\Omega[u] + (\beta C(\delta,\Omega) + \frac{1}{2})\|u\|_{L^2(\Omega)}^2 \ge \frac{1}{2}\|u\|_{H^1(\Omega)}^2$, while $Q_{-\beta}^\Omega[u] \le \|\nabla u\|_{L^2(\Omega)}^2$, establishing closedness, semiboundedness, and equivalence of the form norm with $\|\cdot\|_{H^1(\Omega)}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ess}]
+We prove both $[-\beta^2,\infty) \subset \sigma_{\ess}(-\Delta_{-\beta}^\Omega)$ and the reverse inclusion $\sigma_{\ess}(-\Delta_{-\beta}^\Omega) \subset [-\beta^2,\infty)$.
+
+\emph{Step 1: $[-\beta^2,\infty) \subset \sigma_{\ess}(-\Delta_{-\beta}^\Omega)$.}
+Fix any $\lambda \ge -\beta^2$ and choose $k' \in \R^{n-1}$ with $|k'|^2 = \lambda + \beta^2$. Fix a nonzero function $\psi \in C_c^\infty(\R^{n-1})$ with $\|\psi\|_{L^2(\R^{n-1})} = 1$ and $\supp(\psi) \subset B_1' := \{x' \in \R^{n-1} : |x'| < 1\}$. For each integer $m \ge 1$, choose centers $a_m \in \R^{n-1}$ recursively so that $|a_m| > R_0 + m + 1$ and the balls $B_m'(a_m) := \{x' : |x' - a_m| < m\}$ are pairwise disjoint. Define
+\[
+  u_m(x', x_n) := m^{-(n-1)/2} \psi\!\left(\frac{x' - a_m}{m}\right) e^{i k' \cdot x'} \sqrt{2\beta}\, e^{-\beta x_n}.
+\]
+Because $\supp(u_m) \subset \{(x',x_n) : |x'| > R_0,\, x_n \ge 0\} \subset \overline{\Omega} \setminus \overline{B_{R_0}}$, each $u_m$ is smooth up to $\partial\Omega$, vanishes near $\partial\Omega \cap \overline{B_{R_0}}$, and satisfies $\partial_\nu u_m = -\partial_n u_m = \beta u_m$ identically on $\partial\Omega$. Hence $u_m \in \operatorname{dom}(-\Delta_{-\beta}^\Omega)$ with $\|u_m\|_{L^2(\Omega)} = 1$. Since the supports of $u_m$ are pairwise disjoint, $(u_m)$ is orthonormal in $L^2(\Omega)$ and therefore converges weakly to $0$. Moreover, a direct computation gives
+\begin{align*}
+  (-\Delta_{-\beta}^\Omega - \lambda) u_m(x', x_n)
+  &= m^{-(n-1)/2} \sqrt{2\beta}\, e^{-\beta x_n} e^{i k' \cdot x'} \\
+  &\quad \times \left(-m^{-2}(\Delta'\psi)\!\left(\frac{x'-a_m}{m}\right)
+    - 2im^{-1} k' \cdot (\nabla'\psi)\!\left(\frac{x'-a_m}{m}\right)\right),
+\end{align*}
+whence $\|( -\Delta_{-\beta}^\Omega - \lambda) u_m\|_{L^2(\Omega)} \le m^{-2}\|\Delta'\psi\|_{L^2(\R^{n-1})} + 2m^{-1}|k'|\|\nabla'\psi\|_{L^2(\R^{n-1})} \to 0$ as $m \to \infty$. By Weyl's criterion~\cite{ReedSimonIV}, $\lambda \in \sigma_{\ess}(-\Delta_{-\beta}^\Omega)$.
+
+\emph{Step 2: $\sigma_{\ess}(-\Delta_{-\beta}^\Omega) \subset [-\beta^2,\infty)$.}
+Let $\lambda \in \sigma_{\ess}(-\Delta_{-\beta}^\Omega)$. By Weyl's criterion, there exists a singular sequence $(u_m)_{m \ge 1} \subset \operatorname{dom}(-\Delta_{-\beta}^\Omega)$ such that $\|u_m\|_{L^2(\Omega)} = 1$, $u_m \rightharpoonup 0$ weakly in $L^2(\Omega)$, and $\|( -\Delta_{-\beta}^\Omega - \lambda) u_m\|_{L^2(\Omega)} \to 0$. Then
+\[
+  Q_{-\beta}^\Omega[u_m] = \langle -\Delta_{-\beta}^\Omega u_m, u_m \rangle_{L^2(\Omega)} \to \lambda
+  \qquad (m \to \infty).
+\]
+In particular, $(Q_{-\beta}^\Omega[u_m])$ is bounded, so by Lemma~\ref{lem:klmn} the sequence $(u_m)$ is bounded in $H^1(\Omega)$. Because $u_m \rightharpoonup 0$ in $L^2(\Omega)$, it follows that $u_m \rightharpoonup 0$ weakly in $H^1(\Omega)$.
+
+Fix any $R > R_0$ and choose smooth cutoff functions $\zeta_1, \zeta_2 \in C^\infty(\R^n; [0,1])$ with $\zeta_1^2 + \zeta_2^2 = 1$, $\zeta_1 \equiv 1$ on $B_R$, $\supp(\zeta_1) \subset B_{2R}$, and $|\nabla \zeta_1|^2 + |\nabla \zeta_2|^2 \le C_{\mathrm{ims}} R^{-2}$, where $C_{\mathrm{ims}}$ depends only on $n$. By the IMS localization formula,
+\begin{equation}\label{eq:ims_ess}
+  Q_{-\beta}^\Omega[u_m]
+  = Q_{-\beta}^\Omega[\zeta_1 u_m] + Q_{-\beta}^\Omega[\zeta_2 u_m]
+  - \int_\Omega \bigl(|\nabla \zeta_1|^2 + |\nabla \zeta_2|^2\bigr) |u_m|^2 \, dx.
+\end{equation}
+Since $\supp(\zeta_2 u_m) \subset \Omega \setminus B_R = \Rp \setminus B_R$, we have $\zeta_2 u_m \in H^1(\Rp)$ and $Q_{-\beta}^\Omega[\zeta_2 u_m] = Q_{-\beta}^{\Rp}[\zeta_2 u_m]$. For every $w \in C_c^\infty(\overline{\Rp})$ (and hence all $w \in H^1(\Rp)$ by density), expanding the square gives the exact one-dimensional identity
+\begin{align}
+  \int_0^\infty |\partial_n w + \beta w|^2 \, dx_n
+  &= \int_0^\infty \bigl(|\partial_n w|^2 + \beta^2 |w|^2\bigr)\, dx_n + \beta \int_0^\infty \partial_n(|w|^2)\, dx_n \nonumber\\
+  &= \int_0^\infty \bigl(|\partial_n w|^2 + \beta^2 |w|^2\bigr)\, dx_n - \beta |w(x',0)|^2. \label{eq:1d_fact}
+\end{align}
+Integrating \eqref{eq:1d_fact} over $x' \in \R^{n-1}$ and adding $\int_{\Rp} |\nabla' w|^2 \, dx \ge 0$ shows that $Q_{-\beta}^{\Rp}[w] \ge -\beta^2 \|w\|_{L^2(\Rp)}^2$. Applying this to $w = \zeta_2 u_m$ yields
+\[
+  Q_{-\beta}^\Omega[\zeta_2 u_m] \ge -\beta^2 \|\zeta_2 u_m\|_{L^2(\Omega)}^2.
+\]
+On the bounded Lipschitz domain $\Omega_{2R} := \Omega \cap B_{2R}$, the Rellich-Kondrachov theorem guarantees that both the embedding $H^1(\Omega_{2R}) \hookrightarrow L^2(\Omega_{2R})$ and the trace map $H^1(\Omega_{2R}) \to L^2(\partial\Omega \cap B_{2R})$ are compact. Since $\zeta_1 u_m \rightharpoonup 0$ weakly in $H^1(\Omega_{2R})$, we obtain $\|\zeta_1 u_m\|_{L^2(\Omega)} \to 0$ and $\|\zeta_1 u_m\|_{L^2(\partial\Omega)} \to 0$. Therefore
+\[
+  Q_{-\beta}^\Omega[\zeta_1 u_m] \ge -\beta \int_{\partial\Omega} |\zeta_1 u_m|^2 \, d\sigma \to 0,
+  \qquad
+  \|\zeta_2 u_m\|_{L^2(\Omega)}^2 = 1 - \|\zeta_1 u_m\|_{L^2(\Omega)}^2 \to 1.
+\]
+Taking $\liminf_{m \to \infty}$ in \eqref{eq:ims_ess} yields $\lambda \ge -\beta^2 - C_{\mathrm{ims}} R^{-2}$. Letting $R \to \infty$ gives $\lambda \ge -\beta^2$, proving \eqref{eq:ess_spec}.
+\end{proof}
+
+\section{Normal-Tilt Divergence Identity and Resolution in Dimensions 2 and 3}\label{sec:n23}
+
+We begin with a geometric lemma showing that the normal-tilt functional $I_\beta(\Omega)$ in \eqref{eq:normal_tilt} strictly detects every nontrivial Lipschitz deformation.
+
+\begin{lemma}[Nontriviality criterion]\label{lem:nontriv}
+Let $\Omega \subset \R^n$ ($n \ge 2$) be a locally deformed Lipschitz half-space satisfying \eqref{eq:local_def}, and let $\beta > 0$. Then $I_\beta(\Omega) \ge 0$, with $I_\beta(\Omega) = 0$ if and only if $\Omega = \Rp$.
+\end{lemma}
+
+\begin{proof}
+Since $|\nu(x)| = 1$ for $\mathcal{H}^{n-1}$-a.e.\ $x \in \partial\Omega$, we have the pointwise identity
+\[
+  2(1 + \nu_n) = |\nu'|^2 + (1 + \nu_n)^2 = |\nu + e_n|^2 \ge 0,
+\]
+so $I_\beta(\Omega) \ge 0$, and $I_\beta(\Omega) = 0$ if and only if $\nu(x) = -e_n$ for $\mathcal{H}^{n-1}$-a.e.\ $x \in \partial\Omega$.
+
+If $\Omega = \Rp$, then $\nu \equiv -e_n$ on $\partial\Rp$ and $I_\beta(\Rp) = 0$. Conversely, suppose $\nu(x) = -e_n$ for $\mathcal{H}^{n-1}$-a.e.\ $x \in \partial\Omega$. Since $\Omega$ has Lipschitz boundary and agrees with $\Rp$ outside $\overline{B_{R_0}}$, its indicator function $\mathbf{1}_\Omega$ belongs to $BV_{\mathrm{loc}}(\R^n)$, and by the Gauss-Green theorem~\cite{EvansGariepy2015} its distributional gradient is the vector Radon measure $D\mathbf{1}_\Omega = -\nu\,\mathcal{H}^{n-1}\lfloor_{\partial\Omega}$. Because $\nu_j = 0$ $\mathcal{H}^{n-1}$-a.e.\ on $\partial\Omega$ for every $j \in \{1,\dots,n-1\}$, we have $\partial_{x_j}\mathbf{1}_\Omega = 0$ in $\mathcal{D}'(\R^n)$ for all $1 \le j \le n-1$. Consequently, for every test function $\psi \in C_c^\infty(\R^n)$ and every $h' \in \R^{n-1}$, the translated indicator $\mathbf{1}_\Omega(\cdot + (h',0))$ equals $\mathbf{1}_\Omega$ in $\mathcal{D}'(\R^n)$. Choosing $|h'| > 2R_0$ and using \eqref{eq:local_def} shows that $\mathbf{1}_\Omega = \mathbf{1}_{\Rp}$ almost everywhere in $\R^n$. Since both $\Omega$ and $\Rp$ are open Lipschitz domains, every point of $\Omega$ has Lebesgue density $1$ in $\Omega$ and every point of $\R^n \setminus \overline{\Omega}$ has density $0$, while every point of $\partial\Omega$ has density $1/2$ in $\Omega$ (by local Lipschitz epigraph representation); the same holds for $\Rp$. Hence $\Omega = \Rp$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:n23}]
+\emph{Part (a).}
+First suppose $\chi \in W^{1,\infty}_c(\R^{n-1}; \R)$ with $\chi(x') = 1$ for $|x'| \le R_0$ and $\supp(\chi) \subset B_{R_1}'$ ($R_1 > R_0$). Set $u(x', x_n) := \chi(x') e^{-\beta x_n}$. Since $\Omega \subset \{x_n > -R_0\}$ by \eqref{eq:local_def}, $u$ and $\nabla u = (\nabla' \chi, -\beta \chi) e^{-\beta x_n}$ are bounded on $\Omega \cap \{x_n \le R_0\}$ and decay exponentially as $x_n \to +\infty$, so $u \in H^1(\Omega)$.
+
+Compute $|\nabla u|^2 + \beta^2 |u|^2 = |\nabla' \chi(x')|^2 e^{-2\beta x_n} + 2\beta^2 \chi(x')^2 e^{-2\beta x_n}$. On $\supp(\nabla'\chi) \subset \{|x'| \ge R_0\}$, \eqref{eq:local_def} gives $\Omega = \Rp$, so
+\begin{equation}\label{eq:grad_chi_term}
+  \int_\Omega |\nabla' \chi(x')|^2 e^{-2\beta x_n}\, dx
+  = \int_{\R^{n-1}} |\nabla' \chi(x')|^2 \left(\int_0^\infty e^{-2\beta x_n}\, dx_n\right) dx'
+  = \frac{1}{2\beta} \int_{\R^{n-1}} |\nabla' \chi(x')|^2 \, dx'.
+\end{equation}
+For the second term, let $M > R_0$ and consider the bounded Lipschitz domain $\Omega_M := \Omega \cap \{|x'| < R_1 + 1,\, x_n < M\}$ and the Lipschitz vector field $F(x) := -\beta \chi(x')^2 e^{-2\beta x_n} e_n$. Since $\Div F(x) = 2\beta^2 \chi(x')^2 e^{-2\beta x_n}$ a.e.\ and $F$ vanishes on $\{|x'| = R_1 + 1\}$, the Gauss-Green theorem on $\Omega_M$ yields
+\[
+  \int_{\Omega_M} 2\beta^2 \chi(x')^2 e^{-2\beta x_n}\, dx
+  = -\beta \int_{\partial\Omega \cap \{x_n < M\}} \chi(x')^2 e^{-2\beta x_n} \nu_n(x)\, d\sigma(x)
+  - \beta e^{-2\beta M} \int_{B_{R_1}'} \chi(x')^2 \, dx'.
+\]
+Letting $M \to +\infty$, the top boundary term vanishes as $O(e^{-2\beta M})$, and monotone convergence on the left (together with dominated convergence on $\partial\Omega$, since $x_n \ge -R_0$ on $\partial\Omega$) gives
+\[
+  \int_\Omega 2\beta^2 \chi(x')^2 e^{-2\beta x_n}\, dx
+  = -\beta \int_{\partial\Omega} \chi(x')^2 e^{-2\beta x_n} \nu_n(x)\, d\sigma(x).
+\]
+Adding \eqref{eq:grad_chi_term} and subtracting the Robin boundary term $\beta \int_{\partial\Omega} \chi(x')^2 e^{-2\beta x_n}\, d\sigma(x)$ yields
+\[
+  Q_{-\beta}^\Omega[\chi e^{-\beta x_n}] + \beta^2 \|\chi e^{-\beta x_n}\|_{L^2(\Omega)}^2
+  = \frac{1}{2\beta} \int_{\R^{n-1}} |\nabla' \chi(x')|^2 \, dx'
+  - \beta \int_{\partial\Omega} \chi(x')^2 e^{-2\beta x_n}\bigl(1 + \nu_n(x)\bigr)\, d\sigma(x).
+\]
+For $|x'| > R_0$, $\partial\Omega$ coincides with $\{x_n = 0\}$ where $\nu_n = -1$ and $1 + \nu_n = 0$; for $|x'| \le R_0$, $\chi(x') = 1$. Hence the second integral equals $I_\beta(\Omega)$ identically, establishing \eqref{eq:div_id} for all $\chi \in W^{1,\infty}_c(\R^{n-1})$ with $\chi \equiv 1$ on $B_{R_0}'$.
+
+To extend \eqref{eq:div_id} to every $\chi \in H^1(\R^{n-1}; \R)$ with $\chi = 1$ a.e.\ on $B_{R_0}'$, let $\eta_k(x') := \max(0, \min(1, 2 - |x'|/k))$ for $k > R_0$. Then $\chi_k := \eta_k \chi \in H^1(\R^{n-1})$ has compact support, satisfies $\chi_k = 1$ a.e.\ on $B_{R_0}'$, and $\chi_k \to \chi$ in $H^1(\R^{n-1})$. For $\delta \in (0,1)$, the radially dilated function $x' \mapsto \chi_k(x'/(1+\delta)) - 1$ vanishes a.e.\ on $B_{(1+\delta)R_0}'$ and converges to $\chi_k - 1$ in $H^1(\R^{n-1})$ as $\delta \to 0^+$; convolving it with a standard mollifier of radius $\delta R_0/2$ produces functions in $C_c^\infty(\R^{n-1} \setminus \overline{B_{R_0}'})$, and adding $1$ yields a sequence $\tilde{\chi}_j \in W^{1,\infty}_c(\R^{n-1})$ equal to $1$ on $B_{R_0}'$ with $\tilde{\chi}_j \to \chi$ in $H^1(\R^{n-1})$. Because the map $\chi \mapsto \chi e^{-\beta x_n}$ is bounded from $H^1(\R^{n-1})$ into $H^1(\Omega)$ (it agrees with $\chi e^{-\beta x_n}$ on $\Rp \setminus B_{R_0}$ and is constant in $x'$ on $\Omega \cap \{|x'| \le R_0\}$), both sides of \eqref{eq:div_id} pass to the limit. The strict positivity $I_\beta(\Omega) > 0 \iff \Omega \ne \Rp$ is Lemma~\ref{lem:nontriv}.
+
+\emph{Parts (b) and (c).}
+Suppose $\Omega \ne \Rp$, so $I_\beta := I_\beta(\Omega) > 0$. By Theorem~\ref{thm:ess}, $\inf \sigma_{\ess}(-\Delta_{-\beta}^\Omega) = -\beta^2$, so by the min-max principle any $u \in H^1(\Omega) \setminus \{0\}$ with $Q_{-\beta}^\Omega[u] + \beta^2 \|u\|_{L^2(\Omega)}^2 < 0$ proves the existence of a discrete eigenvalue $\lambda_1(-\Delta_{-\beta}^\Omega) \le -\beta^2 + (Q_{-\beta}^\Omega[u] + \beta^2 \|u\|_{L^2(\Omega)}^2)/\|u\|_{L^2(\Omega)}^2 < -\beta^2$.
+
+\emph{Case $n = 2$.} For any $\mu > 0$, define $\chi_\mu \in H^1(\R)$ by $\chi_\mu(x') = 1$ for $|x'| \le R_0$ and $\chi_\mu(x') = e^{-\mu(|x'| - R_0)}$ for $|x'| > R_0$. Direct integration gives
+\begin{align*}
+  \int_{\R} |\chi_\mu'(x')|^2 \, dx' &= 2 \int_0^\infty \mu^2 e^{-2\mu t}\, dt = \mu, \\
+  \|\chi_\mu e^{-\beta x_n}\|_{L^2(\Omega)}^2 &= V_\beta(\Omega) + \frac{1}{2\beta} \cdot 2 \int_0^\infty e^{-2\mu t}\, dt = V_\beta(\Omega) + \frac{1}{2\beta \mu}.
+\end{align*}
+Applying \eqref{eq:div_id} gives
+\[
+  \frac{Q_{-\beta}^\Omega[\chi_\mu e^{-\beta x_n}] + \beta^2 \|\chi_\mu e^{-\beta x_n}\|_{L^2(\Omega)}^2}{\|\chi_\mu e^{-\beta x_n}\|_{L^2(\Omega)}^2}
+  = \frac{\frac{\mu}{2\beta} - \beta I_\beta}{V_\beta(\Omega) + \frac{1}{2\beta\mu}}
+  = -\frac{2\beta^2 I_\beta \mu - \mu^2}{1 + 2\beta V_\beta(\Omega)\mu}.
+\]
+The numerator $2\beta^2 I_\beta \mu - \mu^2 = \beta^4 I_\beta^2 - (\mu - \beta^2 I_\beta)^2$ is maximized at $\mu = \beta^2 I_\beta > 0$, yielding \eqref{eq:n2_bound}.
+
+\emph{Case $n = 3$.} For any $L > 0$, set $R := R_0 e^L > R_0$ and define the Lipschitz compactly supported radial cutoff $\chi_R \in W^{1,\infty}_c(\R^2)$ by $\chi_R(x') = 1$ for $|x'| \le R_0$, $\chi_R(x') = L^{-1}\log(R/|x'|)$ for $R_0 \le |x'| \le R$, and $\chi_R(x') = 0$ for $|x'| \ge R$. In polar coordinates,
+\[
+  \int_{\R^2} |\nabla' \chi_R(x')|^2 \, dx' = \frac{2\pi}{L^2} \int_{R_0}^R \frac{dr}{r} = \frac{2\pi}{L}.
+\]
+For the $L^2$ norm, substituting $r = R e^{-t}$ ($t \in [0,L]$) gives
+\begin{align*}
+  \int_{R_0 \le |x'| \le R} \chi_R(x')^2 \, dx'
+  &= \frac{2\pi R^2}{L^2} \int_0^L t^2 e^{-2t}\, dt \\
+  &= \frac{\pi R^2}{2 L^2}\left(1 - e^{-2L}(2L^2 + 2L + 1)\right) < \frac{\pi R^2}{2 L^2} = \frac{\pi R_0^2}{2 L^2} e^{2L}.
+\end{align*}
+Hence $\|\chi_R e^{-\beta x_n}\|_{L^2(\Omega)}^2 \le V_\beta(\Omega) + \frac{\pi R_0^2}{4\beta L^2} e^{2L}$. Substituting into \eqref{eq:div_id} gives
+\[
+  Q_{-\beta}^\Omega[\chi_R e^{-\beta x_n}] + \beta^2 \|\chi_R e^{-\beta x_n}\|_{L^2(\Omega)}^2
+  = \frac{\pi}{\beta L} - \beta I_\beta < 0
+\]
+for every $L > \pi/(\beta^2 I_\beta)$, which establishes \eqref{eq:n3_bound_gen}. Choosing $L = 2\pi/(\beta^2 I_\beta)$ gives $\frac{\pi}{\beta L} - \beta I_\beta = -\frac{1}{2}\beta I_\beta$ and $\frac{\pi R_0^2}{4\beta L^2} = \frac{\beta^3 R_0^2 I_\beta^2}{16\pi}$, yielding \eqref{eq:n3_bound}.
+\end{proof}
+
+\section{Definitive Refutation in All Dimensions \texorpdfstring{$n \ge 4$}{n >= 4}}\label{sec:n4}
+
+We now prove Theorem~\ref{thm:n4_refute} and Corollary~\ref{cor:universal_ce}. The proof rests on four exact ingredients: bi-Lipschitz flattening, a sharp one-dimensional orthogonal-complement trace inequality, an exact pointwise Schur-complement elimination, and the $(n-1)$-dimensional Hardy and Sobolev inequalities.
+
+\subsection{Exact Gauge-Factorized Flattening and Sharp 1D Trace Lemmas}
+
+Let $f \in W^{1,\infty}_c(\R^{n-1})$ and consider the bi-Lipschitz map $\Phi : \Rp \to \Omega_f$, $\Phi(y', y_n) := (y', y_n + f(y'))$. Since $\det D\Phi = 1$ a.e.\ and $\nabla' f \in L^\infty_c(\R^{n-1})$, the pullback $v(y', y_n) := u(y', y_n + f(y'))$ defines a linear topological isomorphism $H^1(\Omega_f) \xrightarrow{\sim} H^1(\Rp)$ with
+\[
+  (\nabla' u) \circ \Phi = \nabla' v - (\partial_n v)\nabla' f,
+  \qquad
+  (\partial_n u) \circ \Phi = \partial_n v \quad \text{a.e.\ in } \Rp,
+\]
+$\|u\|_{L^2(\Omega_f)} = \|v\|_{L^2(\Rp)}$, and $\int_{\partial\Omega_f} |u|^2 \, d\sigma = \int_{\R^{n-1}} |v(y',0)|^2 \sqrt{1 + |\nabla' f(y')|^2}\, dy'$ by the area formula for Lipschitz graphs~\cite{EvansGariepy2015}. Combining this with the exact one-dimensional factorization \eqref{eq:1d_fact} produces the exact flattening identity valid for all $u \in H^1(\Omega_f)$:
+\begin{equation}\label{eq:flat_id}
+  Q_{-\beta}^{\Omega_f}[u] + \beta^2 \|u\|_{L^2(\Omega_f)}^2
+  = \int_{\Rp} \Bigl(|\nabla' v - (\partial_n v)\nabla' f|^2 + |\partial_n v + \beta v|^2\Bigr)\, dy
+  - \beta \int_{\R^{n-1}} s(y') |v(y',0)|^2 \, dy',
+\end{equation}
+where $s(y') := \sqrt{1 + |\nabla' f(y')|^2} - 1 \ge 0$.
+
+\begin{lemma}[Sharp 1D orthogonal-complement trace inequality]\label{lem:1d_trace}
+Let $\beta > 0$ and $\phi_\beta(t) := \sqrt{2\beta}\,e^{-\beta t}$. For every $w \in H^1(0,\infty)$ satisfying $\int_0^\infty w(t)\phi_\beta(t)\,dt = 0$, we have the exact identities
+\begin{equation}\label{eq:1d_identities}
+  w(0) = -\int_0^\infty \bigl(w'(t) + \beta w(t)\bigr) e^{-\beta t}\, dt,
+  \qquad
+  \int_0^\infty w'(t) \phi_\beta(t)\, dt = -\sqrt{2\beta}\, w(0),
+\end{equation}
+and the sharp trace inequality
+\begin{equation}\label{eq:1d_sharp_trace}
+  2\beta\, |w(0)|^2 \le \int_0^\infty |w'(t) + \beta w(t)|^2 \, dt,
+\end{equation}
+with equality if and only if $w(t) = C(1 - 2\beta t) e^{-\beta t}$ for some $C \in \C$.
+\end{lemma}
+
+\begin{proof}
+Using orthogonality $\int_0^\infty w(t) e^{-\beta t}\, dt = 0$ and integrating by parts (valid for all $w \in H^1(0,\infty)$ since $w(t) e^{-\beta t} \to 0$ as $t \to \infty$), we compute
+\[
+  \int_0^\infty \bigl(w'(t) + \beta w(t)\bigr) e^{-\beta t}\, dt
+  = \int_0^\infty \frac{d}{dt}\bigl(w(t) e^{-\beta t}\bigr)\, dt + 2\beta \int_0^\infty w(t) e^{-\beta t}\, dt
+  = -w(0) + 0 = -w(0),
+\]
+giving the first identity in \eqref{eq:1d_identities}. Similarly,
+\[
+  \int_0^\infty w'(t) \phi_\beta(t)\, dt
+  = \bigl[w(t)\phi_\beta(t)\bigr]_0^\infty + \beta \int_0^\infty w(t)\phi_\beta(t)\, dt
+  = -\sqrt{2\beta}\, w(0).
+\]
+Applying Cauchy-Schwarz to the first identity in \eqref{eq:1d_identities} yields
+\[
+  |w(0)|^2 \le \left(\int_0^\infty e^{-2\beta t}\, dt\right) \int_0^\infty |w'(t) + \beta w(t)|^2\, dt
+  = \frac{1}{2\beta} \int_0^\infty |w'(t) + \beta w(t)|^2\, dt,
+\]
+which is \eqref{eq:1d_sharp_trace}. Equality holds if and only if $w'(t) + \beta w(t) = c_0 e^{-\beta t}$ a.e.\ for some $c_0 \in \C$, which solves to $w(t) = (w(0) + c_0 t) e^{-\beta t}$; enforcing $\int_0^\infty w(t) e^{-\beta t}\, dt = 0$ gives $c_0 = -2\beta w(0)$, so $w(t) = w(0)(1 - 2\beta t) e^{-\beta t}$.
+\end{proof}
+
+\subsection{Exact Pointwise Schur-Complement Elimination}
+
+\begin{lemma}[Sharp pointwise Schur-complement lower bound]\label{lem:schur}
+Let $g \in \R^{n-1}$ with $m := |g| \in [0, 2\sqrt{2})$, set $r := \sqrt{1 + m^2} \in [1, 3)$, $s := r - 1$, and $K(r) := r^2 - \frac{r - 1}{2} \ge 1$. For every $\alpha \in \bigl(0, \frac{3 - r}{2 K(r)}\bigr)$, every vector $A \in \C^{n-1}$, and all scalars $B, Z \in \C$, we have $1 - \alpha r^2 > 0$ and
+\begin{equation}\label{eq:schur_lb}
+  |A + B g|^2 + |B|^2 - \frac{s}{2}|Z + B|^2
+  \ge \alpha |A|^2 - \frac{s}{2} \cdot \frac{1 - \alpha r^2}{\frac{3 - r}{2} - \alpha K(r)}\, |Z|^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First, $K(r) = (r - 1/4)^2 + 7/16 \ge 1$ for all $r \ge 1$, and the exact polynomial factorization
+\begin{equation}\label{eq:schur_fact}
+  2 K(r) - (3 - r) r^2 = (2 r^2 - r + 1) - (3 r^2 - r^3) = (r - 1)^2 (r + 1) \ge 0
+\end{equation}
+implies that for every $\alpha \in \bigl(0, \frac{3 - r}{2 K(r)}\bigr)$ we have $\alpha r^2 < \frac{3 - r}{2 K(r)} r^2 \le 1$, so $1 - \alpha r^2 > 0$.
+
+Expanding the left-hand side of \eqref{eq:schur_lb} as a Hermitian quadratic form in $B \in \C$ and noting that $1 + m^2 - s/2 = r^2 - (r-1)/2 = K(r) > 0$, we complete the square in $B$:
+\begin{align*}
+  |A + B g|^2 + |B|^2 - \frac{s}{2}|Z + B|^2
+  &= K(r)|B|^2 + 2\operatorname{Re}\!\left(\overline{B}\Bigl(\langle A, g\rangle - \frac{s}{2} Z\Bigr)\right) + |A|^2 - \frac{s}{2}|Z|^2 \\
+  &= K(r)\left|B + \frac{\langle A, g\rangle - \frac{s}{2} Z}{K(r)}\right|^2 + |A|^2 - \frac{s}{2}|Z|^2 - \frac{\bigl|\langle A, g\rangle - \frac{s}{2} Z\bigr|^2}{K(r)}.
+\end{align*}
+Dropping the nonnegative first term and applying the triangle and Cauchy-Schwarz inequalities $|\langle A, g\rangle - \frac{s}{2}Z| \le m|A| + \frac{s}{2}|Z|$ yields
+\[
+  |A + B g|^2 + |B|^2 - \frac{s}{2}|Z + B|^2
+  \ge |A|^2 - \frac{s}{2}|Z|^2 - \frac{\bigl(m|A| + \frac{s}{2}|Z|\bigr)^2}{K(r)}.
+\]
+Let $D := \frac{3 - r}{2} - \alpha K(r) > 0$. Using $K(r) - m^2 = 1 - \frac{s}{2} = \frac{3 - r}{2}$, $K(r) + \frac{s}{2} = r^2$, and \eqref{eq:schur_fact}, we verify the exact single-square identity:
+\begin{align*}
+  &\left(|A|^2 - \frac{s}{2}|Z|^2 - \frac{\bigl(m|A| + \frac{s}{2}|Z|\bigr)^2}{K(r)}\right)
+  - \left(\alpha |A|^2 - \frac{s}{2}\cdot\frac{1 - \alpha r^2}{D}\,|Z|^2\right) \\
+  &\qquad = \frac{1}{K(r) D}\left[ D\bigl((1-\alpha)K(r) - m^2\bigr)|A|^2 - m s D |A|\,|Z|
+    + \frac{s}{2}\Bigl(K(r)(1 - \alpha r^2) - D r^2\Bigr)|Z|^2 \right] \\
+  &\qquad = \frac{1}{K(r) D}\left[ D^2 |A|^2 - m s D |A|\,|Z| + \frac{s}{2}\cdot\frac{(r-1)^2(r+1)}{2}|Z|^2 \right] \\
+  &\qquad = \frac{\left(D |A| - \frac{m s}{2}|Z|\right)^2}{K(r) D} \ge 0,
+\end{align*}
+where we used $(1-\alpha)K(r) - m^2 = D$, $K(r)(1 - \alpha r^2) - D r^2 = K(r) - \frac{3-r}{2} r^2 = \frac{1}{2}(r-1)^2(r+1)$, and $(r-1)(r+1) = r^2 - 1 = m^2$, so $\frac{s}{4}(r-1)^2(r+1) = \frac{m^2 s^2}{4}$. This proves \eqref{eq:schur_lb}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:n4_refute} and Corollary~\ref{cor:universal_ce}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:n4_refute}]
+Because $C_c^\infty(\overline{\Rp})$ is dense in $H^1(\Rp)$ and the right-hand side of \eqref{eq:flat_id} is continuous in $v \in H^1(\Rp)$, it suffices to prove $Q_{-\beta}^{\Omega_f}[u] + \beta^2 \|u\|_{L^2(\Omega_f)}^2 \ge 0$ for all $u = v \circ \Phi^{-1}$ with $v \in C_c^\infty(\overline{\Rp})$.
+
+For each $y' \in \R^{n-1}$, perform the orthogonal fiber decomposition in $L^2(0,\infty)$ along $\phi_\beta(y_n) = \sqrt{2\beta}\,e^{-\beta y_n}$:
+\[
+  v(y', y_n) = c(y') \phi_\beta(y_n) + v_\perp(y', y_n),
+  \qquad
+  c(y') := \int_0^\infty v(y', y_n)\phi_\beta(y_n)\, dy_n,
+\]
+so that $c \in C_c^\infty(\R^{n-1})$ and $v_\perp(y', \cdot) \perp \phi_\beta$ in $L^2(0,\infty)$. Since $\partial_n \phi_\beta + \beta \phi_\beta = 0$, we have $\partial_n v + \beta v = \partial_n v_\perp + \beta v_\perp$, and Lemma~\ref{lem:1d_trace} gives
+\begin{equation}\label{eq:b_bound}
+  \int_0^\infty |\partial_n v + \beta v|^2\, dy_n \ge 2\beta\,|v_\perp(y',0)|^2 = |B(y')|^2,
+  \qquad B(y') := \sqrt{2\beta}\, v_\perp(y',0).
+\end{equation}
+For the horizontal term, compute the inner product of $\nabla' v - (\partial_n v)\nabla' f$ with the unit vector $\phi_\beta \in L^2(0,\infty)$ using the second identity in \eqref{eq:1d_identities}:
+\begin{align*}
+  \bigl\langle \nabla' v - (\partial_n v)\nabla' f,\, \phi_\beta \bigr\rangle_{L^2(0,\infty)}
+  &= \nabla' c(y') + \beta c(y')\nabla' f(y') - \langle \partial_n v_\perp, \phi_\beta \rangle \nabla' f(y') \\
+  &= A(y') + B(y')\nabla' f(y'),
+\end{align*}
+where $A(y') := \nabla' c(y') + \beta c(y')\nabla' f(y')$. By Bessel's inequality in $L^2(0,\infty)$,
+\begin{equation}\label{eq:bessel_lb}
+  \int_0^\infty |\nabla' v - (\partial_n v)\nabla' f|^2\, dy_n
+  \ge \bigl|A(y') + B(y')\nabla' f(y')\bigr|^2.
+\end{equation}
+For the boundary trace, observe that $v(y',0) = \sqrt{2\beta}\,c(y') + v_\perp(y',0) = (2\beta c(y') + B(y'))/\sqrt{2\beta}$, so setting $Z(y') := 2\beta c(y')$ yields
+\begin{equation}\label{eq:bdry_rewrite}
+  \beta s(y') |v(y',0)|^2 = \frac{s(y')}{2}|Z(y') + B(y')|^2.
+\end{equation}
+Combining \eqref{eq:flat_id}, \eqref{eq:b_bound}, \eqref{eq:bessel_lb}, and \eqref{eq:bdry_rewrite} gives
+\begin{equation}\label{eq:master_fiber_lb}
+  Q_{-\beta}^{\Omega_f}[u] + \beta^2 \|u\|_{L^2(\Omega_f)}^2
+  \ge \int_{\R^{n-1}} \left(|A(y') + B(y')\nabla' f(y')|^2 + |B(y')|^2 - \frac{s(y')}{2}|Z(y') + B(y')|^2\right) dy'.
+\end{equation}
+
+Now apply Lemma~\ref{lem:schur} pointwise at a.e.\ $y' \in \R^{n-1}$ with the uniform constant
+\[
+  \alpha_M := \frac{3 - R_M}{4 K_M} \in \left(0, \frac{3 - r(y')}{2 K(r(y'))}\right),
+\]
+where $r(y') = \sqrt{1 + |\nabla' f(y')|^2} \in [1, R_M]$ (since $r \mapsto (3 - r)/(2 K(r))$ is strictly decreasing on $[1,3)$). Because $r \mapsto \frac{3 - r}{2} - \alpha_M K(r)$ is strictly decreasing on $[1, R_M]$ (its derivative is $-\frac{1}{2} - \alpha_M(2r - \frac{1}{2}) < 0$), we have for a.e.\ $y'$,
+\[
+  \frac{3 - r(y')}{2} - \alpha_M K(r(y')) \ge \frac{3 - R_M}{2} - \alpha_M K_M = \frac{3 - R_M}{4},
+  \qquad
+  1 - \alpha_M r(y')^2 \le 1.
+\]
+Lemma~\ref{lem:schur} therefore yields
+\[
+  Q_{-\beta}^{\Omega_f}[u] + \beta^2 \|u\|_{L^2(\Omega_f)}^2
+  \ge \frac{3 - R_M}{4 K_M} \int_{\R^{n-1}} |A(y')|^2 \, dy'
+  - \frac{2}{3 - R_M} \int_{\R^{n-1}} s(y') |Z(y')|^2 \, dy'.
+\]
+
+Next introduce the gauge-transformed function $\tilde{c}(y') := e^{\beta f(y')} c(y') \in W^{1,\infty}_c(\R^{n-1}) \subset H^1(\R^{n-1})$. By the product rule for Lipschitz functions, $\nabla' \tilde{c} = e^{\beta f}(\nabla' c + \beta c \nabla' f) = e^{\beta f} A$ a.e., while $Z = 2\beta e^{-\beta f} \tilde{c}$. Letting $f_{\max} := \operatorname{ess\,sup} f$ and $f_{\min} := \operatorname{ess\,inf} f$ so that $\osc(f) = f_{\max} - f_{\min}$, we bound $e^{-2\beta f} \ge e^{-2\beta f_{\max}}$ in the kinetic term and $e^{-2\beta f} \le e^{-2\beta f_{\min}}$ in the potential term:
+\begin{align}
+  &Q_{-\beta}^{\Omega_f}[u] + \beta^2 \|u\|_{L^2(\Omega_f)}^2 \nonumber\\
+  &\quad \ge \frac{3 - R_M}{4 K_M} e^{-2\beta f_{\max}} \left( \int_{\R^{n-1}} |\nabla' \tilde{c}(y')|^2 \, dy'
+    - \frac{32 K_M}{(3 - R_M)^2}\, \beta^2\, e^{2\beta \osc(f)} \int_{\R^{n-1}} s(y') |\tilde{c}(y')|^2 \, dy' \right). \label{eq:gauge_lb}
+\end{align}
+Since $n \ge 4$ ($d = n - 1 \ge 3$) and $\tilde{c} \in H^1(\R^{n-1})$, both the sharp Hardy inequality
+\[
+  \int_{\R^{n-1}} |\nabla' \tilde{c}(y')|^2 \, dy' \ge \frac{(n - 3)^2}{4} \int_{\R^{n-1}} \frac{|\tilde{c}(y')|^2}{|y'|^2}\, dy'
+\]
+and the sharp Aubin-Talenti Sobolev inequality combined with H\"older's inequality
+\[
+  \int_{\R^{n-1}} s(y') |\tilde{c}(y')|^2 \, dy'
+  \le \|s\|_{L^{(n-1)/2}(\R^{n-1})} \|\tilde{c}\|_{L^{2^*}(\R^{n-1})}^2
+  \le \frac{\|s\|_{L^{(n-1)/2}(\R^{n-1})}}{S_{n-1}} \int_{\R^{n-1}} |\nabla' \tilde{c}(y')|^2 \, dy'
+\]
+hold. Under either \eqref{eq:hardy_crit} or \eqref{eq:sobolev_crit}, the parenthetical factor in \eqref{eq:gauge_lb} is nonnegative, yielding \eqref{eq:form_nonneg}. Combining \eqref{eq:form_nonneg} with Theorem~\ref{thm:ess} gives $\sigma(-\Delta_{-\beta}^{\Omega_f}) = [-\beta^2,\infty)$ and $\sigma_{\disc}(-\Delta_{-\beta}^{\Omega_f}) = \emptyset$. Since the left-hand side of \eqref{eq:hardy_crit} vanishes as $\beta \to 0^+$ while $(n-3)^2/4 \ge 1/4 > 0$, a positive threshold $\beta_0(f,n) > 0$ always exists.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:universal_ce}]
+By unitary dilation $x \mapsto \beta x$, the operator $-\Delta_{-\beta}^{\Omega_{n,\beta}^\pm}$ is unitarily equivalent to $\beta^2 (-\Delta_{-1}^{\Omega_{n,1}^\pm})$, so it suffices to treat $\beta = 1$ with $f(x') = \pm \frac{1}{4}\varphi_3(x')$, where $\varphi_3(x') = (1 - |x'|^2)_+^3 \in C_c^{2,1}(\R^{n-1})$.
+
+For $r = |x'| \in [0,1]$, we have $|\nabla' \varphi_3(x')| = 6r(1-r^2)^2$ and hence $|\nabla' \varphi_3(x')|^2 = 36 t(1-t)^4$ with $t = r^2 \in [0,1]$. The exact Bernstein factorization
+\[
+  256 - 3125 t(1-t)^4 = (5t - 1)^2\bigl(256(1-t)^3 + 203 t(1-t)^2 + 88 t^2(1-t) + 16 t^3\bigr) \ge 0
+  \qquad \forall\, t \in [0,1]
+\]
+proves $\sup_{t \in [0,1]} 36 t(1-t)^4 = 36 \cdot \frac{256}{3125} = \frac{9216}{3125}$ (attained at $t = 1/5$). For $\varepsilon = 1/4$,
+\[
+  M^2 = \frac{1}{16} \cdot \frac{9216}{3125} = \frac{576}{3125} < \frac{1}{5} < 8,
+\]
+so $M < 2\sqrt{2}$. Moreover, $R_M^2 = 1 + M^2 = \frac{3701}{3125} < \frac{121}{100} = (\frac{11}{10})^2$, which implies $R_M < \frac{11}{10}$, $K_M = R_M^2 - \frac{R_M - 1}{2} \le R_M^2 = \frac{3701}{3125} < \frac{6}{5}$, and $3 - R_M > \frac{19}{10}$. Consequently,
+\[
+  \frac{32 K_M}{(3 - R_M)^2} < \frac{32 \cdot \frac{6}{5}}{(\frac{19}{10})^2} = \frac{3840}{361} < 11.
+\]
+Next, $\osc(f) = \frac{1}{4}$, and by the degree-5 Taylor series of $e^{1/2}$ with geometric remainder,
+\[
+  e^{2\osc(f)} = e^{1/2} \le \sum_{k=0}^5 \frac{(1/2)^k}{k!} + \frac{(1/2)^6}{6!}\cdot\frac{1}{1 - \frac{1}{14}}
+  = \frac{6331}{3840} + \frac{7}{299520} = \frac{493825}{299520} < \frac{5}{3}.
+\]
+Finally, by the elementary identity $1 - 4t(1-t) = (1-2t)^2 \ge 0$, we have $t(1-t) \le \frac{1}{4}$ for all $t \in [0,1]$, whence
+\[
+  \sup_{r \in [0,1]} r^2 |\nabla' \varphi_3(r)|^2
+  = \sup_{r \in [0,1]} 36\,r^4(1-r^2)^4
+  = \sup_{t \in [0,1]} 36\bigl(t(1-t)\bigr)^4
+  = 36 \cdot \left(\frac{1}{4}\right)^4 = \frac{9}{64}
+\]
+(attained at $t = 1/2$). Using $\sqrt{1 + \tau^2} - 1 \le \frac{1}{2}\tau^2$ gives
+\[
+  \sup_{y' \in \R^{n-1}} |y'|^2 s(y') \le \frac{1}{2} \cdot \frac{1}{16} \cdot \frac{9}{64} = \frac{9}{2048}.
+\]
+Multiplying the three rational bounds yields, for every $n \ge 4$,
+\[
+  \frac{32 K_M}{(3 - R_M)^2}\, e^{2\osc(f)} \sup_{y' \in \R^{n-1}} |y'|^2 s(y')
+  < 11 \cdot \frac{5}{3} \cdot \frac{9}{2048} = \frac{165}{2048} < \frac{1}{4} \le \frac{(n - 3)^2}{4}.
+\]
+Thus \eqref{eq:hardy_crit} holds strictly for every $n \ge 4$, and Theorem~\ref{thm:n4_refute} completes the proof.
+\end{proof}
+
+\section{Strong-Coupling Existence in All Dimensions \texorpdfstring{$n \ge 4$}{n >= 4}}\label{sec:strong}
+
+\begin{proof}[Proof of Theorem~\ref{thm:strong}]
+\emph{Part (a).}
+By hypothesis, the set $\{x \in \partial\Omega : x_n < 0,\, 1 + \nu_n(x) > 0\}$ has positive $\mathcal{H}^{n-1}$-measure. Hence there exists $\delta_0 > 0$ such that $E := \{x \in \partial\Omega : x_n \le -\delta_0,\, 1 + \nu_n(x) \ge \delta_0\}$ satisfies $\mathcal{H}^{n-1}(E) > 0$. Fix a single cutoff $\chi \in C_c^\infty(\R^{n-1}; \R)$ with $\chi \equiv 1$ on $B_{R_0}'$. By Theorem~\ref{thm:n23}(a),
+\[
+  Q_{-\beta}^\Omega[\chi e^{-\beta x_n}] + \beta^2 \|\chi e^{-\beta x_n}\|_{L^2(\Omega)}^2
+  \le \frac{1}{2\beta}\|\nabla' \chi\|_{L^2(\R^{n-1})}^2 - \beta \delta_0 \mathcal{H}^{n-1}(E) e^{2\beta \delta_0}.
+\]
+The right-hand side tends to $-\infty$ as $\beta \to +\infty$, so it is strictly negative for all $\beta \ge \beta_1(\Omega)$ sufficiently large. By Theorem~\ref{thm:ess} and the min-max principle, $\sigma_{\disc}(-\Delta_{-\beta}^\Omega) \ne \emptyset$ for all $\beta \ge \beta_1(\Omega)$.
+
+\emph{Part (b).}
+Let $f \in C_c^2(\R^{n-1}) \setminus \{0\}$. The inward unit normal to $\Sigma := \partial\Omega_f = \{(x', f(x'))\}$ is $\nu_{\mathrm{in}}(x') = (1 + |\nabla' f(x')|^2)^{-1/2}(-\nabla' f(x'), 1)$, and the inward mean curvature of $\Sigma$ is
+\[
+  H(x') = \frac{1}{n - 1}\,\Div'\!\left(\frac{\nabla' f(x')}{\sqrt{1 + |\nabla' f(x')|^2}}\right).
+\]
+(At an outward bulge $f(x') = -1 + |x'|^2$ where $\Omega_f$ is locally convex, $H(0) = +2 > 0$.) Since $f$ is compactly supported, integrating by parts gives
+\[
+  (n - 1) \int_{\R^{n-1}} H(x')\, dx' = 0,
+  \qquad
+  (n - 1) \int_{\R^{n-1}} f(x') H(x')\, dx' = -\int_{\R^{n-1}} \frac{|\nabla' f(x')|^2}{\sqrt{1 + |\nabla' f(x')|^2}}\, dx' < 0.
+\]
+Hence $H \in C_c(\R^{n-1})$ integrates to $0$ and does not vanish identically, so there exists $x_0' \in \R^{n-1}$ with $H(x_0') > 0$.
+
+Let $p_0 := (x_0', f(x_0')) \in \Sigma$ and choose a small neighborhood $U \subset \Sigma$ of $p_0$ on which $H(s) \ge H_0 := \frac{1}{2} H(p_0) > 0$. Because $\Sigma$ is $C^2$ and flat outside a compact set, its principal curvatures $\kappa_1(s), \dots, \kappa_{n-1}(s)$ are uniformly bounded by $\kappa_{\max} := \sup_{s,j} |\kappa_j(s)| < \infty$, and there exists a tubular radius $t_0 > 0$ with $t_0 \kappa_{\max} \le 1/2$ such that the normal exponential map $\Psi : U \times [0, t_0) \to \Omega_f$, $\Psi(s, t) := s + t \nu_{\mathrm{in}}(s)$, is a $C^1$ diffeomorphism onto an open collar $\mathcal{U} \subset \Omega_f$.
+
+In Fermi coordinates $(s, t)$, $d\Psi_{(s,t)}(v, \tau) = (I - t S_s) v + \tau \nu_{\mathrm{in}}(s)$, where $S_s = -d\nu_{\mathrm{in}}(s)$ is the Weingarten shape operator on $T_s\Sigma$ with eigenvalues $\kappa_1(s),\dots,\kappa_{n-1}(s)$ and trace $(n-1)H(s)$. Thus the Euclidean volume element is $dx = J(s,t)\,d\sigma(s)\,dt$ with Weyl Jacobian
+\begin{equation}\label{eq:weyl_jac}
+  J(s, t) := \prod_{j=1}^{n-1}\bigl(1 - t \kappa_j(s)\bigr) = 1 - (n-1)H(s) t + r(s, t),
+\end{equation}
+and the gradient splits orthogonally as $|\nabla u|^2 = |\partial_t u|^2 + \langle (I - t S_s)^{-2} \nabla_\Sigma u, \nabla_\Sigma u \rangle$. Since $|t \kappa_j(s)| \le 1/2$ on $[0, t_0]$, we have the explicit uniform bounds
+\begin{equation}\label{eq:fermi_bounds}
+  \bigl\|(I - t S_s)^{-2}\bigr\| \le 4,
+  \qquad
+  0 < J(s, t) \le 2^{n-1},
+  \qquad
+  |r(s, t)| \le \sum_{k=2}^{n-1} \binom{n-1}{k} (t \kappa_{\max})^k \le 2^{n-1} \kappa_{\max}^2 t^2.
+\end{equation}
+
+Fix a nonzero $\eta \in C_c^\infty(U; \R)$ and define the piecewise linear radial cutoff $\xi(t) = 1$ on $[0, t_0/2]$ and $\xi(t) = 2(1 - t/t_0)$ on $[t_0/2, t_0]$. Set $u(s, t) := \eta(s)\xi(t) e^{-\beta t}$ on $\mathcal{U}$ and $u = 0$ on $\Omega_f \setminus \mathcal{U}$, so $u \in H^1(\Omega_f)$. Using \eqref{eq:weyl_jac} and \eqref{eq:fermi_bounds}, we estimate each contribution to $Q_{-\beta}^{\Omega_f}[u] + \beta^2 \|u\|_{L^2(\Omega_f)}^2$:
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Normal energy on $[0, t_0/2]$ minus the Robin boundary term:} On $[0, t_0/2]$ we have $\xi \equiv 1$, so $|\partial_t u|^2 + \beta^2 |u|^2 = 2\beta^2 \eta(s)^2 e^{-2\beta t}$. Elementary integration gives
+\begin{align*}
+  \int_0^{t_0/2} 2\beta^2 e^{-2\beta t}\, dt &= \beta(1 - e^{-\beta t_0}) \le \beta, \\
+  \int_0^{t_0/2} 2\beta^2 t e^{-2\beta t}\, dt &= \frac{1}{2}\bigl(1 - (1 + \beta t_0) e^{-\beta t_0}\bigr), \\
+  \int_0^{t_0/2} 2\beta^2 t^2 e^{-2\beta t}\, dt &\le \int_0^\infty 2\beta^2 t^2 e^{-2\beta t}\, dt = \frac{1}{2\beta}.
+\end{align*}
+The leading $+\beta \eta(s)^2$ cancels the Robin boundary term $-\beta \eta(s)^2$ identically, leaving
+\[
+  \int_U \eta(s)^2 \left[ -\frac{n-1}{2} H(s)\bigl(1 - (1 + \beta t_0) e^{-\beta t_0}\bigr) + \frac{2^{n-2}\kappa_{\max}^2}{\beta} \right] d\sigma(s).
+\]
+\item \emph{Normal energy tail on $[t_0/2, t_0]$:} Using $|\partial_t(\xi e^{-\beta t})|^2 + \beta^2 \xi^2 e^{-2\beta t} \le (2(\xi')^2 + 3\beta^2 \xi^2) e^{-2\beta t} \le (8 t_0^{-2} + 3\beta^2) e^{-\beta t_0}$ and $J \le 2^{n-1}$ gives at most
+\[
+  2^{n-2} t_0 \left(\frac{8}{t_0^2} + 3\beta^2\right) e^{-\beta t_0} \int_U \eta(s)^2 \, d\sigma(s).
+\]
+\item \emph{Tangential gradient energy on $[0, t_0]$:} Using $\|(I - t S_s)^{-2}\| \le 4$, $J \le 2^{n-1}$, and $\int_0^\infty e^{-2\beta t}\, dt = (2\beta)^{-1}$ gives at most
+\[
+  \frac{2^{n}}{\beta} \int_U |\nabla_\Sigma \eta(s)|^2 \, d\sigma(s).
+\]
+\end{enumerate}
+Summing (i), (ii), and (iii) and using $H(s) \ge H_0 > 0$ on $U$, we obtain the explicit non-asymptotic Fermi bound
+\begin{align}
+  \frac{Q_{-\beta}^{\Omega_f}[u] + \beta^2 \|u\|_{L^2(\Omega_f)}^2}{\int_U \eta(s)^2 \, d\sigma(s)}
+  &\le -\frac{n-1}{2} H_0\bigl(1 - (1 + \beta t_0) e^{-\beta t_0}\bigr)
+  + \frac{2^{n-2}\kappa_{\max}^2}{\beta} \nonumber\\
+  &\quad + \frac{2^n}{\beta} \frac{\int_U |\nabla_\Sigma \eta|^2\, d\sigma}{\int_U \eta^2\, d\sigma}
+  + 2^{n-2} t_0 \left(\frac{8}{t_0^2} + 3\beta^2\right) e^{-\beta t_0}. \label{eq:fermi_master}
+\end{align}
+As $\beta \to +\infty$, the first term converges to $-\frac{n-1}{2} H_0 < 0$ while every remaining term tends to $0$. Hence there exists $\beta_1(\Omega_f) < \infty$ such that $Q_{-\beta}^{\Omega_f}[u] + \beta^2 \|u\|_{L^2(\Omega_f)}^2 < 0$ for all $\beta \ge \beta_1(\Omega_f)$, which proves $\sigma_{\disc}(-\Delta_{-\beta}^{\Omega_f}) \ne \emptyset$.
+\end{proof}
+
+\section{Exact Weak-Deformation Critical Coupling Law and Radial Benchmarks}\label{sec:critical}
+
+We now prove Theorem~\ref{thm:critical}, Proposition~\ref{prop:radial}, and Theorem~\ref{thm:count}.
+
+\subsection{Proof of Theorem~\ref{thm:critical}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:critical}]
+Fix $n \ge 4$ and $\varphi \in C_c^2(\R^{n-1}) \setminus \{0\}$ with $\supp(\varphi) \subset B_R'$. Set
+\[
+  \Lambda(\varphi) := \sup_{0 \ne w \in \dot{H}^1(\R^{n-1})} \frac{\int_{\R^{n-1}} (\Delta'\varphi) |w|^2\, dx'}{\int_{\R^{n-1}} |\nabla' w|^2\, dx'}.
+\]
+Since $\int_{\R^{n-1}} \Delta'\varphi = 0$ and $\int_{\R^{n-1}} \varphi \Delta'\varphi = -\int_{\R^{n-1}} |\nabla'\varphi|^2 < 0$, the continuous function $\Delta'\varphi$ is strictly positive on some nonempty open ball $B \subset B_R'$; testing a nonzero $w \in C_c^\infty(B)$ gives $\Lambda(\varphi) > 0$. Conversely, by the $(n-1)$-dimensional Hardy inequality,
+\[
+  \int_{\R^{n-1}} (\Delta'\varphi)|w|^2\, dx'
+  \le \frac{4}{(n-3)^2}\left(\sup_{x' \in B_R'} |x'|^2 (\Delta'\varphi(x'))_+\right) \int_{\R^{n-1}} |\nabla' w|^2\, dx',
+\]
+so $\Lambda(\varphi) < \infty$ and $\kappa_*(\varphi) = \Lambda(\varphi)^{-1} \in (0,\infty)$.
+
+\emph{Step 1: Lower bound $\liminf_{\varepsilon \to 0^+} \varepsilon \beta_-(\Omega_\varepsilon) \ge \kappa_*(\varphi)$.}
+Fix any $\kappa \in (0, \kappa_*(\varphi))$. Let $M_0 := \|\nabla'\varphi\|_{L^\infty} > 0$, so $M := \|\nabla'(\varepsilon\varphi)\|_{L^\infty} = \varepsilon M_0$. Restrict to $\varepsilon > 0$ small enough that $M \le 1/2$. For any $\gamma > 0$ and any $u = v \circ \Phi^{-1}$ with $v \in C_c^\infty(\overline{\Rp})$, we start from \eqref{eq:master_fiber_lb} and apply Lemma~\ref{lem:schur} pointwise with the choice $\alpha := 1 - M$.
+
+To verify admissibility of $\alpha = 1 - M$, recall that for every $m = |\nabla' f_\varepsilon(y')| \in [0, M]$ and $r = \sqrt{1 + m^2}$, the exact algebraic identity $K(r) - m^2 = \frac{3 - r}{2}$ yields
+\begin{equation}\label{eq:exact_denom_theta}
+  \frac{3 - r}{2} - (1 - M) K(r) = M K(r) - m^2 \ge M - M^2 = M(1 - M) > 0,
+\end{equation}
+since $K(r) \ge 1$ and $M \in (0, 1/2]$. Furthermore, using $1 - (1 - M) r^2 = M r^2 - m^2$ and $r^2 - K(r) = \frac{r - 1}{2} = \frac{m^2}{2(r+1)} \le \frac{m^2}{4}$, we obtain
+\[
+  \frac{1 - (1 - M) r^2}{\frac{3 - r}{2} - (1 - M) K(r)}
+  = \frac{M r^2 - m^2}{M K(r) - m^2}
+  = 1 + \frac{M \frac{r - 1}{2}}{M K(r) - m^2}
+  \le 1 + \frac{M \cdot \frac{M^2}{4}}{M(1 - M)}
+  = 1 + \frac{M^2}{4(1 - M)}.
+\]
+Since $s(y') = r - 1 \le m^2/2$, Lemma~\ref{lem:schur} gives pointwise
+\[
+  |A + B \nabla' f_\varepsilon|^2 + |B|^2 - \frac{s}{2}|Z + B|^2
+  \ge (1 - M)|A|^2 - \frac{m^2}{4}\left(1 + \frac{M^2}{4(1-M)}\right)|Z|^2.
+\]
+Recalling that $A = \nabla' c + \gamma c \nabla' f_\varepsilon$ and $|Z|^2 = 4\gamma^2 |c|^2$, dividing by $1 - M$ yields
+\begin{equation}\label{eq:nonasymp_master}
+  \frac{Q_{-\gamma}^{\Omega_\varepsilon}[u] + \gamma^2 \|u\|_{L^2(\Omega_\varepsilon)}^2}{1 - M}
+  \ge \int_{\R^{n-1}} \left(|\nabla' c + \gamma c \nabla' f_\varepsilon|^2 - \gamma^2 |\nabla' f_\varepsilon|^2 |c|^2
+    - \rho(M)\gamma^2 |\nabla' f_\varepsilon|^2 |c|^2\right) dy',
+\end{equation}
+where
+\[
+  \rho(M) := \frac{1 + \frac{M^2}{4(1-M)}}{1 - M} - 1 = \frac{M - \frac{3}{4} M^2}{(1 - M)^2}.
+\]
+For every $M \in [0, 1/2]$, we have the exact positive decomposition
+\[
+  4 M (1 - M)^2 - \left(M - \frac{3}{4} M^2\right)
+  = \frac{M}{4}\Bigl(12(1 - 2M)^2 + 19 M(1 - 2M) + 6 M^2\Bigr) \ge 0,
+\]
+so $\rho(M) \le 4 M$. Next, expand the first two terms of \eqref{eq:nonasymp_master} and integrate by parts (the Liouville gauge cancellation, valid because $c \in C_c^\infty(\R^{n-1})$ and $f_\varepsilon \in C_c^2(\R^{n-1})$):
+\begin{align}
+  \int_{\R^{n-1}} \bigl(|\nabla' c + \gamma c \nabla' f_\varepsilon|^2 - \gamma^2 |\nabla' f_\varepsilon|^2 |c|^2\bigr)\, dy'
+  &= \int_{\R^{n-1}} \bigl(|\nabla' c|^2 + \gamma \nabla'(|c|^2) \cdot \nabla' f_\varepsilon\bigr)\, dy' \nonumber\\
+  &= \int_{\R^{n-1}} \bigl(|\nabla' c|^2 - (\varepsilon \gamma)(\Delta' \varphi) |c|^2\bigr)\, dy'. \label{eq:liouville_cancel}
+\end{align}
+Substituting \eqref{eq:liouville_cancel} and $\rho(M) \le 4M = 4\varepsilon M_0$ into \eqref{eq:nonasymp_master}, we obtain the exact non-asymptotic lower bound valid for every $\gamma > 0$ and every $\varepsilon \in (0, (2M_0)^{-1}]$:
+\begin{equation}\label{eq:weak_master_lb}
+  \frac{Q_{-\gamma}^{\Omega_\varepsilon}[u] + \gamma^2 \|u\|_{L^2(\Omega_\varepsilon)}^2}{1 - M}
+  \ge \int_{\R^{n-1}} \Bigl(|\nabla' c|^2 - (\varepsilon \gamma)(\Delta'\varphi)|c|^2 - 4 \varepsilon M_0 (\varepsilon\gamma)^2 |\nabla'\varphi|^2 |c|^2\Bigr)\, dy'.
+\end{equation}
+Now let $\gamma$ range over $(0, \kappa/\varepsilon]$, so $\tilde{\kappa} := \varepsilon\gamma \in (0, \kappa]$. By definition of $\kappa_*(\varphi)$ and the Hardy inequality in $\R^{n-1}$,
+\begin{align*}
+  \int_{\R^{n-1}} \Bigl(|\nabla' c|^2 - \tilde{\kappa}(\Delta'\varphi)|c|^2\Bigr)\, dy'
+  &\ge \left(1 - \frac{\kappa}{\kappa_*(\varphi)}\right) \int_{\R^{n-1}} |\nabla' c|^2\, dy', \\
+  4 \varepsilon M_0 \tilde{\kappa}^2 \int_{\R^{n-1}} |\nabla'\varphi|^2 |c|^2\, dy'
+  &\le \frac{16 \varepsilon M_0 \kappa^2}{(n-3)^2}\left(\sup_{y' \in B_R'} |y'|^2 |\nabla'\varphi(y')|^2\right) \int_{\R^{n-1}} |\nabla' c|^2\, dy'.
+\end{align*}
+Hence there exists $\varepsilon_0(\kappa) > 0$ such that for all $\varepsilon \in (0, \varepsilon_0(\kappa)]$ and all $\gamma \in (0, \kappa/\varepsilon]$, the right-hand side of \eqref{eq:weak_master_lb} is nonnegative for all $u \in H^1(\Omega_\varepsilon)$. By Theorem~\ref{thm:ess}, $\sigma_{\disc}(-\Delta_{-\gamma}^{\Omega_\varepsilon}) = \emptyset$ for all $\gamma \in (0, \kappa/\varepsilon]$, so $\varepsilon \beta_-(\Omega_\varepsilon) \ge \kappa$ for all $\varepsilon \le \varepsilon_0(\kappa)$. Since $\kappa < \kappa_*(\varphi)$ was arbitrary, $\liminf_{\varepsilon \to 0^+} \varepsilon \beta_-(\Omega_\varepsilon) \ge \kappa_*(\varphi)$.
+
+\emph{Step 2: Upper bound $\limsup_{\varepsilon \to 0^+} \varepsilon \beta_+(\Omega_\varepsilon) \le \kappa_*(\varphi)$.}
+Fix any $\kappa > \kappa_*(\varphi)$. By definition of $\kappa_*(\varphi)$ and density of $C_c^\infty(\R^{n-1})$ in $\dot{H}^1(\R^{n-1})$, there exists $w_0 \in C_c^\infty(\R^{n-1}) \setminus \{0\}$ such that
+\[
+  \int_{\R^{n-1}} \bigl(|\nabla' w_0|^2 - \kappa (\Delta'\varphi)|w_0|^2\bigr)\, dy' =: -\delta_1 < 0.
+\]
+Note that $\int_{\R^{n-1}} (\Delta'\varphi)|w_0|^2\, dy' > \kappa^{-1} \int_{\R^{n-1}} |\nabla' w_0|^2\, dy' > 0$, so for every $\tilde{\kappa} \ge \kappa$,
+\begin{equation}\label{eq:w0_neg}
+  \int_{\R^{n-1}} \bigl(|\nabla' w_0|^2 - \tilde{\kappa}(\Delta'\varphi)|w_0|^2\bigr)\, dy' \le -\delta_1.
+\end{equation}
+
+We cover all $\gamma \ge \kappa/\varepsilon$ in two seamlessly matched regimes separated by a fixed constant $K_0 = K_0(\varphi) > \kappa$ determined in Regime~2 below.
+
+\emph{Regime 2 ($\varepsilon\gamma \ge K_0$, Fermi upper tail).}
+Choose $x_0' \in \R^{n-1}$ with $\Delta'\varphi(x_0') > 0$ and a small ball $B_\rho'(x_0')$ on which $\Delta'\varphi(x') \ge 2 h_0 > 0$. For $f_\varepsilon = \varepsilon \varphi$, we have the uniform curvature and normal bounds $|\nabla' f_\varepsilon| \le \varepsilon M_0$, $|\nabla'^2 f_\varepsilon| \le \varepsilon M_2$, whence the principal curvatures of $\Sigma_\varepsilon := \partial\Omega_\varepsilon$ satisfy $\kappa_{\max}(\varepsilon) \le C_1 \varepsilon$, the inward unit normal satisfies $|\nu_{\mathrm{in}}(x_1') - \nu_{\mathrm{in}}(x_2')| \le L_\varphi \varepsilon |x_1' - x_2'|$, and on $U_\varepsilon := \{(x', \varepsilon\varphi(x')) : x' \in B_\rho'(x_0')\}$ the mean curvature satisfies $(n-1)H_\varepsilon(s) = \varepsilon\Delta'\varphi(x') + O(\varepsilon^3) \ge \varepsilon h_0$ for all small $\varepsilon$.
+
+We verify explicitly that the global tubular injectivity radius of $\Psi_\varepsilon(s,t) = s + t\nu_{\mathrm{in}}(s)$ satisfies $t_0(\varepsilon) \ge c_0/\varepsilon$ with $c_0 := \min\bigl((4 L_\varphi)^{-1}, (2 C_1)^{-1}\bigr)$: indeed, if $(x_1', \varepsilon\varphi(x_1')) + t_1 \nu_{\mathrm{in}}(x_1') = (x_2', \varepsilon\varphi(x_2')) + t_2 \nu_{\mathrm{in}}(x_2')$ with $t_1, t_2 \in [0, c_0/\varepsilon]$ and $\varepsilon M_0 \le 1$, then $\nu_{\mathrm{in},n} \ge (1 + \varepsilon^2 M_0^2)^{-1/2} \ge 1/2$, so the vertical component gives $|t_1 - t_2| \le 2(\varepsilon M_0 + c_0 L_\varphi)|x_1' - x_2'|$, and substituting into the horizontal component yields
+\[
+  |x_1' - x_2'| \le \Bigl(2\varepsilon M_0(\varepsilon M_0 + c_0 L_\varphi) + c_0 L_\varphi\Bigr)|x_1' - x_2'|.
+\]
+Since $c_0 L_\varphi \le 1/4$, for $\varepsilon$ small enough that $2\varepsilon M_0(\varepsilon M_0 + 1/4) < 1/4$, the bracket is strictly less than $1/2$, forcing $x_1' = x_2'$ and hence $t_1 = t_2$. Moreover, for every $t > 0$ and $\varepsilon M_0 < 1$, writing $(z', z_n) := (x', \varepsilon\varphi(x')) + t\nu_{\mathrm{in}}(x')$ yields
+\[
+  z_n - \varepsilon\varphi(z')
+  = t\nu_{\mathrm{in},n}(x') - \varepsilon\bigl(\varphi(z') - \varphi(x')\bigr)
+  \ge t\bigl(\nu_{\mathrm{in},n}(x') - \varepsilon M_0 |\nu_{\mathrm{in}}'(x')|\bigr)
+  \ge t\nu_{\mathrm{in},n}(x')(1 - \varepsilon^2 M_0^2) > 0,
+\]
+so $\Psi_\varepsilon(U_\varepsilon \times (0, t_0(\varepsilon))) \subset \Omega_\varepsilon$.
+
+Pick a fixed nonzero $\eta_0 \in C_c^\infty(B_\rho'(x_0'); \R)$ and pull it back to $\Sigma_\varepsilon$ via $\eta_\varepsilon(x', \varepsilon\varphi(x')) := \eta_0(x')$; for $\varepsilon M_0 \le 1$, the surface gradient Rayleigh quotient $Q_\eta(\varepsilon) := \int_{U_\varepsilon} |\nabla_{\Sigma_\varepsilon} \eta_\varepsilon|^2 d\sigma / \int_{U_\varepsilon} \eta_\varepsilon^2 d\sigma$ is uniformly bounded by a constant $C_\eta$ depending only on $\eta_0$. Setting $\gamma = \tilde{\kappa}/\varepsilon$, $t_0 = c_0/\varepsilon$, and dividing \eqref{eq:fermi_master} by $\varepsilon$ gives
+\begin{align*}
+  \frac{Q_{-\gamma}^{\Omega_\varepsilon}[u] + \gamma^2 \|u\|_{L^2(\Omega_\varepsilon)}^2}{\varepsilon \int_{U_\varepsilon} \eta_\varepsilon^2\, d\sigma}
+  &\le -\frac{h_0}{2}\!\left(1 - \left(1 + \frac{c_0 \tilde{\kappa}}{\varepsilon^2}\right) e^{-c_0 \tilde{\kappa}/\varepsilon^2}\right)
+  + \frac{2^{n-2} C_1^2 \varepsilon^2}{\tilde{\kappa}} \\
+  &\quad + \frac{2^n C_\eta}{\tilde{\kappa}}
+  + 2^{n-2} c_0 \left(\frac{8}{c_0^2} + \frac{3\tilde{\kappa}^2}{\varepsilon^4}\right) e^{-c_0 \tilde{\kappa}/\varepsilon^2}.
+\end{align*}
+Fix $K_0 := \max\!\bigl(\kappa + 1,\, 4 \cdot 2^n C_\eta / h_0\bigr)$. For all $\tilde{\kappa} \ge K_0$, we have $2^n C_\eta / \tilde{\kappa} \le h_0 / 4$. Moreover, once $c_0 K_0 / \varepsilon^2 > 2$, the function $\tilde{\kappa} \mapsto \tilde{\kappa}^2 e^{-c_0 \tilde{\kappa}/\varepsilon^2}$ is strictly decreasing on $[K_0, \infty)$, so every exponential tail and $O(\varepsilon^2/\tilde{\kappa})$ term is uniformly bounded by $o_\varepsilon(1)$ across all $\tilde{\kappa} \ge K_0$. Hence there exists $\varepsilon_2 > 0$ such that for all $\varepsilon \in (0, \varepsilon_2]$ and all $\gamma \ge K_0/\varepsilon$, we have $\sigma_{\disc}(-\Delta_{-\gamma}^{\Omega_\varepsilon}) \ne \emptyset$.
+
+\emph{Regime 1 ($\kappa \le \varepsilon\gamma \le K_0$, exact flattened ansatz).}
+Test the function $u(x', x_n) := w_0(x') e^{-\gamma(x_n - \varepsilon\varphi(x'))} \in H^1(\Omega_\varepsilon)$, whose flattened pullback is $v(y', y_n) = w_0(y') e^{-\gamma y_n}$. Since $\partial_n v + \gamma v \equiv 0$, substituting into \eqref{eq:flat_id}, expanding $|\nabla' w_0 + \gamma w_0 \nabla' f_\varepsilon|^2$, integrating by parts, and applying the exact square-remainder identity
+\[
+  |\nabla' f_\varepsilon|^2 - 2\bigl(\sqrt{1 + |\nabla' f_\varepsilon|^2} - 1\bigr)
+  = \bigl(\sqrt{1 + |\nabla' f_\varepsilon|^2} - 1\bigr)^2
+\]
+yields the exact identity
+\begin{equation}\label{eq:exact_ansatz_id}
+  2\gamma\bigl(Q_{-\gamma}^{\Omega_\varepsilon}[u] + \gamma^2 \|u\|_{L^2(\Omega_\varepsilon)}^2\bigr)
+  = \int_{\R^{n-1}} \Bigl(|\nabla' w_0|^2 - (\varepsilon\gamma)(\Delta'\varphi)|w_0|^2
+    + \gamma^2\bigl(\sqrt{1 + \varepsilon^2|\nabla'\varphi|^2} - 1\bigr)^2 |w_0|^2\Bigr)\, dy'.
+\end{equation}
+Since $\sqrt{1 + \tau^2} - 1 \le \frac{1}{2}\tau^2$, for every $\gamma \in [\kappa/\varepsilon, K_0/\varepsilon]$ the third term is bounded by
+\[
+  \frac{1}{4}\varepsilon^2 (\varepsilon\gamma)^2 \int_{\R^{n-1}} |\nabla'\varphi|^4 |w_0|^2\, dy'
+  \le \frac{1}{4}\varepsilon^2 K_0^2 \int_{\R^{n-1}} |\nabla'\varphi|^4 |w_0|^2\, dy'.
+\]
+Combining this with \eqref{eq:w0_neg}, there exists $\varepsilon_1 > 0$ such that for all $\varepsilon \in (0, \varepsilon_1]$ and all $\gamma \in [\kappa/\varepsilon, K_0/\varepsilon]$, the right-hand side of \eqref{eq:exact_ansatz_id} is strictly negative.
+
+Putting Regimes 1 and 2 together, for all $\varepsilon \in (0, \min(\varepsilon_1, \varepsilon_2)]$ and all $\gamma \ge \kappa/\varepsilon$, we have $\sigma_{\disc}(-\Delta_{-\gamma}^{\Omega_\varepsilon}) \ne \emptyset$, so $\varepsilon \beta_+(\Omega_\varepsilon) \le \kappa$. Because $\kappa > \kappa_*(\varphi)$ was arbitrary and $\beta_-(\Omega_\varepsilon) \le \beta_+(\Omega_\varepsilon)$, we conclude \eqref{eq:crit_law}.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:radial} and Theorem~\ref{thm:count}}
+
+\begin{proof}[Proof of Proposition~\ref{prop:radial}]
+\emph{Part (a).} Let $V(r) := \Delta'\varphi(r) \in L^\infty_c([0,\infty))$. Expanding any $w \in C_c^\infty(\R^d) \setminus \{0\}$ in orthonormal spherical harmonics $Y_{\ell,m}$ on $S^{d-1}$ as
+\[
+  w(r\theta) = \sum_{\ell=0}^\infty \sum_m w_{\ell,m}(r) Y_{\ell,m}(\theta),
+\]
+we obtain
+\begin{align*}
+  \int_{\R^d} V(|x'|)|w(x')|^2\, dx' &= \sum_{\ell,m} \int_0^\infty V(r)|w_{\ell,m}(r)|^2 r^{d-1}\, dr, \\
+  \int_{\R^d} |\nabla' w(x')|^2\, dx' &= \sum_{\ell,m} \int_0^\infty \left(|w_{\ell,m}'(r)|^2 + \frac{\ell(\ell+d-2)}{r^2}|w_{\ell,m}(r)|^2\right) r^{d-1}\, dr.
+\end{align*}
+For every mode with $\ell \ge 1$ and $\int_0^\infty V|w_{\ell,m}|^2 r^{d-1} dr > 0$, the centrifugal term $\ell(\ell+d-2)r^{-2}|w_{\ell,m}|^2$ is strictly positive while the numerator is unchanged, so replacing $w_{\ell,m}(r)Y_{\ell,m}(\theta)$ by the radial function $w_{\ell,m}(r)Y_{0,0}$ strictly increases the Rayleigh quotient. By standard maximization of ratios of sums, the supremum $\Lambda(\varphi)$ equals the supremum over radial functions $w = w(r)$, and every extremizer must have $w_{\ell,m} \equiv 0$ for all $\ell \ge 1$.
+
+\emph{Part (b).} Direct evaluation of \eqref{eq:phi_pw} verifies $\varphi_{\mathrm{pw}}(1/2^-) = \varphi_{\mathrm{pw}}(1/2^+) = -5/24$, $\varphi_{\mathrm{pw}}'(1/2^-) = \varphi_{\mathrm{pw}}'(1/2^+) = 7/6$, and $\varphi_{\mathrm{pw}}(1) = \varphi_{\mathrm{pw}}'(1) = 0$, so $\varphi_{\mathrm{pw}} \in C_c^{1,1}(\R^3)$ with $\Delta'\varphi_{\mathrm{pw}} = 7\,\mathbf{1}_{[0,1/2)} - \mathbf{1}_{(1/2,1)}$ and $\int_0^1 r^2 \Delta'\varphi_{\mathrm{pw}}(r)\, dr = 0$.
+
+By Part (a), $\kappa_*(\pm\varphi_{\mathrm{pw}})$ is the smallest positive value of $\kappa$ for which $-\Delta' w = \kappa (\pm \Delta'\varphi_{\mathrm{pw}}) w$ admits a nontrivial radial solution $w \in \dot{H}^1(\R^3)$ (necessarily $C^1$ across $r = 1/2$ and $r = 1$, and harmonic for $r > 1$). Writing $u(r) := r w(r)$ in $d = 3$ converts the radial PDE into $-u''(r) = \kappa (\pm \Delta'\varphi_{\mathrm{pw}}(r)) u(r)$ with $u(0) = 0$. On $r > 1$, $u'' = 0$ and $w(r) = u(r)/r \in \dot{H}^1(\R^3)$ forces $u(r) = \mathrm{const}$, hence $u'(1) = 0$.
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{Outward bump ($\varphi_{\mathrm{pw}}$):} $u'' + 7\kappa u = 0$ on $(0,1/2)$ with $u(0) = 0$ gives $u(r) = c_1 \sin(\sqrt{7\kappa}\,r)$, while $u'' - \kappa u = 0$ on $(1/2,1)$ with $u'(1) = 0$ gives $u(r) = c_2 \cosh(\sqrt{\kappa}(1-r))$. Matching $u'/u$ at $r = 1/2$ with $\mu := \sqrt{\kappa}/2$ yields $\sqrt{7}\cot(\sqrt{7}\mu) = -\tanh(\mu)$. The principal (nodeless) eigenfunction satisfies $\sqrt{7}\mu \in (\pi/2, \pi)$, on which $F_{\mathrm{out}}(\mu) := \sqrt{7}\cos(\sqrt{7}\mu)\cosh(\mu) + \sin(\sqrt{7}\mu)\sinh(\mu)$ satisfies $F_{\mathrm{out}}'(\mu) = -6\sin(\sqrt{7}\mu)\cosh(\mu) + 2\sqrt{7}\cos(\sqrt{7}\mu)\sinh(\mu) < 0$, ensuring a unique root $\mu_{\mathrm{out}}$.
+\item \emph{Inward indentation ($-\varphi_{\mathrm{pw}}$):} $u'' - 7\kappa u = 0$ on $(0,1/2)$ with $u(0) = 0$ gives $u(r) = c_1 \sinh(\sqrt{7\kappa}\,r)$, while $u'' + \kappa u = 0$ on $(1/2,1)$ with $u'(1) = 0$ gives $u(r) = c_2 \cos(\sqrt{\kappa}(1-r))$. Matching $u'/u$ at $r = 1/2$ yields $\sqrt{7}\coth(\sqrt{7}\mu) = \tan(\mu)$. The principal (nodeless) solution lies in $(0, \pi/2)$, on which $\mu \mapsto \tan(\mu) - \sqrt{7}\coth(\sqrt{7}\mu)$ is strictly increasing from $-\infty$ to $+\infty$, ensuring a unique root $\mu_{\mathrm{in}}$.
+\end{itemize}
+Exact rational interval evaluation of $F_{\mathrm{out}}$ and $F_{\mathrm{in}}$ (carried out in \nolinkurl{verify/verify_zero_float.py}) certifies $\mu_{\mathrm{out}} \in (0.67653349346, 0.67653349348)$ and $\mu_{\mathrm{in}} \in (1.21052086636, 1.21052086637)$, whence $\kappa_*(\varphi_{\mathrm{pw}}) \in (1.830790271, 1.830790272)$, $\kappa_*(-\varphi_{\mathrm{pw}}) \in (5.861443071, 5.861443072)$, and $\kappa_*(-\varphi_{\mathrm{pw}})/\kappa_*(\varphi_{\mathrm{pw}}) \in (3.2015917, 3.2015918) > 3.2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:count}]
+Define the linear operator $J : H^1(\R^{n-1}) \to H^1(\Omega_f)$ by $(J\tilde{c})(x', x_n) := \sqrt{2\beta}\,\tilde{c}(x') e^{-\beta x_n}$. For every $\tilde{c} \in H^1(\R^{n-1})$,
+\[
+  \|J\tilde{c}\|_{L^2(\Omega_f)}^2
+  = 2\beta \int_{\R^{n-1}} |\tilde{c}(x')|^2 \left(\int_{f(x')}^\infty e^{-2\beta x_n}\, dx_n\right) dx'
+  = \int_{\R^{n-1}} e^{-2\beta f(x')} |\tilde{c}(x')|^2\, dx',
+\]
+so $J$ extends to an isometry from $L^2(\R^{n-1}, e^{-2\beta f} dx')$ into $L^2(\Omega_f)$. Moreover, writing $v(y', y_n) := (J\tilde{c})(y', y_n + f(y')) = \tilde{c}(y') e^{-\beta f(y')} \phi_\beta(y_n)$ and substituting into \eqref{eq:flat_id} (where $\partial_n v + \beta v \equiv 0$ and $\nabla' v - (\partial_n v)\nabla' f = e^{-\beta f}(\nabla' \tilde{c})\phi_\beta$) yields the exact identity
+\[
+  Q_{-\beta}^{\Omega_f}[J\tilde{c}] + \beta^2 \|J\tilde{c}\|_{L^2(\Omega_f)}^2 = q_{\eff}[\tilde{c}]
+  \qquad \forall\, \tilde{c} \in H^1(\R^{n-1}).
+\]
+If $H_{\eff}(\beta, f)$ has $k$ strictly negative eigenvalues (counting multiplicity), then there exists a $k$-dimensional subspace $W \subset H^1(\R^{n-1})$ on which $q_{\eff}[\tilde{c}] < 0$ for all $\tilde{c} \in W \setminus \{0\}$. Because $J$ is an isometry, $J(W) \subset H^1(\Omega_f)$ is a $k$-dimensional subspace on which $Q_{-\beta}^{\Omega_f}[u] < -\beta^2 \|u\|_{L^2(\Omega_f)}^2$ for all $u \in J(W) \setminus \{0\}$. Since $\inf \sigma_{\ess}(-\Delta_{-\beta}^{\Omega_f}) = -\beta^2$ by Theorem~\ref{thm:ess}, the min-max principle~\cite{ReedSimonIV} implies $N(-\beta^2; -\Delta_{-\beta}^{\Omega_f}) \ge k$.
+\end{proof}
+
+\section{Smooth Radial Benchmarks, Independent 4D PDE Validation, and Formal Verification}\label{sec:verify}
+
+To corroborate Theorem~\ref{thm:critical} and Corollary~\ref{cor:universal_ce} independently, Table~\ref{tab:smooth_bench} records the radial Birman-Schwinger thresholds $\kappa_*(\pm\varphi_3)$ for the smooth $C_c^{2,1}$ profile $\varphi_3(r) = -(1-r^2)_+^3$ across dimensions $n \in \{4,5,6,8\}$, where $\Delta'\varphi_3(r) = 6(1-r^2)(d - (d+4)r^2)$ ($d = n-1$) integrates to zero on $B_1'$. As the dimension grows, the outward versus inward asymmetry increases sharply from $3.067$ at $n = 4$ to $12.919$ at $n = 8$.
+
+\begin{table}[ht]
+\centering
+\caption{Radial Birman-Schwinger thresholds $\kappa_*(\pm\varphi_3)$ for $\varphi_3(r) = -(1 - r^2)_+^3 \in C_c^{2,1}(\R^{n-1})$ across dimensions $n \in \{4,5,6,8\}$ (computed via finite elements with exact exterior harmonic boundary energy $(n-3)w(1)^2$).}
+\label{tab:smooth_bench}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Dimension & Outward $\kappa_*(\varphi_3)$ & Inward $\kappa_*(-\varphi_3)$ & Ratio $\kappa_*(-\varphi_3)/\kappa_*(\varphi_3)$ \\
+\midrule
+$n = 4$ ($d = 3$) & $0.97090965$ & $2.97823694$ & $3.06747$ \\
+$n = 5$ ($d = 4$) & $1.35923697$ & $6.83144353$ & $5.02594$ \\
+$n = 6$ ($d = 5$) & $1.69295958$ & $12.37883486$ & $7.31195$ \\
+$n = 8$ ($d = 7$) & $2.30686870$ & $29.80270343$ & $12.91912$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We further validated the full four-dimensional axisymmetric Robin Laplacian $-\Delta_{-\beta}^{\Omega_\varepsilon}$ directly in flattened cylindrical coordinates $(r, y_4) \in [0,\infty)^2$ by expanding the vertical profile $v(r, y_4) = e^{-\beta y_4}\sum_{k=0}^{K-1} u_k(r) L_k(2\beta y_4)$ in $K = 6$ orthonormal Laguerre modes (so the ground-state mode $k = 0$ is exact with zero vertical discretization error) paired with piecewise linear radial finite elements ($N_r = 48$) and exact exterior radial Dirichlet-to-Neumann coupling $R_{\max} \|u(R_{\max})\|^2$:
+\begin{itemize}[leftmargin=1.5em]
+\item At $\varepsilon = 1/4$ and $\beta = 1$ (Corollary~\ref{cor:universal_ce}), the shifted quadratic form $Q_{-1}^{\Omega} + \|\cdot\|^2$ is strictly positive definite for both signs (minimum discrete matrix eigenvalues $+6.6557 \times 10^{-3}$ outward and $+7.5944 \times 10^{-3}$ inward), confirming the total absence of bound states below $-1$.
+\item At $\varepsilon = 0.02$, the direct 4D PDE onset of the first negative eigenvalue occurs at $\varepsilon\beta_c = 0.971709$ (outward, within $0.08\%$ of $\kappa_*(\varphi_3) = 0.970910$) and $\varepsilon\beta_c = 2.986994$ (inward, within $0.29\%$ of $\kappa_*(-\varphi_3) = 2.978237$).
+\end{itemize}
+
+All computational and algebraic certificates are archived in the public MIT companion repository \url{https://github.com/lluiseriksson/robin-deformed-halfspace-dichotomy} under four independent verification layers:
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Zero-float exact rational certification} (\nolinkurl{verify/verify_zero_float.py}): AST-audited with $(0,0,0)$ float literals, float/math calls, and floating-point imports; certifies all Schur and weak-deformation polynomial identities, the complete rational inequality chain of Corollary~\ref{cor:universal_ce} ($\frac{165}{2048} < \frac{1}{4}$), the exact $C^{1,1}$ matching of $\varphi_{\mathrm{pw}}$, and exact rational interval enclosures of $\mu_{\mathrm{out}}$, $\mu_{\mathrm{in}}$, $\kappa_*(\pm\varphi_{\mathrm{pw}})$, and their ratio via Taylor series with certified Lagrange remainders.
+\item \emph{50-digit high-precision and 4D PDE certification} (\nolinkurl{verify/hp_check.py}): confirms all transcendental roots, the sharp 1D orthogonal-complement trace constant $2\beta$, the $n = 3$ radial logarithmic integral bound, and the exact counterexample LHS ($0.072332018251\dots < \frac{165}{2048}$) to 50 decimal digits in \texttt{mpmath}, plus the Laguerre-FEM 4D PDE validation above.
+\item \emph{Adversarial test suite} (\nolinkurl{tests/test_verification.py}, executed under \texttt{pytest -W error}): verifies all positive certificates together with negative controls testing the $m = 2\sqrt{2}$ Schur slope boundary, the vanishing of the Hardy constant at $n = 3$, the failure of Lemma~\ref{lem:1d_trace} without orthogonality $w \perp \phi_\beta$, the sign crossing of the 4D PDE across $\kappa_*$, and sign flips outside certified root brackets.
+\item \emph{Pure \texttt{Init}-only Lean 4.36.0 formalization} (files \nolinkurl{lean/RobinHalfSpaceDichotomy.lean} and \nolinkurl{lean/AuditAxioms.lean}): compiled with \texttt{-DwarningAsError=true}, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, and all 18 audited theorems strictly within axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$. To be completely transparent about scope, the Lean~4 development formally machine-checks the core algebraic, polynomial, Schur-complement, Bernstein, rational-chain, and dimensional-threshold theorems (Lemma~\ref{lem:schur} and the algebraic cores of Theorems~\ref{thm:n23}, \ref{thm:n4_refute}, \ref{thm:critical}, Corollary~\ref{cor:universal_ce}, and Proposition~\ref{prop:radial}), while the functional-analytic PDE steps (Weyl sequences, IMS localization, Rellich-Kondrachov compactness, Gauss-Green, Hardy/Sobolev inequalities, and Fermi coordinates) are proved analytically in Sections~\ref{sec:ess} through~\ref{sec:critical}.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+
+\bibitem{AIMShapeSurface2017}
+D.~Krej\v{c}i\v{r}\'{\i}k, S.~Larson, and V.~Lotoreichik (organizers),
+\emph{Shape Optimization with Surface Interactions},
+American Institute of Mathematics Problem List, \url{http://aimpl.org/shapesurface/1/}, Problem~1.4 (posed by V.~Lotoreichik), 2017.
+
+\bibitem{Aubin1976}
+T.~Aubin,
+\emph{Probl\`emes isop\'erim\'etriques et espaces de Sobolev},
+J. Differential Geom. \textbf{11} (1976), 573-598.
+
+\bibitem{EvansGariepy2015}
+L.~C.~Evans and R.~F.~Gariepy,
+\emph{Measure Theory and Fine Properties of Functions},
+Revised edition, CRC Press, Boca Raton, FL, 2015.
+
+\bibitem{ExnerKondejLotoreichik2018}
+P.~Exner, S.~Kondej, and V.~Lotoreichik,
+\emph{Asymptotics of the bound state induced by $\delta$-interaction supported on a weakly deformed plane},
+J. Math. Phys. \textbf{59} (2018), 013501.
+
+\bibitem{ExnerMinakov2014}
+P.~Exner and A.~Minakov,
+\emph{Curvature-induced bound states in Robin waveguides and their asymptotical properties},
+J. Math. Phys. \textbf{55} (2014), 122101.
+
+\bibitem{Kato1995}
+T.~Kato,
+\emph{Perturbation Theory for Linear Operators},
+Reprint of the 1980 edition, Springer, Berlin, 1995.
+
+\bibitem{KrejcirikLotoreichik2018}
+D.~Krej\v{c}i\v{r}\'{\i}k and V.~Lotoreichik,
+\emph{Optimisation of the lowest Robin eigenvalue in the exterior of a compact set},
+J. Convex Anal. \textbf{25} (2018), 319-337.
+
+\bibitem{PankrashkinPopoff2015}
+K.~Pankrashkin and N.~Popoff,
+\emph{Mean curvature bounds and eigenvalues of Robin Laplacians},
+Calc. Var. Partial Differential Equations \textbf{54} (2015), 1947-1961.
+
+\bibitem{PankrashkinPopoff2016}
+K.~Pankrashkin and N.~Popoff,
+\emph{An effective Hamiltonian for the eigenvalue asymptotics of the Robin Laplacian with a large parameter},
+J. Math. Pures Appl. \textbf{106} (2016), 615-642.
+
+\bibitem{ReedSimonIV}
+M.~Reed and B.~Simon,
+\emph{Methods of Modern Mathematical Physics. IV. Analysis of Operators},
+Academic Press, New York, 1978.
+
+\bibitem{Simon1976}
+B.~Simon,
+\emph{The bound state of weakly coupled Schr\"odinger operators in one and two dimensions},
+Ann. Phys. \textbf{97} (1976), 279-288.
+
+\bibitem{Talenti1976}
+G.~Talenti,
+\emph{Best constant in Sobolev inequality},
+Ann. Mat. Pura Appl. \textbf{110} (1976), 353-372.
+
+\end{thebibliography}
+
+\end{document}

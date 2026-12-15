@@ -1,0 +1,83 @@
+name: Verification CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-verification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy scipy mpmath pytest
+      - name: Run AST-pure zero-float exact rational verifier
+        run: python -W error verify/verify_zero_float.py
+      - name: Run 50-digit mpmath and 4D Laguerre-FEM PDE verifier
+        run: python -W error verify/hp_check.py
+      - name: Run pytest suite with adversarial negative controls
+        run: pytest -W error -v tests/test_verification.py
+      - name: Cross-check paper constants against verifiers
+        run: python -W error verify/check_paper_constants.py
+
+  lean4-formalization:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.36.0 via elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build Lean 4.36.0 Init-only formalization with warningAsError
+        working-directory: lean
+        run: lake build
+      - name: Audit axioms and forbid sorry/admit/native_decide
+        working-directory: lean
+        run: |
+          python3 - <<'EOF'
+          import pathlib, subprocess, sys
+          for p in sorted(pathlib.Path(".").glob("*.lean")):
+              text = p.read_text(encoding="utf-8")
+              # Strip comments before scanning for forbidden tokens
+              for tok in ("sorry", "admit", "native_decide"):
+                  lines = [ln for ln in text.splitlines() if not ln.strip().startswith("--")]
+                  # Check outside block comments via simple check on non-comment lines
+                  code_no_block = []
+                  in_block = False
+                  for ln in lines:
+                      if "/-" in ln:
+                          in_block = True
+                      if not in_block:
+                          code_no_block.append(ln)
+                      if "-/" in ln:
+                          in_block = False
+                  joined = "\n".join(code_no_block)
+                  if tok in joined:
+                      sys.exit(f"Forbidden token {tok!r} found in {p}")
+          res = subprocess.run(
+              ["lake", "env", "lean", "-DwarningAsError=true", "AuditAxioms.lean"],
+              capture_output=True, text=True, check=True
+          )
+          print(res.stdout)
+          allowed = {"propext", "Quot.sound"}
+          count = 0
+          for line in res.stdout.splitlines():
+              if "does not depend on any axioms" in line:
+                  count += 1
+              elif "depends on axioms:" in line:
+                  count += 1
+                  ax_part = line.split("depends on axioms:", 1)[1].strip().strip("[]")
+                  axioms = {a.strip() for a in ax_part.split(",") if a.strip()}
+                  bad = axioms - allowed
+                  if bad:
+                      sys.exit(f"Disallowed axioms {bad} in line: {line}")
+          assert count == 18, f"Expected 18 audited theorems, got {count}"
+          print(f"AXIOM_AUDIT_PASS ({count}/18 theorems strictly within {sorted(allowed)})")
+          EOF
