@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 Exact zero-float verification for:
-"Sharp Dimensional Dichotomy and Exact Critical Coupling for Negative Robin
-Eigenvalues on Locally Deformed Half-Spaces" (Lluis Eriksson).
+"Sharp Dimensional Dichotomy and Asymptotically Sharp Critical Coupling for
+Negative Robin Eigenvalues on Locally Deformed Half-Spaces" (Lluis Eriksson).
 
 Uses strictly integer and fractions.Fraction arithmetic (AST=(0,0,0):
 zero float literals, zero float/math/numpy/scipy/mpmath imports or calls).
@@ -10,7 +10,6 @@ zero float literals, zero float/math/numpy/scipy/mpmath imports or calls).
 
 import ast
 import os
-import sys
 from fractions import Fraction
 
 
@@ -46,7 +45,6 @@ def ast_purity_check(filepath):
 
 
 # --- Exact Rational Interval Arithmetic for Elementary Functions ---
-# All series have explicit, certified Lagrange remainder bounds.
 
 def factorial_int(n):
     res = 1
@@ -57,10 +55,7 @@ def factorial_int(n):
 
 def exp_interval(x, N=18):
     """Certified rational enclosure [lo, hi] for exp(x) for rational x >= 0."""
-    assert isinstance(x, Fraction) and x >= 0
-    # Need N+1 > x so geometric bound on tail works cleanly:
-    # For x >= 0, R_N = sum_{k=N+1}^\infty x^k / k! <= (x^{N+1}/(N+1)!) * (1 / (1 - x/(N+2))).
-    assert x < N + 2
+    assert isinstance(x, Fraction) and x >= 0 and x < N + 2
     s = Fraction(0)
     term = Fraction(1)
     for k in range(N + 1):
@@ -69,42 +64,26 @@ def exp_interval(x, N=18):
         s += term
     next_term = term * x / (N + 1)
     ratio = x / (N + 2)
-    tail_hi = next_term / (1 - ratio)
-    return (s, s + tail_hi)
+    return (s, s + next_term / (1 - ratio))
 
 
 def sin_cos_interval(x, N=16):
     """Certified rational enclosures for sin(x) and cos(x) for x in [0, 4]."""
     assert isinstance(x, Fraction) and Fraction(0) <= x <= Fraction(4)
-    # Alternating Taylor series: once k >= 2*N and x^2 / ((2k+1)(2k+2)) < 1,
-    # terms strictly decrease in magnitude and alternate in sign.
     assert x * x < (2 * N + 1) * (2 * N + 2)
-    # sin(x) = sum_{k=0}^{N-1} (-1)^k x^{2k+1}/(2k+1)! + R_sin
     s_sin = Fraction(0)
     for k in range(N):
         t = (x ** (2 * k + 1)) / factorial_int(2 * k + 1)
-        if k % 2 == 0:
-            s_sin += t
-        else:
-            s_sin -= t
+        s_sin = s_sin + t if k % 2 == 0 else s_sin - t
     rem_sin = (x ** (2 * N + 1)) / factorial_int(2 * N + 1)
-    if N % 2 == 0:
-        sin_iv = (s_sin, s_sin + rem_sin)
-    else:
-        sin_iv = (s_sin - rem_sin, s_sin)
+    sin_iv = (s_sin, s_sin + rem_sin) if N % 2 == 0 else (s_sin - rem_sin, s_sin)
 
     s_cos = Fraction(0)
     for k in range(N):
         t = (x ** (2 * k)) / factorial_int(2 * k)
-        if k % 2 == 0:
-            s_cos += t
-        else:
-            s_cos -= t
+        s_cos = s_cos + t if k % 2 == 0 else s_cos - t
     rem_cos = (x ** (2 * N)) / factorial_int(2 * N)
-    if N % 2 == 0:
-        cos_iv = (s_cos, s_cos + rem_cos)
-    else:
-        cos_iv = (s_cos - rem_cos, s_cos)
+    cos_iv = (s_cos, s_cos + rem_cos) if N % 2 == 0 else (s_cos - rem_cos, s_cos)
     return sin_iv, cos_iv
 
 
@@ -141,15 +120,9 @@ def iv_mul(a, b):
     return (min(prods), max(prods))
 
 
-def iv_div_pos(a, b):
-    assert b[0] > 0
-    return iv_mul(a, (Fraction(1) / b[1], Fraction(1) / b[0]))
-
-
 def sqrt_interval_int(n, steps=6):
     """Certified rational interval [lo, hi] for sqrt(n) for positive integer n."""
     assert isinstance(n, int) and n > 0
-    # Start with integer floor sqrt
     lo_int = 1
     while (lo_int + 1) * (lo_int + 1) <= n:
         lo_int += 1
@@ -163,41 +136,38 @@ def sqrt_interval_int(n, steps=6):
     return (lo, hi)
 
 
+def verify_pi_gt_3():
+    """Certify pi > 3 directly from sin(3) > 0 (since sin > 0 on (0, pi) and cos(3) < 0)."""
+    sin3, cos3 = sin_cos_interval(Fraction(3), N=16)
+    assert sin3[0] > 0 and cos3[1] < 0
+
+
 def verify_algebraic_identities():
     """Verify exact Schur-complement and weak-deformation polynomial identities."""
-    # Test on dense grid of exact rationals r in [1, 3)
     for num in range(10, 30):
         r = Fraction(num, 10)
         m2 = r * r - 1
         K = r * r - (r - 1) / 2
-        # 1. Universal positivity K(r) = (r - 1/4)^2 + 7/16 >= 1
         assert K == (r - Fraction(1, 4)) ** 2 + Fraction(7, 16)
         assert K >= 1
-        # 2. Exact factorization 2*K(r) - (3 - r)*r^2 = (r - 1)^2 * (r + 1) >= 0
         assert 2 * K - (3 - r) * r * r == (r - 1) ** 2 * (r + 1)
         assert 2 * K - (3 - r) * r * r >= 0
-        # 3. Exact square remainder identity m^2 - 2*(r - 1) = (r - 1)^2
         assert m2 - 2 * (r - 1) == (r - 1) ** 2
-        # 4. Exact denominator identity (3-r)/2 - (1-theta)*K = theta*K - m^2
         for th_num in range(1, 10):
             theta = Fraction(th_num, 10)
             assert Fraction(3 - r, 2) - (1 - theta) * K == theta * K - m2
             alpha = 1 - theta
-            # 5. Numerator-denominator gap: (1 - alpha*r^2) - ((3-r)/2 - alpha*K) = ((r-1)/2)*(1-alpha)
             lhs_gap = (1 - alpha * r * r) - (Fraction(3 - r, 2) - alpha * K)
             rhs_gap = Fraction(r - 1, 2) * (1 - alpha)
             assert lhs_gap == rhs_gap
 
-    # 6. Exact weak-deformation remainder bound on M in [0, 1/2]:
-    #    (1 + M^2 / (4*(1-M))) / (1-M) - 1 = (M - (3/4)*M^2) / (1-M)^2 <= 4*M
     for num in range(0, 51):
         M = Fraction(num, 100)
         exact_rem = (1 + M * M / (4 * (1 - M))) / (1 - M) - 1
         closed_form = (M - Fraction(3, 4) * M * M) / ((1 - M) ** 2)
         assert exact_rem == closed_form
-        # Difference 4*M*(1-M)^2 - (M - (3/4)*M^2) = M * (3 - (29/4)*M + 4*M^2) >= 0
         poly_diff = 4 * M * ((1 - M) ** 2) - (M - Fraction(3, 4) * M * M)
-        assert poly_diff == M * (3 - Fraction(29, 4) * M + 4 * M * M)
+        assert poly_diff == (M / 4) * (12 * ((1 - 2 * M) ** 2) + 19 * M * (1 - 2 * M) + 6 * M * M)
         assert poly_diff >= 0
         assert exact_rem <= 4 * M
 
@@ -206,85 +176,130 @@ def verify_algebraic_identities():
 
 def verify_universal_counterexample():
     r"""
-    Certify Corollary 3.2: for every n >= 4 and beta = 1 (hence every beta > 0
-    by scaling), the explicit C^{2,1} domains Omega_n^\pm = {x_n > \pm (1/4)(1-|x'|^2)_+^3}
-    have ZERO discrete eigenvalues below -1.
+    Certify Corollary 1.4 directly from first principles for ALL n >= 4 at eps = 1/4, beta = 1:
+    - Common slope and oscillation bounds:
+        |nabla' phi_3(r)|^2 = 36 * r^2 * (1 - r^2)^4 <= 9216/3125 (at r^2 = 1/5)
+        M^2 = 576/3125 < 1/5 < 8, R_M < 11/10, K_M < 6/5,
+        32*K_M/(3 - R_M)^2 < 3840/361 < 11, exp(1/2) < 5/3.
+    - n >= 5 (Hardy route):
+        r^2 * |nabla' phi_3(r)|^2 = 36 * r^4 * (1 - r^2)^4 = 36 * (t*(1-t)^2)^2 (t = r^2)
+        Exact cubic factorization: 4 - 27*t*(1-t)^2 = (3*t - 1)^2 * (4 - 3*t) >= 0 on [0,1],
+        hence sup r^2 |nabla' phi_3|^2 = 36 * (4/27)^2 = 64/81 (attained at t = 1/3).
+        Thus sup |y'|^2 s(y') <= (1/2)*(1/16)*(64/81) = 2/81,
+        and Hardy LHS < 11 * (5/3) * (2/81) = 110/243 < 1 <= (n - 3)^2 / 4 for all n >= 5.
+    - n = 4 (Sobolev route, using certified pi > 3):
+        s(y') <= (9/8) * r^2 * (1 - r^2)^4 => int_{R^3} s^{3/2} <= (9/8)^{3/2} * 4*pi * (1/2) * B(3,7),
+        where (1/2)*B(3,7) = (1/2) * (2! * 6! / 9!) = 1/504.
+        Hence ||s||_{L^{3/2}} / S_3 <= (3/8) * (4 / (3969 * pi^2))^{1/3}.
+        Since pi > 3 implies 4 / (3969 * pi^2) < 4 / 35721 < 1/8000 = (1/20)^3,
+        ||s||_{L^{3/2}} / S_3 < (3/8) * (1/20) = 3/160.
+        Thus Sobolev LHS / S_3 < 11 * (5/3) * (3/160) = 11/32 < 1.
     """
+    verify_pi_gt_3()
     eps = Fraction(1, 4)
-    # 1. Exact maximum of |nabla' phi_3|^2 = 36 r^2 (1 - r^2)^4 on [0,1] at r^2 = 1/5:
-    r2_star = Fraction(1, 5)
-    g2_max = Fraction(36) * r2_star * ((1 - r2_star) ** 4)
+
+    # 1. Exact maximum of |nabla' phi_3|^2 = 36 * t * (1 - t)^4 on [0, 1] at t = 1/5:
+    g2_max = Fraction(36) * Fraction(1, 5) * (Fraction(4, 5) ** 4)
     assert g2_max == Fraction(9216, 3125)
-    # Verify g2_max - 36*t*(1-t)^4 >= 0 on dense rational grid in [0,1]
     for k in range(0, 101):
         t = Fraction(k, 100)
-        assert g2_max >= Fraction(36) * t * ((1 - t) ** 4)
+        # Verify exact Bernstein identity directly
+        lhs_b = Fraction(256) - Fraction(3125) * t * ((1 - t) ** 4)
+        rhs_b = ((5 * t - 1) ** 2) * (
+            256 * ((1 - t) ** 3) + 203 * t * ((1 - t) ** 2) + 88 * t * t * (1 - t) + 16 * (t ** 3)
+        )
+        assert lhs_b == rhs_b and lhs_b >= 0
+        assert Fraction(36) * t * ((1 - t) ** 4) <= g2_max
 
-    # 2. Exact slope bound M^2 = eps^2 * g2_max = 576 / 3125
+    # 2. Common Schur-gauge prefactor and exponential bound
     M2 = eps * eps * g2_max
     assert M2 == Fraction(576, 3125)
-    assert M2 < Fraction(1, 5)
-    assert M2 < Fraction(8)  # strictly below (2*sqrt(2))^2 = 8
-
-    # 3. Rational upper bound R_M = sqrt(1 + M^2) < 11/10
+    assert M2 < Fraction(1, 5) < Fraction(8)
     one_plus_M2 = 1 + M2
     assert one_plus_M2 == Fraction(3701, 3125)
     R_hi = Fraction(11, 10)
-    assert one_plus_M2 < R_hi * R_hi  # 3701/3125 < 121/100
-
-    # 4. K_M = R_M^2 - (R_M - 1)/2 <= R_M^2 = 3701/3125 < 6/5
+    assert one_plus_M2 < R_hi * R_hi
     K_hi = Fraction(6, 5)
     assert one_plus_M2 < K_hi
-
-    # 5. 3 - R_M > 3 - 11/10 = 19/10
     denom_lo = Fraction(3) - R_hi
     assert denom_lo == Fraction(19, 10)
-
-    # 6. Pre-factor 32 * K_M / (3 - R_M)^2 < 32 * (6/5) / (19/10)^2 = 3840/361 < 11
     prefactor_hi = Fraction(32) * K_hi / (denom_lo * denom_lo)
-    assert prefactor_hi == Fraction(3840, 361)
-    assert prefactor_hi < Fraction(11)
+    assert prefactor_hi == Fraction(3840, 361) < Fraction(11)
 
-    # 7. Exact rational enclosure for exp(2 * osc(f)) = exp(1/2) < 5/3
+    # Exact degree-5 Taylor bound for exp(1/2) < 5/3 matching manuscript formula
+    s5 = sum((Fraction(1, 2) ** k) / factorial_int(k) for k in range(6))
+    assert s5 == Fraction(6331, 3840)
+    rem5 = (Fraction(1, 2) ** 6) / factorial_int(6) / (1 - Fraction(1, 14))
+    assert rem5 == Fraction(7, 299520)
+    assert s5 + rem5 == Fraction(493825, 299520) < Fraction(5, 3)
     exp_lo, exp_hi = exp_interval(Fraction(1, 2), N=16)
-    assert exp_hi < Fraction(5, 3)
+    assert exp_lo < s5 + rem5 and exp_hi < Fraction(5, 3)
 
-    # 8. Exact AM-GM bound sup_{r in [0,1]} r^2 |nabla' phi_3|^2 = 36 * (1/4)^4 = 9/64
-    #    (since r^2(1-r^2) <= 1/4 with equality at r^2 = 1/2)
-    h_max = Fraction(36) * (Fraction(1, 4) ** 4)
-    assert h_max == Fraction(9, 64)
-    # Potential bound: (1/2) * eps^2 * h_max = 9 / 2048
+    # 3. Direct first-principles check of r^2 * |nabla' phi_3(r)|^2 = 36 * r^4 * (1 - r^2)^4
+    #    With t = r^2, this is 36 * t^2 * (1 - t)^4 = 36 * (t * (1 - t)^2)^2!
+    def weighted_grad_sq(r):
+        # Directly evaluate r^2 * (6 * r * (1 - r^2)^2)^2 without manual substitution!
+        grad_mag = Fraction(6) * r * ((1 - r * r) ** 2)
+        return r * r * grad_mag * grad_mag
+
+    h_max = Fraction(64, 81)
+    # Check at r^2 = 1/2 (r = 7071/10000 ~ 1/sqrt(2)) that value is ~9/16 > 9/64,
+    # and on rational t = r^2 grid including t = 1/3, 1/2:
+    for k in range(0, 101):
+        t = Fraction(k, 100)
+        # Exact cubic factorization 4 - 27*t*(1-t)^2 = (3*t - 1)^2 * (4 - 3*t) >= 0
+        assert Fraction(4) - Fraction(27) * t * ((1 - t) ** 2) == ((3 * t - 1) ** 2) * (4 - 3 * t)
+        assert Fraction(36) * t * t * ((1 - t) ** 4) <= h_max
+    # Verify attainment at t = 1/3 and value 9/16 at t = 1/2:
+    assert Fraction(36) * (Fraction(1, 3) ** 2) * (Fraction(2, 3) ** 4) == h_max
+    assert Fraction(36) * (Fraction(1, 2) ** 2) * (Fraction(1, 2) ** 4) == Fraction(9, 16)
+    # Also directly check weighted_grad_sq on rational r in [0, 1]
+    for k in range(0, 101):
+        r = Fraction(k, 100)
+        assert weighted_grad_sq(r) <= h_max
+
+    # 4. n >= 5 Hardy route: sup |y'|^2 s(y') <= (1/2) * (1/16) * (64/81) = 2/81
     pot_hi = Fraction(1, 2) * eps * eps * h_max
-    assert pot_hi == Fraction(9, 2048)
+    assert pot_hi == Fraction(2, 81)
+    hardy_lhs_hi = Fraction(11) * Fraction(5, 3) * pot_hi
+    assert hardy_lhs_hi == Fraction(110, 243)
+    hardy_n5 = Fraction((5 - 3) ** 2, 4)
+    assert hardy_n5 == Fraction(1)
+    assert hardy_lhs_hi < hardy_n5
 
-    # 9. Final universal inequality: LHS < 11 * (5/3) * (9/2048) = 165/2048 < 1/4 <= (n-3)^2/4
-    lhs_hi = Fraction(11) * Fraction(5, 3) * pot_hi
-    assert lhs_hi == Fraction(165, 2048)
-    hardy_n4 = Fraction((4 - 3) ** 2, 4)
-    assert hardy_n4 == Fraction(1, 4)
-    assert lhs_hi < hardy_n4
-    # Even tighter exact rational bound using exact prefactor_hi and exp_hi:
-    lhs_tight = prefactor_hi * exp_hi * pot_hi
-    assert lhs_tight < Fraction(1, 12)  # < 0.08333, >3x below 1/4!
+    # 5. n = 4 Sobolev route:
+    #    (1/2) * B(3, 7) = (1/2) * int_0^1 t^2 * (1 - t)^6 dt = 1/504
+    #    Compute int_0^1 t^2 * (1 - t)^6 dt directly by binomial expansion!
+    beta_3_7 = Fraction(0)
+    binom6 = [1, 6, 15, 20, 15, 6, 1]
+    for j, c in enumerate(binom6):
+        sign = 1 if j % 2 == 0 else -1
+        beta_3_7 += Fraction(sign * c, j + 3)
+    assert beta_3_7 == Fraction(1, 252)
+    half_beta = beta_3_7 / 2
+    assert half_beta == Fraction(1, 504)
+    # Verify (9/8) * (4*pi/504)^{2/3} / (3 * (pi/2)^{4/3}) = (3/8) * (4 / (3969 * pi^2))^{1/3}
+    # Check 126^2 / 16 = 3969 / 4:
+    assert Fraction(16, 126 * 126) == Fraction(4, 3969)
+    # Since pi > 3 (certified above), 4 / (3969 * pi^2) < 4 / (3969 * 9) = 4 / 35721 < 1/8000 = (1/20)^3:
+    assert Fraction(4, 3969 * 9) == Fraction(4, 35721)
+    assert Fraction(4, 35721) < Fraction(1, 8000)
+    assert Fraction(1, 8000) == Fraction(1, 20) ** 3
+    ratio_s_S3_hi = Fraction(3, 8) * Fraction(1, 20)
+    assert ratio_s_S3_hi == Fraction(3, 160)
+    sobolev_lhs_ratio_hi = Fraction(11) * Fraction(5, 3) * ratio_s_S3_hi
+    assert sobolev_lhs_ratio_hi == Fraction(11, 32)
+    assert sobolev_lhs_ratio_hi < Fraction(1)
 
     print(
         f"[PASS] Universal n>=4 counterexample certified: "
-        f"M^2={M2}, 32*K_M/(3-R_M)^2 < {prefactor_hi} < 11, "
-        f"exp(1/2) < 5/3, LHS < {lhs_hi} < 1/4 <= (n-3)^2/4."
+        f"n=4 Sobolev LHS/S_3 < {sobolev_lhs_ratio_hi} < 1; "
+        f"n>=5 Hardy LHS < {hardy_lhs_hi} < 1 <= (n-3)^2/4."
     )
 
 
 def verify_radial_profiles_and_transcendental_roots():
-    """
-    Certify:
-    (a) Exact C^{1,1} matching & zero-integral identities for phi_pw (a=1/2, c1=7, c2=1) in d=3.
-    (b) Exact zero-integral identity int_0^1 r^{d-1} Delta phi_3(r) dr = 0 for d=3..20.
-    (c) Exact rational interval enclosures of mu_out, kappa_*(phi_pw), mu_in, kappa_*(-phi_pw),
-        and outward/inward ratio > 32/10 = 3.2.
-    """
-    # (a) phi_pw on [0, 1] in d=3:
-    # r in [0, 1/2]: phi(r) = (7/6) r^2 - 1/2, phi'(r) = (7/3) r, Delta phi = 7
-    # r in [1/2, 1]: phi(r) = -1/(3r) - r^2/6 + 1/2, phi'(r) = 1/(3r^2) - r/3, Delta phi = -1
+    """Certify phi_pw matching, phi_3 zero-integral, and certified Q-interval roots."""
     a = Fraction(1, 2)
     phi_left_a = Fraction(7, 6) * a * a - Fraction(1, 2)
     phi_right_a = -Fraction(1, 3) / a - (a * a) / 6 + Fraction(1, 2)
@@ -292,109 +307,65 @@ def verify_radial_profiles_and_transcendental_roots():
     dphi_left_a = Fraction(7, 3) * a
     dphi_right_a = Fraction(1, 3) / (a * a) - a / 3
     assert dphi_left_a == Fraction(7, 6) and dphi_right_a == Fraction(7, 6)
-    # Boundary at r = 1:
-    phi_1 = -Fraction(1, 3) - Fraction(1, 6) + Fraction(1, 2)
-    dphi_1 = Fraction(1, 3) - Fraction(1, 3)
-    assert phi_1 == 0 and dphi_1 == 0
-    # Zero integral: int_0^{1/2} 7 r^2 dr + int_{1/2}^1 (-1) r^2 dr = 7*(1/24) - (1/3 - 1/24) = 0
-    int_lap = Fraction(7) * (a ** 3) / 3 - (Fraction(1) - a ** 3) / 3
-    assert int_lap == 0
+    assert -Fraction(1, 3) - Fraction(1, 6) + Fraction(1, 2) == 0
+    assert Fraction(1, 3) - Fraction(1, 3) == 0
+    assert Fraction(7) * (a ** 3) / 3 - (Fraction(1) - a ** 3) / 3 == 0
 
-    # (b) Exact zero integral of Delta phi_3(r) = 6(1-r^2)(d - (d+4)r^2) in R^d for d=3..20:
     for d in range(3, 21):
-        # int_0^1 r^{d-1} (d - (2d+4) r^2 + (d+4) r^4) dr
-        val = (
-            Fraction(d, d)
-            - Fraction(2 * d + 4, d + 2)
-            + Fraction(d + 4, d + 4)
-        )
+        val = Fraction(d, d) - Fraction(2 * d + 4, d + 2) + Fraction(d + 4, d + 4)
         assert val == 0
 
-    # (c) Certified rational brackets for transcendental roots in n=4 (d=3):
-    # Outward equation: F_out(mu) = sqrt(7)*cos(sqrt(7)*mu)*cosh(mu) + sin(sqrt(7)*mu)*sinh(mu) = 0
-    # Note F_out is strictly decreasing on [pi/(2*sqrt(7)), pi/sqrt(7)):
-    #   F_out'(mu) = -7*sin(sqrt(7)*mu)*cosh(mu) + sqrt(7)*cos(sqrt(7)*mu)*sinh(mu)
-    #                + sqrt(7)*cos(sqrt(7)*mu)*sinh(mu) + sin(sqrt(7)*mu)*cosh(mu)
-    #              = -6*sin(sqrt(7)*mu)*cosh(mu) + 2*sqrt(7)*cos(sqrt(7)*mu)*sinh(mu) < 0
-    #   whenever sqrt(7)*mu in [pi/2, pi) (sin > 0, cos <= 0)!
     s7 = sqrt_interval_int(7, steps=7)
 
     def eval_F_out(mu):
         x = iv_mul(s7, (mu, mu))
-        # Evaluate sin/cos at endpoints using monotonicity on [pi/2, pi):
-        # Actually sin is decreasing on [pi/2, pi] and cos is decreasing on [0, pi]!
         s_lo, c_lo = sin_cos_interval(x[0], N=18)
         s_hi, c_hi = sin_cos_interval(x[1], N=18)
-        # Since x[0] <= x[1] in [1.6, 3.0] subset (pi/2, pi):
-        # sin(x[1]) <= sin(x) <= sin(x[0]) and cos(x[1]) <= cos(x) <= cos(x[0])
         assert Fraction(16, 10) <= x[0] <= x[1] <= Fraction(30, 10)
         sin_x = (s_hi[0], s_lo[1])
         cos_x = (c_hi[0], c_lo[1])
-        # Verify cos_x < 0 and sin_x > 0 (confirms x in (pi/2, pi) rigorously!)
         assert sin_x[0] > 0 and cos_x[1] < 0
         sh_m, ch_m = sinh_cosh_interval(mu, N=18)
-        term1 = iv_mul(iv_mul(s7, cos_x), ch_m)
-        term2 = iv_mul(sin_x, sh_m)
-        return iv_add(term1, term2)
+        return iv_add(iv_mul(iv_mul(s7, cos_x), ch_m), iv_mul(sin_x, sh_m))
 
     mu_out_lo = Fraction(67653349346, 10**11)
     mu_out_hi = Fraction(67653349348, 10**11)
-    f_out_lo = eval_F_out(mu_out_lo)
-    f_out_hi = eval_F_out(mu_out_hi)
-    assert f_out_lo[0] > 0 and f_out_hi[1] < 0
+    assert eval_F_out(mu_out_lo)[0] > 0 and eval_F_out(mu_out_hi)[1] < 0
     kappa_out_lo = 4 * mu_out_lo * mu_out_lo
     kappa_out_hi = 4 * mu_out_hi * mu_out_hi
     assert Fraction(1830790271, 10**9) < kappa_out_lo < kappa_out_hi < Fraction(1830790272, 10**9)
 
-    # Inward equation: F_in(mu) = sqrt(7)*cosh(sqrt(7)*mu)*cos(mu) - sinh(sqrt(7)*mu)*sin(mu) = 0
-    # On mu in (0, pi/2), cos(mu) > 0, sin(mu) > 0:
-    # F_in'(mu) = 7*sinh(sqrt(7)*mu)*cos(mu) - sqrt(7)*cosh(sqrt(7)*mu)*sin(mu)
-    #             - sqrt(7)*cosh(sqrt(7)*mu)*sin(mu) - sinh(sqrt(7)*mu)*cos(mu)
-    #           = 6*sinh(sqrt(7)*mu)*cos(mu) - 2*sqrt(7)*cosh(sqrt(7)*mu)*sin(mu)
-    # Equivalently G_in(mu) = tan(mu) - sqrt(7)*coth(sqrt(7)*mu) is STRICTLY INCREASING on (0, pi/2)
-    # since sec^2(mu) > 0 and +7*csch^2(sqrt(7)*mu) > 0! Hence unique root in (0, pi/2)!
     def eval_F_in(mu):
         x = iv_mul(s7, (mu, mu))
         sh_lo, ch_lo = sinh_cosh_interval(x[0], N=22)
         sh_hi, ch_hi = sinh_cosh_interval(x[1], N=22)
-        # sinh and cosh are strictly increasing on [0, inf):
         sh_x = (sh_lo[0], sh_hi[1])
         ch_x = (ch_lo[0], ch_hi[1])
         sin_m, cos_m = sin_cos_interval(mu, N=18)
-        # Verify sin_m > 0 and cos_m > 0 (confirms mu in (0, pi/2) rigorously!)
         assert sin_m[0] > 0 and cos_m[0] > 0
-        term1 = iv_mul(iv_mul(s7, ch_x), cos_m)
-        term2 = iv_mul(sh_x, sin_m)
-        return iv_sub(term1, term2)
+        return iv_sub(iv_mul(iv_mul(s7, ch_x), cos_m), iv_mul(sh_x, sin_m))
 
     mu_in_lo = Fraction(121052086636, 10**11)
     mu_in_hi = Fraction(121052086637, 10**11)
-    f_in_lo = eval_F_in(mu_in_lo)
-    f_in_hi = eval_F_in(mu_in_hi)
-    assert f_in_lo[0] > 0 and f_in_hi[1] < 0
+    assert eval_F_in(mu_in_lo)[0] > 0 and eval_F_in(mu_in_hi)[1] < 0
     kappa_in_lo = 4 * mu_in_lo * mu_in_lo
     kappa_in_hi = 4 * mu_in_hi * mu_in_hi
     assert Fraction(5861443071, 10**9) < kappa_in_lo < kappa_in_hi < Fraction(5861443072, 10**9)
 
     ratio_lo = kappa_in_lo / kappa_out_hi
     ratio_hi = kappa_in_hi / kappa_out_lo
-    assert ratio_lo > Fraction(32015917, 10**7)
-    assert ratio_hi < Fraction(32015918, 10**7)
+    assert ratio_lo > Fraction(32015917, 10**7) and ratio_hi < Fraction(32015918, 10**7)
 
     print(
-        f"[PASS] Radial benchmarks certified (exact Q intervals): "
-        f"kappa_out in (1.830790271, 1.830790272), "
-        f"kappa_in in (5.861443071, 5.861443072), "
-        f"ratio in (3.2015917, 3.2015918)."
+        "[PASS] Radial benchmarks certified (exact Q intervals): "
+        "kappa_out in (1.830790271, 1.830790272), "
+        "kappa_in in (5.861443071, 5.861443072), "
+        "ratio in (3.2015917, 3.2015918)."
     )
 
 
 def verify_n2_n3_quantitative_formulas():
     """Verify exact rational arithmetic of the n=2 and n=3 quantitative binding formulas."""
-    # n=2 optimal cutoff mu = beta^2 * I:
-    # Numerator: mu/(2*beta) - beta*I = -(1/2)*beta*I
-    # Denominator: V + 1/(2*beta*mu) = V + 1/(2*beta^3*I)
-    # Ratio: -(beta^4 * I^2) / (1 + 2*beta^3*V*I)
     for beta_n in [1, 2, 3]:
         for I_n in [1, 3]:
             for V_n in [1, 5]:
@@ -407,9 +378,6 @@ def verify_n2_n3_quantitative_formulas():
                 expected = -(beta ** 4 * I * I) / (1 + 2 * (beta ** 3) * V * I)
                 assert num / den == expected and expected < 0
 
-    # n=3 logarithmic integral upper bound check:
-    # int_0^L t^2 exp(-2t) dt = (1/4) - exp(-2L) * (L^2/2 + L/2 + 1/4) < 1/4 for all L > 0!
-    # Check using exact exp_interval for L = 1/2, 1, 2, 5
     for L in [Fraction(1, 2), Fraction(1), Fraction(2), Fraction(5)]:
         e_lo, _ = exp_interval(2 * L, N=20)
         exact_upper = Fraction(1, 4) - (L * L / 2 + L / 2 + Fraction(1, 4)) / e_lo

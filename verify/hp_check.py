@@ -2,8 +2,8 @@
 """
 50-digit high-precision verification (mpmath) + independent Laguerre-FEM 4D PDE
 verification for:
-"Sharp Dimensional Dichotomy and Exact Critical Coupling for Negative Robin
-Eigenvalues on Locally Deformed Half-Spaces" (Lluis Eriksson).
+"Sharp Dimensional Dichotomy and Asymptotically Sharp Critical Coupling for
+Negative Robin Eigenvalues on Locally Deformed Half-Spaces" (Lluis Eriksson).
 """
 
 import mpmath as mp
@@ -38,50 +38,67 @@ def verify_50_digit_benchmarks():
     print(f"kappa_in  = {mp.nstr(kappa_in, 50)}")
     print(f"ratio     = {mp.nstr(ratio, 50)}")
 
-    # Check consistency with zero-float intervals:
     assert mp.mpf("1.830790271") < kappa_out < mp.mpf("1.830790272")
     assert mp.mpf("5.861443071") < kappa_in < mp.mpf("5.861443072")
     assert mp.mpf("3.2015917") < ratio < mp.mpf("3.2015918")
 
-    # 2. Verify sharp 1D orthogonal-complement trace constant 2*beta to 50 digits:
-    # For w(t) = (1 - 2*beta*t) * exp(-beta*t), int_0^inf w(t)*exp(-beta*t) dt = 0,
-    # and ||w' + beta*w||^2 = 2*beta * |w(0)|^2!
+    # 2. Verify sharp 1D orthogonal-complement trace constant 2*beta to 50 digits
     for beta_str in ["0.5", "1.0", "2.7", "5.0"]:
         beta = mp.mpf(beta_str)
         orth = mp.quad(lambda t: (1 - 2 * beta * t) * mp.exp(-2 * beta * t), [0, mp.inf])
         assert abs(orth) < mp.mpf("1e-55")
-        # w'(t) + beta*w(t) = -2*beta*exp(-beta*t)
         lhs_norm2 = mp.quad(lambda t: (2 * beta * mp.exp(-beta * t)) ** 2, [0, mp.inf])
         assert abs(lhs_norm2 - 2 * beta) < mp.mpf("1e-55")
 
-        # Non-extremal orthogonal perturbation: w_2(t) = (1 - 4*beta*t + 2*beta^2*t^2) * exp(-beta*t)
-        # Check int_0^inf (1 - 4*b*t + 2*b^2*t^2) e^{-2bt} dt = 1/(2b) - 4b/(4b^2) + 2b^2*(2/(8b^3)) = 0!
         orth2 = mp.quad(
             lambda t: (1 - 4 * beta * t + 2 * beta * beta * t * t) * mp.exp(-2 * beta * t),
             [0, mp.inf],
         )
         assert abs(orth2) < mp.mpf("1e-55")
-        # w_2' + beta*w_2 = (-4*b + 4*b^2*t) e^{-bt}
         norm2_w2 = mp.quad(
             lambda t: ((-4 * beta + 4 * beta * beta * t) * mp.exp(-beta * t)) ** 2,
             [0, mp.inf],
         )
-        # Exact value is 4*beta > 2*beta = 2*beta*|w_2(0)|^2!
         assert abs(norm2_w2 - 4 * beta) < mp.mpf("1e-55")
         assert norm2_w2 > 2 * beta
 
-    # 3. Verify exact universal n>=4 counterexample chain (eps = 1/4, beta = 1) to 50 digits:
+    # 3. Direct first-principles 50-digit verification of Corollary 1.4 (eps=1/4, beta=1):
+    #    Evaluate the TRUE functions s(r) = sqrt(1 + (9/4)*r^2*(1-r^2)^4) - 1 and r^2 * s(r)!
     eps = mp.mpf("0.25")
     M2 = mp.mpf(576) / mp.mpf(3125)
     R_M = mp.sqrt(1 + M2)
     K_M = R_M * R_M - (R_M - 1) / 2
-    exact_lhs = (32 * K_M / ((3 - R_M) ** 2)) * mp.exp(2 * eps) * (mp.mpf(9) / mp.mpf(2048))
-    print(f"Exact n>=4 counterexample LHS = {mp.nstr(exact_lhs, 50)}")
-    assert exact_lhs < mp.mpf("0.08056640625")  # 165/2048
-    assert exact_lhs < mp.mpf("0.25")
+    pref_exact = (32 * K_M / ((3 - R_M) ** 2)) * mp.exp(2 * eps)
 
-    # 4. Verify n=3 logarithmic radial integral bound to 50 digits:
-    # int_{R0}^R 2*pi*r * (log(R/r)/log(R/R0))^2 dr <= pi*R^2 / (2 * (log(R/R0))^2)
+    s_true = lambda r: mp.sqrt(1 + (mp.mpf(9) / 4) * r * r * ((1 - r * r) ** 4)) - 1
+
+    # (a) Exact Hardy supremum sup_{r in [0,1]} r^2 * s_true(r) (solving derivative = 0 near r = 1/sqrt(3)):
+    #     d/dt [ t * (sqrt(1 + (9/4)*t*(1-t)^4) - 1) ] = 0
+    g_t = lambda t: t * (mp.sqrt(1 + (mp.mpf(9) / 4) * t * ((1 - t) ** 4)) - 1)
+    dg_t = lambda t: mp.diff(g_t, t)
+    t_star = mp.findroot(dg_t, mp.mpf("0.335"))
+    sup_r2_s_exact = g_t(t_star)
+    hardy_lhs_exact = pref_exact * sup_r2_s_exact
+    print(f"Exact sup r^2 s(r)            = {mp.nstr(sup_r2_s_exact, 50)}")
+    print(f"Exact Hardy LHS (eps=1/4)     = {mp.nstr(hardy_lhs_exact, 50)}")
+    # Confirm Hardy LHS > 1/4 (fails at n=4) and < 110/243 < 1 (passes for all n >= 5)!
+    assert hardy_lhs_exact > mp.mpf("0.25")
+    assert hardy_lhs_exact < mp.mpf(110) / mp.mpf(243) < mp.mpf(1)
+
+    # (b) Exact n=4 Sobolev norm ||s_true||_{L^{3/2}(R^3)} and S_3 = 3*(pi/2)^{4/3}:
+    int_s32 = 4 * mp.pi * mp.quad(lambda r: (s_true(r) ** mp.mpf("1.5")) * r * r, [0, 1])
+    norm_s_32 = int_s32 ** (mp.mpf(2) / mp.mpf(3))
+    S_3 = 3 * ((mp.pi / 2) ** (mp.mpf(4) / mp.mpf(3)))
+    sobolev_lhs_exact = pref_exact * norm_s_32
+    sobolev_ratio_exact = sobolev_lhs_exact / S_3
+    print(f"Exact ||s||_{{L^{{3/2}}(R^3)}}   = {mp.nstr(norm_s_32, 50)}")
+    print(f"Exact S_3                     = {mp.nstr(S_3, 50)}")
+    print(f"Exact n=4 Sobolev LHS         = {mp.nstr(sobolev_lhs_exact, 50)}")
+    print(f"Exact n=4 Sobolev LHS / S_3   = {mp.nstr(sobolev_ratio_exact, 50)}")
+    assert sobolev_lhs_exact < S_3
+    assert sobolev_ratio_exact < mp.mpf(11) / mp.mpf(32) < mp.mpf(1)
+
+    # 4. Verify n=3 logarithmic radial integral bound to 50 digits
     for R0_s, R_s in [("1.0", "2.0"), ("1.0", "10.0"), ("0.5", "50.0")]:
         R0, R = mp.mpf(R0_s), mp.mpf(R_s)
         L = mp.log(R / R0)
@@ -94,7 +111,7 @@ def verify_50_digit_benchmarks():
     print("[PASS] 50-digit mpmath certifications passed.")
 
 
-def laguerre_fem_4d_min_eig(eps, beta, sign=-1, Nr=48, K=6):
+def laguerre_fem_4d_min_eig(eps, beta, sign=-1, Nr=48, K=6, Rmax=3.0):
     nodes_s, weights_s = laggauss(2 * K + 4)
     P = np.zeros((K, len(nodes_s)))
     DP = np.zeros((K, len(nodes_s)))
@@ -108,7 +125,7 @@ def laguerre_fem_4d_min_eig(eps, beta, sign=-1, Nr=48, K=6):
     B0_t = np.ones((K, K))
 
     r1 = np.linspace(0.0, 1.0, int(Nr * 0.75) + 1)
-    r2 = np.linspace(1.0, 3.0, Nr - int(Nr * 0.75) + 1)[1:]
+    r2 = np.linspace(1.0, Rmax, Nr - int(Nr * 0.75) + 1)[1:]
     rs = np.concatenate([r1, r2])
     nr = len(rs)
     N = nr * K
@@ -141,7 +158,6 @@ def laguerre_fem_4d_min_eig(eps, beta, sign=-1, Nr=48, K=6):
                         - (2.0 * beta ** 2 * s_val * pr[a] * pr[b]) * B0_t
                     )
                     A[ia : ia + K, ib : ib + K] += wt * block
-    Rmax = rs[-1]
     i0 = (nr - 1) * K
     A[i0 : i0 + K, i0 : i0 + K] += Rmax * M_t
     vals = eigh(A, eigvals_only=True, subset_by_index=[0, 0])
@@ -149,32 +165,39 @@ def laguerre_fem_4d_min_eig(eps, beta, sign=-1, Nr=48, K=6):
 
 
 def verify_4d_pde_convergence():
-    # 1. Absence of bound states at eps=0.25, beta=1.0 (both outward and inward)
-    v_out = laguerre_fem_4d_min_eig(0.25, 1.0, sign=-1, Nr=40, K=6)
-    v_in = laguerre_fem_4d_min_eig(0.25, 1.0, sign=+1, Nr=40, K=6)
+    v_out = laguerre_fem_4d_min_eig(0.25, 1.0, sign=-1, Nr=40, K=6, Rmax=3.0)
+    v_in = laguerre_fem_4d_min_eig(0.25, 1.0, sign=+1, Nr=40, K=6, Rmax=3.0)
     assert v_out > 0.0 and v_in > 0.0
     print(f"[PASS] 4D PDE eps=0.25, beta=1.0: outward min_eig={v_out:+.6e}, inward min_eig={v_in:+.6e}")
 
-    # 2. Exact convergence eps*beta_c -> kappa_*(phi_3) at eps=0.02
     k_out_th = 0.9709096505
     k_in_th = 2.9782369431
     kc_out = brentq(
-        lambda k: laguerre_fem_4d_min_eig(0.02, k / 0.02, sign=-1, Nr=48, K=6),
+        lambda k: laguerre_fem_4d_min_eig(0.02, k / 0.02, sign=-1, Nr=48, K=6, Rmax=3.0),
         0.8 * k_out_th,
         1.2 * k_out_th,
         xtol=1e-5,
     )
     kc_in = brentq(
-        lambda k: laguerre_fem_4d_min_eig(0.02, k / 0.02, sign=+1, Nr=48, K=6),
+        lambda k: laguerre_fem_4d_min_eig(0.02, k / 0.02, sign=+1, Nr=48, K=6, Rmax=3.0),
         0.8 * k_in_th,
         1.2 * k_in_th,
         xtol=1e-5,
     )
+    # Check insensitivity to exterior cutoff radius Rmax = 6.0 (keeping radial resolution comparable)
+    kc_out_r6 = brentq(
+        lambda k: laguerre_fem_4d_min_eig(0.02, k / 0.02, sign=-1, Nr=72, K=6, Rmax=6.0),
+        0.8 * k_out_th,
+        1.2 * k_out_th,
+        xtol=1e-5,
+    )
     assert abs(kc_out - k_out_th) / k_out_th < 0.005
     assert abs(kc_in - k_in_th) / k_in_th < 0.005
+    assert abs(kc_out_r6 - kc_out) / kc_out < 0.003
     print(
         f"[PASS] 4D PDE critical coupling (eps=0.02): "
-        f"outward={kc_out:.6f} (th {k_out_th:.6f}), inward={kc_in:.6f} (th {k_in_th:.6f})"
+        f"outward={kc_out:.6f} (Rmax=6: {kc_out_r6:.6f}, th {k_out_th:.6f}), "
+        f"inward={kc_in:.6f} (th {k_in_th:.6f})"
     )
 
 

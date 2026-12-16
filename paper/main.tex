@@ -32,7 +32,7 @@
 \newcommand{\Div}{\operatorname{div}}
 \newcommand{\dist}{\operatorname{dist}}
 
-\title{Sharp Dimensional Dichotomy and Exact Critical Coupling for Negative Robin Eigenvalues on Locally Deformed Half-Spaces}
+\title{Sharp Dimensional Dichotomy and Asymptotically Sharp Critical Coupling for Negative Robin Eigenvalues on Locally Deformed Half-Spaces}
 \author{Lluis Eriksson}
 \date{December 2026}
 
@@ -40,21 +40,21 @@
 \maketitle
 
 \begin{abstract}
-We completely resolve Problem~1.4 of the 2017 American Institute of Mathematics (AIM) Problem List on \emph{Shape Optimization with Surface Interactions} (posed by V.~Lotoreichik), which asks whether the Robin Laplacian $-\Delta_\alpha^\Omega$ with negative boundary parameter $\alpha = -\beta < 0$ on a locally deformed half-space $\Omega \subset \R^n$ always admits discrete eigenvalues strictly below the essential spectrum threshold $-\alpha^2$. We establish a sharp dimensional phase transition between $n \in \{2,3\}$ and $n \ge 4$. First, we prove that $\sigma_{\ess}(-\Delta_{-\beta}^\Omega) = [-\beta^2,\infty)$ for every locally deformed Lipschitz half-space $\Omega \subset \R^n$ in all dimensions $n \ge 2$ and every $\beta > 0$. Second, via an exact normal-tilt divergence identity, we resolve the problem affirmatively in dimensions $n = 2$ and $n = 3$ for every nontrivial Lipschitz local deformation (removing both smoothness and graph assumptions) and every $\beta > 0$, with explicit quantitative binding bounds. Third, we refute the conjecture in every dimension $n \ge 4$: combining exact gauge-factorized flattening, a sharp one-dimensional orthogonal-complement trace inequality, an exact pointwise Schur-complement elimination valid for all slopes $|\nabla' f| < 2\sqrt{2}$, and the sharp $(n-1)$-dimensional Hardy and Sobolev inequalities, we derive explicit absence thresholds $\beta_0(f,n) > 0$ below which $\sigma_{\disc}(-\Delta_{-\beta}^{\Omega_f}) = \emptyset$. In particular, for every $n \ge 4$ and every $\alpha = -\beta < 0$, the explicit $C^{2,1}$ locally deformed half-spaces $\Omega_{n,\beta}^\pm = \{x_n > \pm \frac{1}{4\beta}(1 - \beta^2 |x'|^2)_+^3\}$ satisfy $\sigma(-\Delta_\alpha^{\Omega_{n,\beta}^\pm}) = [-\alpha^2,\infty)$ with no discrete spectrum. Fourth, we give a self-contained proof of strong-coupling existence in all dimensions $n \ge 4$ for every nontrivial $C^2$ compactly supported graph (and every Lipschitz outward protrusion). Fifth, for weak $C^2$ deformations $\Omega_\varepsilon = \{x_n > \varepsilon \varphi(x')\}$ in any dimension $n \ge 4$, we determine the exact critical coupling asymptotics $\lim_{\varepsilon \to 0^+} \varepsilon \beta_-(\Omega_\varepsilon) = \lim_{\varepsilon \to 0^+} \varepsilon \beta_+(\Omega_\varepsilon) = \kappa_*(\varphi)$, where $\kappa_*(\varphi)$ is the principal Birman-Schwinger threshold of $-\Delta' - \kappa (\Delta' \varphi)$ on $\R^{n-1}$, and exhibit exact closed-form radial benchmarks demonstrating strict outward versus inward binding asymmetry. Finally, we prove a general eigenvalue-count lower bound in terms of an effective $(n-1)$-dimensional weighted Schr\"odinger operator.
+We resolve Problem~1.4 of the 2017 American Institute of Mathematics (AIM) Problem List on \emph{Shape Optimization with Surface Interactions} (posed by V.~Lotoreichik), which asks whether the Robin Laplacian $-\Delta_\alpha^\Omega$ with negative boundary parameter $\alpha = -\beta < 0$ on a locally perturbed half-space $\Omega \subset \R^n$ always admits negative eigenvalues below the essential spectrum threshold $-\alpha^2$. We establish a sharp dimensional phase transition between $n \in \{2,3\}$ and $n \ge 4$. First, we prove that $\sigma_{\ess}(-\Delta_{-\beta}^\Omega) = [-\beta^2,\infty)$ for every locally deformed Lipschitz half-space $\Omega \subset \R^n$ in all dimensions $n \ge 2$ and every $\beta > 0$. Second, via an exact normal-tilt divergence identity, we resolve the problem affirmatively in dimensions $n = 2$ and $n = 3$ for every nontrivial Lipschitz local deformation (removing both smoothness and graph assumptions) and every $\beta > 0$, with explicit quantitative binding bounds. Third, we refute the conjecture in every dimension $n \ge 4$: combining exact gauge-factorized flattening, a sharp one-dimensional orthogonal-complement trace inequality, an exact pointwise Schur-complement elimination valid for all slopes $|\nabla' f| < 2\sqrt{2}$, and the sharp $(n-1)$-dimensional Hardy and Sobolev inequalities, we derive explicit absence thresholds $\beta_0(f,n) > 0$ below which $\sigma_{\disc}(-\Delta_{-\beta}^{\Omega_f}) = \emptyset$. In particular, for every $n \ge 4$ and every $\alpha = -\beta < 0$, the explicit $C^{2,1}$ locally deformed half-spaces $\Omega_{n,\beta}^\pm = \{x_n > \pm \frac{1}{4\beta}(1 - \beta^2 |x'|^2)_+^3\}$ satisfy $\sigma(-\Delta_\alpha^{\Omega_{n,\beta}^\pm}) = [-\alpha^2,\infty)$ with empty discrete spectrum, certified via the Sobolev criterion in $n = 4$ and the Hardy criterion in all $n \ge 5$. Fourth, we give a self-contained proof of strong-coupling existence in all dimensions $n \ge 4$ for every nontrivial $C^2$ compactly supported graph (and every Lipschitz outward protrusion). Fifth, for weak $C^2$ deformations $\Omega_\varepsilon = \{x_n > \varepsilon \varphi(x')\}$ in any dimension $n \ge 4$, we establish the asymptotically sharp critical coupling law $\lim_{\varepsilon \to 0^+} \varepsilon \beta_-(\Omega_\varepsilon) = \lim_{\varepsilon \to 0^+} \varepsilon \beta_+(\Omega_\varepsilon) = \kappa_*(\varphi)$, where $\kappa_*(\varphi)$ is the principal Birman-Schwinger threshold of $-\Delta' - \kappa (\Delta' \varphi)$ on $\R^{n-1}$, and exhibit radial benchmarks demonstrating strict outward versus inward binding asymmetry. Finally, we prove an eigenvalue-count lower bound in terms of an effective $(n-1)$-dimensional weighted Schr\"odinger operator.
 \end{abstract}
 
 \section{Introduction and Main Results}
 
 Let $n \ge 2$ and write $x = (x', x_n) \in \R^{n-1} \times \R$, with the flat upper half-space denoted by $\Rp := \{x \in \R^n : x_n > 0\}$. A fundamental phenomenon in spectral geometry with attractive surface interactions is the emergence of curvature-induced or geometry-induced discrete eigenvalues below the bottom of the essential spectrum. On the flat half-space $\Rp$, the Robin Laplacian $-\Delta_\alpha^{\Rp}$ with negative boundary parameter $\alpha = -\beta < 0$ ($\beta > 0$), corresponding formally to $-\Delta u = \lambda u$ in $\Rp$ and $\partial_\nu u + \alpha u = 0$ (that is, $\partial_\nu u = \beta u$) on $\partial\Rp$ where $\nu$ is the outward unit normal, separates variables into the one-dimensional half-line Robin operator and the transverse Laplacian $-\Delta_{x'}$ on $\R^{n-1}$. Because the half-line Robin operator has a unique bound state $\phi_\beta(x_n) = \sqrt{2\beta}\,e^{-\beta x_n}$ at energy $-\beta^2$ and continuous spectrum $[0,\infty)$, one obtains $\sigma(-\Delta_{-\beta}^{\Rp}) = \sigma_{\ess}(-\Delta_{-\beta}^{\Rp}) = [-\beta^2,\infty)$ with empty discrete spectrum.
 
-When the boundary of $\Rp$ is locally deformed inside a bounded region, it is natural to ask whether geometric deviation from flatness always creates discrete eigenvalues below $-\beta^2$. In dimension $n = 2$, Exner and Minakov~\cite{ExnerMinakov2014} showed that every smooth nontrivial local deformation of a half-plane produces a nonempty discrete spectrum below $-\beta^2$ for all $\beta > 0$, and derived strong-coupling curvature asymptotics. In general dimensions $n \ge 2$, Pankrashkin and Popoff~\cite{PankrashkinPopoff2015,PankrashkinPopoff2016} established strong-coupling asymptotics as $\beta \to +\infty$ controlled by the maximum inward mean curvature $H_{\max}$ of the boundary. Motivated by these results, V.~Lotoreichik posed the following open problem at the 2017 AIM Workshop on \emph{Shape Optimization with Surface Interactions}~\cite{AIMShapeSurface2017}:
+When the boundary of $\Rp$ is locally deformed inside a bounded region, it is natural to ask whether geometric deviation from flatness always creates discrete eigenvalues below $-\beta^2$. In dimension $n = 2$, Exner and Minakov~\cite{ExnerMinakov2014} analyzed planar Robin waveguides, wedges, strips, and locally deformed smooth half-planes, showing that the discrete spectrum below $-\beta^2$ is nonempty for smooth local deformations of a half-plane and deriving two-term strong-coupling curvature asymptotics. For smooth bounded domains in general dimensions $n \ge 2$, Pankrashkin and Popoff~\cite{PankrashkinPopoff2015,PankrashkinPopoff2016} established strong-coupling asymptotics as $\beta \to +\infty$ governed by the maximum inward mean curvature $H_{\max}$ of the boundary (motivating the corresponding heuristic for locally deformed half-spaces in the strong-coupling regime). In a related three-dimensional setting without a boundary domain, Exner, Kondej, and Lotoreichik~\cite{ExnerKondejLotoreichik2018} studied full-space Schr\"odinger operators in $\R^3$ with a two-sided attractive $\delta$-interaction supported on a weakly deformed plane, using logarithmic radial cutoffs to establish bound states and weak-deformation asymptotics; on exterior domains in higher dimensions, Krej\v{c}i\v{r}\'{\i}k and Lotoreichik~\cite{KrejcirikLotoreichik2018} likewise observed the appearance of a positive critical Robin coupling threshold. Motivated by these developments, V.~Lotoreichik posed the following open problem at the 2017 AIM Workshop on \emph{Shape Optimization with Surface Interactions}~\cite{AIMShapeSurface2017} (Section~1, Problem~1.4, quoted verbatim):
 
 \medskip
-\noindent\textbf{AIM Problem 1.4 (\texttt{shapesurface}, V.~Lotoreichik, 2017).}
-\emph{Consider the Robin Laplacian with a negative boundary parameter $\alpha < 0$ on a locally perturbed half-space (its boundary is a hyperplane away from a bounded region). The essential spectrum of this operator is expected to be $[-\alpha^2, \infty)$. Prove or disprove that there are always negative eigenvalues below $-\alpha^2$.}
+\noindent\textbf{AIM Problem 1.4 (\texttt{shapesurface}, \emph{Negative Robin eigenvalues on a locally deformed half-space}, V.~Lotoreichik, 2017).}
+\emph{Consider the Robin Laplacian with a negative boundary parameter $\alpha$ on a locally perturbed half-space (its boundary is a hyperplane away from a bounded region). The essential spectrum of this operator is expected to be $[-\alpha^2, \infty)$. In the strong coupling limit $\alpha \to -\infty$, existence of negative eigenvalues below the essential spectrum reduces to showing that the maximum for the mean curvature of the boundary is positive~\cite{PankrashkinPopoff2016}. Prove or disprove that there are always negative eigenvalues below $-\alpha^2$.}
 \medskip
 
-In the present paper we resolve AIM Problem~1.4 completely across all dimensions $n \ge 2$. The answer exhibits a sharp dimensional phase transition between $n \in \{2,3\}$ (affirmative for every nontrivial Lipschitz deformation and every $\alpha < 0$) and $n \ge 4$ (negative for every $\alpha < 0$, with an exact critical coupling transition from absence at weak coupling to existence at strong coupling governed by the $(n-1)$-dimensional Hardy-Sobolev-Birman-Schwinger theory).
+In the present paper we resolve AIM Problem~1.4 across all dimensions $n \ge 2$. The answer exhibits a sharp dimensional dichotomy mirroring the classical transition in weak-coupling Schr\"odinger theory~\cite{Simon1976} between vanishing harmonic capacity in boundary dimensions $d = n - 1 \in \{1, 2\}$ and positive Hardy-Sobolev coercivity in boundary dimensions $d = n - 1 \ge 3$. Compared with~\cite{ExnerMinakov2014} and~\cite{ExnerKondejLotoreichik2018}, our work treats the one-sided half-space Robin operator across all $n \ge 2$, removes both smoothness and graph hypotheses in $n \in \{2,3\}$ via an exact divergence identity, uncovers the $n = 3$ versus $n = 4$ phase transition absent in~\cite{ExnerKondejLotoreichik2018}, and introduces an exact pointwise Schur-complement plus gauge-factorized Hardy-Sobolev method to prove both absence of discrete spectrum and the asymptotically sharp weak-deformation critical coupling law in all $n \ge 4$.
 
 \begin{definition}[Locally deformed Lipschitz half-space]
 An open connected set $\Omega \subset \R^n$ ($n \ge 2$) is called a \emph{locally deformed Lipschitz half-space} if $\Omega$ has Lipschitz boundary $\partial\Omega$ (each boundary point admits a neighborhood in which, after a rigid motion, $\Omega$ is the epigraph of a Lipschitz function) and there exists $R_0 > 0$ such that
@@ -120,7 +120,7 @@ In particular, setting $L = 2\pi / (\beta^2 I_\beta(\Omega))$ yields
 \end{enumerate}
 \end{theorem}
 
-Note that in $n = 2$, as $I_\beta(\Omega) \to 0^+$, the bound \eqref{eq:n2_bound} behaves as $-\beta^2 - \beta^4 I_\beta(\Omega)^2(1 + o(1))$, matching the exact sharp constant $1$ of the one-dimensional shallow-well formula $-\frac{1}{4}(\int V)^2$ for the effective potential $V \approx 2\beta^2(\sqrt{1+(f')^2}-1)$ with $\int V \approx 2\beta^2 I_\beta$.
+Note that in $n = 2$, as $I_\beta(\Omega) \to 0^+$, the variational upper bound \eqref{eq:n2_bound} behaves as $-\beta^2 - \beta^4 I_\beta(\Omega)^2(1 + o(1))$, matching the leading scaling of the one-dimensional shallow-well formula~\cite{Simon1976} for the effective potential $2\beta^2(\sqrt{1+(f')^2}-1)$ (while for smooth weak deformations $f = \varepsilon\varphi$, exact eigenvalue asymptotics also receive second-order contributions from the sign-changing curvature term $\varepsilon\beta\Delta'\varphi$).
 
 Our third theorem refutes AIM Problem~1.4 in every dimension $n \ge 4$. For $r \ge 1$, define
 \begin{equation}\label{eq:K_def}
@@ -190,7 +190,7 @@ Then $\kappa_*(\varphi) \in (0,\infty)$, and both critical thresholds satisfy th
 \end{equation}
 \end{theorem}
 
-The Birman-Schwinger functional $\kappa_*(\varphi)$ reveals an intrinsic geometric asymmetry between outward bumps ($\varphi \le 0$, where $\Delta' \varphi > 0$ at the central tip) and their reflected inward indentations ($-\varphi \ge 0$, where $\Delta'(-\varphi) > 0$ only on a surrounding collar).
+The Birman-Schwinger functional $\kappa_*(\varphi)$ reveals an intrinsic geometric asymmetry between outward bumps ($\varphi \le 0$, where $\Delta' \varphi > 0$ at the central tip) and their reflected inward indentations ($-\varphi \ge 0$, where $\Delta'(-\varphi) > 0$ only on a surrounding collar). Note that while the piecewise-quadratic benchmark $\varphi_{\mathrm{pw}} \in C_c^{1,1}(\R^3)$ in Proposition~\ref{prop:radial}(b) lies just outside the $C^2$ hypothesis of the Fermi collar in Theorem~\ref{thm:critical} (its weak-coupling lower bound Step~1 and intermediate ansatz Regime~1 still apply since $\Delta'\varphi_{\mathrm{pw}} \in L^\infty_c(\R^3)$), the smooth $C_c^{2,1}$ radial family $\varphi_3(r) = -(1 - r^2)_+^3$ examined in Section~\ref{sec:verify} satisfies Theorem~\ref{thm:critical} in full and displays the same quantitative outward versus inward asymmetry (ratio $3.067$ at $n = 4$ up to $12.919$ at $n = 8$).
 
 \begin{proposition}[Radial reduction and exact outward versus inward asymmetry]\label{prop:radial}
 Let $n \ge 4$ ($d = n - 1 \ge 3$).
@@ -235,12 +235,12 @@ Then the number of discrete eigenvalues (counted with multiplicity) of $-\Delta_
 where $N_-(H_{\eff}(\beta, f))$ denotes the number of strictly negative eigenvalues of $H_{\eff}(\beta, f)$.
 \end{theorem}
 
-Table~\ref{tab:phase} summarizes the complete all-dimension resolution of AIM Problem~1.4.
+Table~\ref{tab:phase} summarizes the dimensional and coupling regimes established in Theorems~\ref{thm:ess} through~\ref{thm:critical}. Remaining open edge cases in dimensions $n \ge 4$ include graphs of slope $\|\nabla' f\|_\infty \ge 2\sqrt{2}$ at small $\beta$, non-graph purely inward deformations, and non-$C^2$ Lipschitz inward indentations.
 
 \begin{table}[ht]
 \centering
 \small
-\caption{Complete phase diagram of discrete eigenvalues below $-\alpha^2$ for $-\Delta_\alpha^\Omega$ ($\alpha = -\beta < 0$) on a nontrivial locally deformed half-space $\Omega \subset \R^n$.}
+\caption{Summary of dimensional and coupling regimes for discrete eigenvalues below $-\alpha^2$ of $-\Delta_\alpha^\Omega$ ($\alpha = -\beta < 0$) on a nontrivial locally deformed half-space $\Omega \subset \R^n$.}
 \label{tab:phase}
 \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{5.5cm}l@{}}
 \toprule
@@ -269,7 +269,7 @@ Consequently, for every $\beta > 0$, the quadratic form $Q_{-\beta}^\Omega$ in \
 \end{lemma}
 
 \begin{proof}
-Choose smooth cutoffs $\eta_1, \eta_2 \in C^\infty(\R^n; [0,1])$ with $\eta_1^2 + \eta_2^2 = 1$, $\eta_1 \equiv 1$ on $B_{R_0}$, $\supp(\eta_1) \subset B_{2R_0}$, and $|\nabla \eta_1|^2 + |\nabla \eta_2|^2 \le C_0$. For every $u \in H^1(\Omega)$, the IMS localization identity yields
+Choose smooth cutoffs $\eta_1, \eta_2 \in C^\infty(\R^n; [0,1])$ with $\eta_1^2 + \eta_2^2 = 1$, $\eta_1 \equiv 1$ on $B_{R_0 + 1}$, $\supp(\eta_1) \subset B_{R_0 + 2}$, and $|\nabla \eta_1|^2 + |\nabla \eta_2|^2 \le C_0$. For every $u \in H^1(\Omega)$, the IMS localization identity~\cite{CFKS1987} yields
 \[
   \int_\Omega |\nabla u|^2 \, dx
   = \int_\Omega |\nabla(\eta_1 u)|^2 \, dx + \int_\Omega |\nabla(\eta_2 u)|^2 \, dx
@@ -277,18 +277,18 @@ Choose smooth cutoffs $\eta_1, \eta_2 \in C^\infty(\R^n; [0,1])$ with $\eta_1^2 
 \]
 and $\int_{\partial\Omega} |u|^2 \, d\sigma = \int_{\partial\Omega} |\eta_1 u|^2 \, d\sigma + \int_{\partial\Omega} |\eta_2 u|^2 \, d\sigma$.
 
-On $\supp(\eta_2 u) \subset \Omega \setminus B_{R_0} = \Rp \setminus B_{R_0}$, we have $\eta_2 u \in H^1(\Rp)$. For any $w \in C_c^\infty(\overline{\Rp})$ (and hence for all $w \in H^1(\Rp)$ by density), the fundamental theorem of calculus and Young's inequality give
+Since $\supp(\eta_2 u) \subset \Omega \setminus B_{R_0 + 1} = \Rp \setminus B_{R_0 + 1}$, the zero extension of $\eta_2 u$ across $B_{R_0}$ belongs to $H^1(\Rp)$. For any $w \in C_c^\infty(\overline{\Rp})$ (and hence for all $w \in H^1(\Rp)$ by density), the fundamental theorem of calculus and Young's inequality give
 \[
   \int_{\R^{n-1}} |w(x',0)|^2 \, dx'
   = -2 \operatorname{Re} \int_{\Rp} w \overline{\partial_n w} \, dx
   \le \delta \int_{\Rp} |\partial_n w|^2 \, dx + \frac{1}{\delta} \int_{\Rp} |w|^2 \, dx.
 \]
-On the bounded Lipschitz domain $\Omega_{2R_0} := \Omega \cap B_{2R_0}$, the trace operator $H^1(\Omega_{2R_0}) \to L^2(\partial\Omega_{2R_0})$ is compact (see, for example,~\cite{EvansGariepy2015}). By Ehrling's lemma, for every $\delta > 0$ there exists $C_1(\delta, \Omega) > 0$ such that
+On the bounded Lipschitz domain $\Omega_{R_0+2} := \Omega \cap B_{R_0 + 2}$, the trace operator $H^1(\Omega_{R_0+2}) \to L^2(\partial\Omega_{R_0+2})$ is compact~\cite{EvansGariepy2015}. By Ehrling's lemma, for every $\delta > 0$ there exists $C_1(\delta, \Omega) > 0$ such that
 \[
-  \int_{\partial\Omega \cap B_{2R_0}} |\eta_1 u|^2 \, d\sigma
-  \le \delta \int_{\Omega_{2R_0}} |\nabla(\eta_1 u)|^2 \, dx + C_1(\delta, \Omega) \int_{\Omega_{2R_0}} |\eta_1 u|^2 \, dx.
+  \int_{\partial\Omega \cap B_{R_0+2}} |\eta_1 u|^2 \, d\sigma
+  \le \delta \int_{\Omega_{R_0+2}} |\nabla(\eta_1 u)|^2 \, dx + C_1(\delta, \Omega) \int_{\Omega_{R_0+2}} |\eta_1 u|^2 \, dx.
 \]
-Summing the two estimates and applying the IMS identity yields \eqref{eq:trace_eps} with $C(\delta,\Omega) = \max(\delta^{-1}, C_1(\delta,\Omega)) + \delta C_0$. Choosing $\delta = (2\beta)^{-1}$ shows that $Q_{-\beta}^\Omega[u] + (\beta C(\delta,\Omega) + \frac{1}{2})\|u\|_{L^2(\Omega)}^2 \ge \frac{1}{2}\|u\|_{H^1(\Omega)}^2$, while $Q_{-\beta}^\Omega[u] \le \|\nabla u\|_{L^2(\Omega)}^2$, establishing closedness, semiboundedness, and equivalence of the form norm with $\|\cdot\|_{H^1(\Omega)}$.
+Summing the two estimates and applying the IMS identity yields \eqref{eq:trace_eps} with $C(\delta,\Omega) := \max(\delta^{-1}, C_1(\delta,\Omega)) + \delta C_0$ (since $|\eta_1 u|^2 + |\eta_2 u|^2 = |u|^2$). Choosing $\delta = (2\beta)^{-1}$ shows that $Q_{-\beta}^\Omega[u] + (\beta C(\delta,\Omega) + \frac{1}{2})\|u\|_{L^2(\Omega)}^2 \ge \frac{1}{2}\|u\|_{H^1(\Omega)}^2$, while $Q_{-\beta}^\Omega[u] \le \|\nabla u\|_{L^2(\Omega)}^2$, establishing closedness, semiboundedness, and equivalence of the form norm with $\|\cdot\|_{H^1(\Omega)}$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:ess}]
@@ -356,7 +356,7 @@ Since $|\nu(x)| = 1$ for $\mathcal{H}^{n-1}$-a.e.\ $x \in \partial\Omega$, we ha
 \]
 so $I_\beta(\Omega) \ge 0$, and $I_\beta(\Omega) = 0$ if and only if $\nu(x) = -e_n$ for $\mathcal{H}^{n-1}$-a.e.\ $x \in \partial\Omega$.
 
-If $\Omega = \Rp$, then $\nu \equiv -e_n$ on $\partial\Rp$ and $I_\beta(\Rp) = 0$. Conversely, suppose $\nu(x) = -e_n$ for $\mathcal{H}^{n-1}$-a.e.\ $x \in \partial\Omega$. Since $\Omega$ has Lipschitz boundary and agrees with $\Rp$ outside $\overline{B_{R_0}}$, its indicator function $\mathbf{1}_\Omega$ belongs to $BV_{\mathrm{loc}}(\R^n)$, and by the Gauss-Green theorem~\cite{EvansGariepy2015} its distributional gradient is the vector Radon measure $D\mathbf{1}_\Omega = -\nu\,\mathcal{H}^{n-1}\lfloor_{\partial\Omega}$. Because $\nu_j = 0$ $\mathcal{H}^{n-1}$-a.e.\ on $\partial\Omega$ for every $j \in \{1,\dots,n-1\}$, we have $\partial_{x_j}\mathbf{1}_\Omega = 0$ in $\mathcal{D}'(\R^n)$ for all $1 \le j \le n-1$. Consequently, for every test function $\psi \in C_c^\infty(\R^n)$ and every $h' \in \R^{n-1}$, the translated indicator $\mathbf{1}_\Omega(\cdot + (h',0))$ equals $\mathbf{1}_\Omega$ in $\mathcal{D}'(\R^n)$. Choosing $|h'| > 2R_0$ and using \eqref{eq:local_def} shows that $\mathbf{1}_\Omega = \mathbf{1}_{\Rp}$ almost everywhere in $\R^n$. Since both $\Omega$ and $\Rp$ are open Lipschitz domains, every point of $\Omega$ has Lebesgue density $1$ in $\Omega$ and every point of $\R^n \setminus \overline{\Omega}$ has density $0$, while every point of $\partial\Omega$ has density $1/2$ in $\Omega$ (by local Lipschitz epigraph representation); the same holds for $\Rp$. Hence $\Omega = \Rp$.
+If $\Omega = \Rp$, then $\nu \equiv -e_n$ on $\partial\Rp$ and $I_\beta(\Rp) = 0$. Conversely, suppose $\nu(x) = -e_n$ for $\mathcal{H}^{n-1}$-a.e.\ $x \in \partial\Omega$. Since $\Omega$ has Lipschitz boundary and agrees with $\Rp$ outside $\overline{B_{R_0}}$, its indicator function $\mathbf{1}_\Omega$ belongs to $BV_{\mathrm{loc}}(\R^n)$, and by the Gauss-Green theorem~\cite{EvansGariepy2015} its distributional gradient is the vector Radon measure $D\mathbf{1}_\Omega = -\nu\,\mathcal{H}^{n-1}\lfloor_{\partial\Omega}$. Because $\nu_j = 0$ $\mathcal{H}^{n-1}$-a.e.\ on $\partial\Omega$ for every $j \in \{1,\dots,n-1\}$, we have $\partial_{x_j}\mathbf{1}_\Omega = 0$ in $\mathcal{D}'(\R^n)$ for all $1 \le j \le n-1$. Consequently, for every test function $\psi \in C_c^\infty(\R^n)$ and every $h' \in \R^{n-1}$, the translated indicator $\mathbf{1}_\Omega(\cdot + (h',0))$ equals $\mathbf{1}_\Omega$ in $\mathcal{D}'(\R^n)$. Choosing $|h'| > 2R_0$ and using \eqref{eq:local_def} shows that $\mathbf{1}_\Omega = \mathbf{1}_{\Rp}$ almost everywhere in $\R^n$. Since both $\Omega$ and $\Rp$ are open Lipschitz domains, every interior point $x \in \Omega$ has Lebesgue density $1$ in $\Omega$, every exterior point $x \in \R^n \setminus \overline{\Omega}$ has Lebesgue density $0$ in $\Omega$, and every boundary point $x \in \partial\Omega$ admits (by the local Lipschitz epigraph representation with Lipschitz constant $L$) both an interior truncated open circular cone of opening half-angle $\arctan(1/L)$ inside $\Omega$ and a congruent exterior cone inside $\R^n \setminus \overline{\Omega}$, so its upper and lower Lebesgue densities in $\Omega$ lie strictly in $(0,1)$. Therefore $\Omega$ coincides with the set of points of Lebesgue density $1$ of $\mathbf{1}_\Omega$, and the same holds for $\Rp$. Since $\mathbf{1}_\Omega = \mathbf{1}_{\Rp}$ a.e., we conclude $\Omega = \Rp$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:n23}]
@@ -579,11 +579,11 @@ Next introduce the gauge-transformed function $\tilde{c}(y') := e^{\beta f(y')} 
   &\quad \ge \frac{3 - R_M}{4 K_M} e^{-2\beta f_{\max}} \left( \int_{\R^{n-1}} |\nabla' \tilde{c}(y')|^2 \, dy'
     - \frac{32 K_M}{(3 - R_M)^2}\, \beta^2\, e^{2\beta \osc(f)} \int_{\R^{n-1}} s(y') |\tilde{c}(y')|^2 \, dy' \right). \label{eq:gauge_lb}
 \end{align}
-Since $n \ge 4$ ($d = n - 1 \ge 3$) and $\tilde{c} \in H^1(\R^{n-1})$, both the sharp Hardy inequality
+Since $n \ge 4$ ($d = n - 1 \ge 3$) and $\tilde{c} \in H^1(\R^{n-1})$, both the sharp Hardy inequality~\cite{Davies1995}
 \[
   \int_{\R^{n-1}} |\nabla' \tilde{c}(y')|^2 \, dy' \ge \frac{(n - 3)^2}{4} \int_{\R^{n-1}} \frac{|\tilde{c}(y')|^2}{|y'|^2}\, dy'
 \]
-and the sharp Aubin-Talenti Sobolev inequality combined with H\"older's inequality
+and the sharp Aubin-Talenti Sobolev inequality~\cite{Aubin1976,Talenti1976} combined with H\"older's inequality
 \[
   \int_{\R^{n-1}} s(y') |\tilde{c}(y')|^2 \, dy'
   \le \|s\|_{L^{(n-1)/2}(\R^{n-1})} \|\tilde{c}\|_{L^{2^*}(\R^{n-1})}^2
@@ -613,23 +613,47 @@ Next, $\osc(f) = \frac{1}{4}$, and by the degree-5 Taylor series of $e^{1/2}$ wi
   e^{2\osc(f)} = e^{1/2} \le \sum_{k=0}^5 \frac{(1/2)^k}{k!} + \frac{(1/2)^6}{6!}\cdot\frac{1}{1 - \frac{1}{14}}
   = \frac{6331}{3840} + \frac{7}{299520} = \frac{493825}{299520} < \frac{5}{3}.
 \]
-Finally, by the elementary identity $1 - 4t(1-t) = (1-2t)^2 \ge 0$, we have $t(1-t) \le \frac{1}{4}$ for all $t \in [0,1]$, whence
+We now separate dimensions $n \ge 5$ (via the Hardy criterion~\eqref{eq:hardy_crit}) and $n = 4$ (via the Sobolev criterion~\eqref{eq:sobolev_crit}; at $n = 4$ and $\varepsilon = 1/4$, the Hardy left-hand side equals $0.39245\dots > 1/4$, so the Sobolev route is genuinely required).
+
+\emph{Case $n \ge 5$ (Hardy route).} For $r = |y'| \in [0,1]$ and $t := r^2 \in [0,1]$, we have $r^2 |\nabla' \varphi_3(r)|^2 = 36\,r^4(1-r^2)^4 = 36\bigl(t(1-t)^2\bigr)^2$. The exact cubic factorization
 \[
-  \sup_{r \in [0,1]} r^2 |\nabla' \varphi_3(r)|^2
-  = \sup_{r \in [0,1]} 36\,r^4(1-r^2)^4
-  = \sup_{t \in [0,1]} 36\bigl(t(1-t)\bigr)^4
-  = 36 \cdot \left(\frac{1}{4}\right)^4 = \frac{9}{64}
+  4 - 27 t(1 - t)^2 = (3t - 1)^2(4 - 3t) \ge 0 \qquad \forall\, t \in [0,1]
 \]
-(attained at $t = 1/2$). Using $\sqrt{1 + \tau^2} - 1 \le \frac{1}{2}\tau^2$ gives
+proves $t(1-t)^2 \le \frac{4}{27}$ (attained at $t = 1/3$), and hence
 \[
-  \sup_{y' \in \R^{n-1}} |y'|^2 s(y') \le \frac{1}{2} \cdot \frac{1}{16} \cdot \frac{9}{64} = \frac{9}{2048}.
+  \sup_{r \in [0,1]} r^2 |\nabla' \varphi_3(r)|^2 = 36 \cdot \left(\frac{4}{27}\right)^2 = \frac{64}{81}.
 \]
-Multiplying the three rational bounds yields, for every $n \ge 4$,
+Using $\sqrt{1 + \tau^2} - 1 \le \frac{1}{2}\tau^2$ gives
+\[
+  \sup_{y' \in \R^{n-1}} |y'|^2 s(y') \le \frac{1}{2} \cdot \frac{1}{16} \cdot \frac{64}{81} = \frac{2}{81}.
+\]
+Multiplying the three rational bounds yields, for every $n \ge 5$,
 \[
   \frac{32 K_M}{(3 - R_M)^2}\, e^{2\osc(f)} \sup_{y' \in \R^{n-1}} |y'|^2 s(y')
-  < 11 \cdot \frac{5}{3} \cdot \frac{9}{2048} = \frac{165}{2048} < \frac{1}{4} \le \frac{(n - 3)^2}{4}.
+  < 11 \cdot \frac{5}{3} \cdot \frac{2}{81} = \frac{110}{243} < 1 \le \frac{(n - 3)^2}{4},
 \]
-Thus \eqref{eq:hardy_crit} holds strictly for every $n \ge 4$, and Theorem~\ref{thm:n4_refute} completes the proof.
+so \eqref{eq:hardy_crit} holds strictly for all $n \ge 5$.
+
+\emph{Case $n = 4$ (Sobolev route).} For $r = |y'| \in [0,1]$, $\sqrt{1 + \tau^2} - 1 \le \frac{1}{2}\tau^2$ gives $s(y') \le \frac{1}{2} \cdot \frac{1}{16} \cdot 36\,r^2(1-r^2)^4 = \frac{9}{8} r^2(1-r^2)^4$. Integrating in spherical coordinates on $\R^3$ with $t = r^2$ ($2r\,dr = dt$) yields
+\[
+  \int_{\R^3} s(y')^{3/2}\, dy'
+  \le \left(\frac{9}{8}\right)^{3/2} 4\pi \int_0^1 r^5 (1 - r^2)^6\, dr
+  = \left(\frac{9}{8}\right)^{3/2} 2\pi \int_0^1 t^2 (1 - t)^6\, dt
+  = \left(\frac{9}{8}\right)^{3/2} \frac{4\pi}{504},
+\]
+since $\int_0^1 t^2(1-t)^6\,dt = B(3,7) = \frac{2!\,6!}{9!} = \frac{1}{252}$. Taking the $2/3$ power gives $\|s\|_{L^{3/2}(\R^3)} \le \frac{9}{8}\bigl(\frac{\pi}{126}\bigr)^{2/3}$. Comparing directly with $S_3 = 3(\pi/2)^{4/3}$ from \eqref{eq:sobolev_const}, we obtain
+\[
+  \frac{\|s\|_{L^{3/2}(\R^3)}}{S_3}
+  \le \frac{\frac{9}{8}\bigl(\frac{\pi}{126}\bigr)^{2/3}}{3\bigl(\frac{\pi}{2}\bigr)^{4/3}}
+  = \frac{3}{8}\left(\frac{16}{126^2 \pi^2}\right)^{1/3}
+  = \frac{3}{8}\left(\frac{4}{3969\,\pi^2}\right)^{1/3}.
+\]
+Because $\pi > 3$ implies $\frac{4}{3969\,\pi^2} < \frac{4}{35721} < \frac{1}{8000} = (\frac{1}{20})^3$ (as $4 \cdot 8000 = 32000 < 35721$), taking cube roots gives $\|s\|_{L^{3/2}(\R^3)}/S_3 < \frac{3}{8} \cdot \frac{1}{20} = \frac{3}{160}$. Consequently,
+\[
+  \frac{32 K_M}{(3 - R_M)^2}\, e^{2\osc(f)} \frac{\|s\|_{L^{3/2}(\R^3)}}{S_3}
+  < 11 \cdot \frac{5}{3} \cdot \frac{3}{160} = \frac{11}{32} < 1,
+\]
+so \eqref{eq:sobolev_crit} holds strictly in $n = 4$. Applying Theorem~\ref{thm:n4_refute} completes the proof for all $n \ge 4$.
 \end{proof}
 
 \section{Strong-Coupling Existence in All Dimensions \texorpdfstring{$n \ge 4$}{n >= 4}}\label{sec:strong}
@@ -658,7 +682,7 @@ Hence $H \in C_c(\R^{n-1})$ integrates to $0$ and does not vanish identically, s
 
 Let $p_0 := (x_0', f(x_0')) \in \Sigma$ and choose a small neighborhood $U \subset \Sigma$ of $p_0$ on which $H(s) \ge H_0 := \frac{1}{2} H(p_0) > 0$. Because $\Sigma$ is $C^2$ and flat outside a compact set, its principal curvatures $\kappa_1(s), \dots, \kappa_{n-1}(s)$ are uniformly bounded by $\kappa_{\max} := \sup_{s,j} |\kappa_j(s)| < \infty$, and there exists a tubular radius $t_0 > 0$ with $t_0 \kappa_{\max} \le 1/2$ such that the normal exponential map $\Psi : U \times [0, t_0) \to \Omega_f$, $\Psi(s, t) := s + t \nu_{\mathrm{in}}(s)$, is a $C^1$ diffeomorphism onto an open collar $\mathcal{U} \subset \Omega_f$.
 
-In Fermi coordinates $(s, t)$, $d\Psi_{(s,t)}(v, \tau) = (I - t S_s) v + \tau \nu_{\mathrm{in}}(s)$, where $S_s = -d\nu_{\mathrm{in}}(s)$ is the Weingarten shape operator on $T_s\Sigma$ with eigenvalues $\kappa_1(s),\dots,\kappa_{n-1}(s)$ and trace $(n-1)H(s)$. Thus the Euclidean volume element is $dx = J(s,t)\,d\sigma(s)\,dt$ with Weyl Jacobian
+In Fermi coordinates $(s, t)$~\cite{Gray2004} (for $t_0 > 0$ sufficiently small, $\Psi(U \times (0, t_0)) \subset \Omega_f$ because $\Sigma$ is a $C^2$ graph whose inward unit normal has strictly positive vertical component), $d\Psi_{(s,t)}(v, \tau) = (I - t S_s) v + \tau \nu_{\mathrm{in}}(s)$, where $S_s = -d\nu_{\mathrm{in}}(s)$ is the Weingarten shape operator on $T_s\Sigma$ with eigenvalues $\kappa_1(s),\dots,\kappa_{n-1}(s)$ and trace $(n-1)H(s)$. Thus the Euclidean volume element is $dx = J(s,t)\,d\sigma(s)\,dt$ with Weyl Jacobian~\cite{Gray2004}
 \begin{equation}\label{eq:weyl_jac}
   J(s, t) := \prod_{j=1}^{n-1}\bigl(1 - t \kappa_j(s)\bigr) = 1 - (n-1)H(s) t + r(s, t),
 \end{equation}
@@ -839,16 +863,26 @@ Putting Regimes 1 and 2 together, for all $\varepsilon \in (0, \min(\varepsilon_
 \subsection{Proof of Proposition~\ref{prop:radial} and Theorem~\ref{thm:count}}
 
 \begin{proof}[Proof of Proposition~\ref{prop:radial}]
-\emph{Part (a).} Let $V(r) := \Delta'\varphi(r) \in L^\infty_c([0,\infty))$. Expanding any $w \in C_c^\infty(\R^d) \setminus \{0\}$ in orthonormal spherical harmonics $Y_{\ell,m}$ on $S^{d-1}$ as
+\emph{Part (a).} Let $V(r) := \Delta'\varphi(r) \in L^\infty_c([0,\infty))$ with $\supp(V) \subset B_R'$. Since $\varphi \not\equiv 0$ is compactly supported, $\int_{\R^d} V = 0$ and $\int_{\R^d} \varphi V = -\int_{\R^d} |\nabla'\varphi|^2 < 0$, so $V_+ \not\equiv 0$ and $\Lambda(\varphi) > 0$.
+
+We first establish that the supremum $\Lambda(\varphi)$ is attained on $\dot{H}^1(\R^d) \setminus \{0\}$. Take a maximizing sequence $(w_k)_{k \ge 1} \subset \dot{H}^1(\R^d)$ normalized by $\|\nabla' w_k\|_{L^2(\R^d)} = 1$. Since $d \ge 3$, the Sobolev embedding $\dot{H}^1(\R^d) \hookrightarrow L^{2^*}(\R^d)$ bounds $(w_k)$ in $L^2(B_R')$, hence in $H^1(B_R')$. Passing to a subsequence, $w_k \rightharpoonup w_*$ weakly in $\dot{H}^1(\R^d)$ and (by Rellich-Kondrachov compactness on $B_R'$) $w_k \to w_*$ strongly in $L^2(B_R')$. Because $V \in L^\infty(B_R')$ vanishes outside $B_R'$, we obtain $\int_{\R^d} V |w_*|^2\, dx' = \lim_{k \to \infty} \int_{\R^d} V |w_k|^2\, dx' = \Lambda(\varphi) > 0$, whence $w_* \ne 0$. By weak lower semicontinuity, $0 < \|\nabla' w_*\|_{L^2(\R^d)}^2 \le \liminf \|\nabla' w_k\|_{L^2(\R^d)}^2 = 1$, which implies
 \[
-  w(r\theta) = \sum_{\ell=0}^\infty \sum_m w_{\ell,m}(r) Y_{\ell,m}(\theta),
+  \Lambda(\varphi) \ge \frac{\int_{\R^d} V |w_*|^2\, dx'}{\|\nabla' w_*\|_{L^2(\R^d)}^2} \ge \Lambda(\varphi),
 \]
-we obtain
+so $\|\nabla' w_*\|_{L^2(\R^d)} = 1$ and $w_*$ attains the supremum.
+
+Now let $w_* \in \dot{H}^1(\R^d) \setminus \{0\}$ be any maximizer, and expand $w_*$ in orthonormal spherical harmonics $Y_{\ell,m}$ on $S^{d-1}$ as
+\[
+  w_*(r\theta) = \sum_{\ell=0}^\infty \sum_m w_{\ell,m}(r) Y_{\ell,m}(\theta).
+\]
+For each mode $(\ell, m)$, set
 \begin{align*}
-  \int_{\R^d} V(|x'|)|w(x')|^2\, dx' &= \sum_{\ell,m} \int_0^\infty V(r)|w_{\ell,m}(r)|^2 r^{d-1}\, dr, \\
-  \int_{\R^d} |\nabla' w(x')|^2\, dx' &= \sum_{\ell,m} \int_0^\infty \left(|w_{\ell,m}'(r)|^2 + \frac{\ell(\ell+d-2)}{r^2}|w_{\ell,m}(r)|^2\right) r^{d-1}\, dr.
+  N_{\ell,m} &:= \int_0^\infty V(r)|w_{\ell,m}(r)|^2 r^{d-1}\, dr, \\
+  D_{\ell,m} &:= \int_0^\infty \left(|w_{\ell,m}'(r)|^2 + \frac{\ell(\ell+d-2)}{r^2}|w_{\ell,m}(r)|^2\right) r^{d-1}\, dr,
 \end{align*}
-For every mode with $\ell \ge 1$ and $\int_0^\infty V|w_{\ell,m}|^2 r^{d-1} dr > 0$, the centrifugal term $\ell(\ell+d-2)r^{-2}|w_{\ell,m}|^2$ is strictly positive while the numerator is unchanged, so replacing $w_{\ell,m}(r)Y_{\ell,m}(\theta)$ by the radial function $w_{\ell,m}(r)Y_{0,0}$ strictly increases the Rayleigh quotient. By standard maximization of ratios of sums, the supremum $\Lambda(\varphi)$ equals the supremum over radial functions $w = w(r)$, and every extremizer must have $w_{\ell,m} \equiv 0$ for all $\ell \ge 1$.
+so that $\Lambda(\varphi) = (\sum_{\ell,m} N_{\ell,m}) / (\sum_{\ell,m} D_{\ell,m}) > 0$, with $D_{\ell,m} > 0$ whenever $w_{\ell,m} \not\equiv 0$.
+First, no nonzero mode can have $N_{\ell,m} \le 0$: otherwise removing that mode from $w_*$ would leave a nonzero function (since $\sum N_{\ell',m'} > 0$) with numerator $\ge \sum N_{\ell',m'} > 0$ and strictly smaller denominator, contradicting the maximality of $\Lambda(\varphi)$. Thus every nonzero mode satisfies $N_{\ell,m} > 0$, and hence $N_{\ell,m} / D_{\ell,m} \le \Lambda(\varphi)$ for all nonzero modes; summing implies $N_{\ell,m} = \Lambda(\varphi) D_{\ell,m}$ for every nonzero mode.
+Second, suppose for contradiction that some mode with $\ell \ge 1$ is nonzero. Then $\int_0^\infty \frac{\ell(\ell+d-2)}{r^2}|w_{\ell,m}(r)|^2 r^{d-1}\, dr > 0$, so the purely radial function $\tilde{w}(r\theta) := w_{\ell,m}(r) Y_{0,0}$ belongs to $\dot{H}^1(\R^d) \setminus \{0\}$ and has the same positive numerator $N_{\ell,m} > 0$ but strictly smaller Dirichlet energy $D_{\ell,m} - \int_0^\infty \frac{\ell(\ell+d-2)}{r^2}|w_{\ell,m}(r)|^2 r^{d-1}\, dr < D_{\ell,m}$. Hence the Rayleigh quotient of $\tilde{w}$ strictly exceeds $N_{\ell,m}/D_{\ell,m} = \Lambda(\varphi)$, a contradiction. Therefore $w_{\ell,m} \equiv 0$ for all $\ell \ge 1$, so every maximizer lies strictly in the radial ($\ell = 0$) sector.
 
 \emph{Part (b).} Direct evaluation of \eqref{eq:phi_pw} verifies $\varphi_{\mathrm{pw}}(1/2^-) = \varphi_{\mathrm{pw}}(1/2^+) = -5/24$, $\varphi_{\mathrm{pw}}'(1/2^-) = \varphi_{\mathrm{pw}}'(1/2^+) = 7/6$, and $\varphi_{\mathrm{pw}}(1) = \varphi_{\mathrm{pw}}'(1) = 0$, so $\varphi_{\mathrm{pw}} \in C_c^{1,1}(\R^3)$ with $\Delta'\varphi_{\mathrm{pw}} = 7\,\mathbf{1}_{[0,1/2)} - \mathbf{1}_{(1/2,1)}$ and $\int_0^1 r^2 \Delta'\varphi_{\mathrm{pw}}(r)\, dr = 0$.
 
@@ -895,18 +929,18 @@ $n = 8$ ($d = 7$) & $2.30686870$ & $29.80270343$ & $12.91912$ \\
 \end{tabular}
 \end{table}
 
-We further validated the full four-dimensional axisymmetric Robin Laplacian $-\Delta_{-\beta}^{\Omega_\varepsilon}$ directly in flattened cylindrical coordinates $(r, y_4) \in [0,\infty)^2$ by expanding the vertical profile $v(r, y_4) = e^{-\beta y_4}\sum_{k=0}^{K-1} u_k(r) L_k(2\beta y_4)$ in $K = 6$ orthonormal Laguerre modes (so the ground-state mode $k = 0$ is exact with zero vertical discretization error) paired with piecewise linear radial finite elements ($N_r = 48$) and exact exterior radial Dirichlet-to-Neumann coupling $R_{\max} \|u(R_{\max})\|^2$:
+We further validated the full four-dimensional axisymmetric Robin Laplacian $-\Delta_{-\beta}^{\Omega_\varepsilon}$ directly in flattened cylindrical coordinates $(r, y_4) \in [0,\infty)^2$ by expanding the vertical profile $v(r, y_4) = e^{-\beta y_4}\sum_{k=0}^{K-1} u_k(r) L_k(2\beta y_4)$ in $K = 6$ orthonormal Laguerre modes (so the ground-state mode $k = 0$ is exact with zero vertical discretization error) paired with piecewise linear radial finite elements ($N_r = 48$ on $[0, R_{\max}]$ with $R_{\max} = 3$) and the exterior boundary term $R_{\max} \|u(R_{\max})\|^2$, which is the exact harmonic radial Dirichlet-to-Neumann coupling for the $k = 0$ surface mode and a positive-energy boundary approximation for the evanescent $k \ge 1$ modes:
 \begin{itemize}[leftmargin=1.5em]
 \item At $\varepsilon = 1/4$ and $\beta = 1$ (Corollary~\ref{cor:universal_ce}), the shifted quadratic form $Q_{-1}^{\Omega} + \|\cdot\|^2$ is strictly positive definite for both signs (minimum discrete matrix eigenvalues $+6.6557 \times 10^{-3}$ outward and $+7.5944 \times 10^{-3}$ inward), confirming the total absence of bound states below $-1$.
-\item At $\varepsilon = 0.02$, the direct 4D PDE onset of the first negative eigenvalue occurs at $\varepsilon\beta_c = 0.971709$ (outward, within $0.08\%$ of $\kappa_*(\varphi_3) = 0.970910$) and $\varepsilon\beta_c = 2.986994$ (inward, within $0.29\%$ of $\kappa_*(-\varphi_3) = 2.978237$).
+\item At $\varepsilon = 0.02$, the direct 4D PDE onset of the first negative eigenvalue occurs at $\varepsilon\beta_c = 0.971709$ (outward, within $0.08\%$ of $\kappa_*(\varphi_3) = 0.970910$; doubling the radial truncation to $R_{\max} = 6$ with $N_r = 72$ gives $0.972651$, confirming insensitivity to the exterior boundary approximation) and $\varepsilon\beta_c = 2.986994$ (inward, within $0.29\%$ of $\kappa_*(-\varphi_3) = 2.978237$).
 \end{itemize}
 
 All computational and algebraic certificates are archived in the public MIT companion repository \url{https://github.com/lluiseriksson/robin-deformed-halfspace-dichotomy} under four independent verification layers:
 \begin{enumerate}[label=(\arabic*)]
-\item \emph{Zero-float exact rational certification} (\nolinkurl{verify/verify_zero_float.py}): AST-audited with $(0,0,0)$ float literals, float/math calls, and floating-point imports; certifies all Schur and weak-deformation polynomial identities, the complete rational inequality chain of Corollary~\ref{cor:universal_ce} ($\frac{165}{2048} < \frac{1}{4}$), the exact $C^{1,1}$ matching of $\varphi_{\mathrm{pw}}$, and exact rational interval enclosures of $\mu_{\mathrm{out}}$, $\mu_{\mathrm{in}}$, $\kappa_*(\pm\varphi_{\mathrm{pw}})$, and their ratio via Taylor series with certified Lagrange remainders.
-\item \emph{50-digit high-precision and 4D PDE certification} (\nolinkurl{verify/hp_check.py}): confirms all transcendental roots, the sharp 1D orthogonal-complement trace constant $2\beta$, the $n = 3$ radial logarithmic integral bound, and the exact counterexample LHS ($0.072332018251\dots < \frac{165}{2048}$) to 50 decimal digits in \texttt{mpmath}, plus the Laguerre-FEM 4D PDE validation above.
-\item \emph{Adversarial test suite} (\nolinkurl{tests/test_verification.py}, executed under \texttt{pytest -W error}): verifies all positive certificates together with negative controls testing the $m = 2\sqrt{2}$ Schur slope boundary, the vanishing of the Hardy constant at $n = 3$, the failure of Lemma~\ref{lem:1d_trace} without orthogonality $w \perp \phi_\beta$, the sign crossing of the 4D PDE across $\kappa_*$, and sign flips outside certified root brackets.
-\item \emph{Pure \texttt{Init}-only Lean 4.36.0 formalization} (files \nolinkurl{lean/RobinHalfSpaceDichotomy.lean} and \nolinkurl{lean/AuditAxioms.lean}): compiled with \texttt{-DwarningAsError=true}, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, and all 18 audited theorems strictly within axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$. To be completely transparent about scope, the Lean~4 development formally machine-checks the core algebraic, polynomial, Schur-complement, Bernstein, rational-chain, and dimensional-threshold theorems (Lemma~\ref{lem:schur} and the algebraic cores of Theorems~\ref{thm:n23}, \ref{thm:n4_refute}, \ref{thm:critical}, Corollary~\ref{cor:universal_ce}, and Proposition~\ref{prop:radial}), while the functional-analytic PDE steps (Weyl sequences, IMS localization, Rellich-Kondrachov compactness, Gauss-Green, Hardy/Sobolev inequalities, and Fermi coordinates) are proved analytically in Sections~\ref{sec:ess} through~\ref{sec:critical}.
+\item \emph{Zero-float exact rational certification} (\nolinkurl{verify/verify_zero_float.py}): AST-audited with $(0,0,0)$ float literals, float/math calls, and floating-point imports; certifies all Schur and weak-deformation polynomial identities, the exact cubic bound $\sup r^2|\nabla'\varphi_3|^2 = \frac{64}{81}$ directly from $r^2(6r(1-r^2)^2)^2$, the complete rational chains of Corollary~\ref{cor:universal_ce} ($\frac{11}{32} < 1$ via Sobolev in $n = 4$ using certified $\pi > 3$ from $\sin 3 > 0$, and $\frac{110}{243} < 1 \le \frac{(n-3)^2}{4}$ via Hardy in all $n \ge 5$), the exact $C^{1,1}$ matching of $\varphi_{\mathrm{pw}}$, and exact rational interval enclosures of $\mu_{\mathrm{out}}$, $\mu_{\mathrm{in}}$, $\kappa_*(\pm\varphi_{\mathrm{pw}})$, and their ratio via Taylor series with certified Lagrange remainders.
+\item \emph{50-digit high-precision and 4D PDE certification} (\nolinkurl{verify/hp_check.py}): confirms all transcendental roots, the sharp 1D orthogonal-complement trace constant $2\beta$, the $n = 3$ radial logarithmic integral bound, and first-principles 50-digit evaluations of the true Corollary~\ref{cor:universal_ce} functionals ($\sup r^2 s(r) = 0.023843412859\dots$, Hardy LHS $= 0.392451908061\dots < \frac{110}{243}$, $\|s\|_{L^{3/2}(\R^3)} = 0.092857584547\dots$, $S_3 = 5.477904089531\dots$, and $n = 4$ Sobolev LHS $= 1.528394296947\dots$, ratio $0.279010780759\dots < \frac{11}{32}$) in \texttt{mpmath}, plus the Laguerre-FEM 4D PDE validation above.
+\item \emph{Adversarial test suite} (\nolinkurl{tests/test_verification.py}, executed under \texttt{pytest -W error}): verifies all positive certificates together with negative controls testing the failure of the Hardy criterion at $n = 4, \varepsilon = 1/4$ versus success of the Sobolev criterion, the $m = 2\sqrt{2}$ Schur slope boundary, the vanishing of the Hardy constant at $n = 3$, the failure of Lemma~\ref{lem:1d_trace} without orthogonality $w \perp \phi_\beta$, the sign crossing of the 4D PDE across $\kappa_*$, and sign flips outside certified root brackets.
+\item \emph{Pure \texttt{Init}-only Lean 4.36.0 formalization} (files \nolinkurl{lean/RobinHalfSpaceDichotomy.lean} and \nolinkurl{lean/AuditAxioms.lean}): compiled with \texttt{-DwarningAsError=true}, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, and all 19 audited theorems strictly within axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$. To be completely transparent about scope, the Lean~4 development formally machine-checks the core algebraic, polynomial, Schur-complement, Bernstein, cubic-weighted-slope, rational-chain, and dimensional-threshold theorems (Lemma~\ref{lem:schur} and the algebraic cores of Theorems~\ref{thm:n23}, \ref{thm:n4_refute}, \ref{thm:critical}, Corollary~\ref{cor:universal_ce}, and Proposition~\ref{prop:radial}), while the functional-analytic PDE steps (Weyl sequences, IMS localization, Rellich-Kondrachov compactness, Gauss-Green, Hardy/Sobolev inequalities, and Fermi coordinates) are proved analytically in Sections~\ref{sec:ess} through~\ref{sec:critical}.
 \end{enumerate}
 
 \begin{thebibliography}{99}
@@ -920,6 +954,16 @@ American Institute of Mathematics Problem List, \url{http://aimpl.org/shapesurfa
 T.~Aubin,
 \emph{Probl\`emes isop\'erim\'etriques et espaces de Sobolev},
 J. Differential Geom. \textbf{11} (1976), 573-598.
+
+\bibitem{CFKS1987}
+H.~L.~Cycon, R.~G.~Froese, W.~Kirsch, and B.~Simon,
+\emph{Schr\"odinger Operators with Application to Quantum Mechanics and Global Geometry},
+Springer, Berlin, 1987.
+
+\bibitem{Davies1995}
+E.~B.~Davies,
+\emph{Spectral Theory and Differential Operators},
+Cambridge University Press, Cambridge, 1995.
 
 \bibitem{EvansGariepy2015}
 L.~C.~Evans and R.~F.~Gariepy,
@@ -935,6 +979,11 @@ J. Math. Phys. \textbf{59} (2018), 013501.
 P.~Exner and A.~Minakov,
 \emph{Curvature-induced bound states in Robin waveguides and their asymptotical properties},
 J. Math. Phys. \textbf{55} (2014), 122101.
+
+\bibitem{Gray2004}
+A.~Gray,
+\emph{Tubes},
+Second edition, Progress in Mathematics \textbf{221}, Birkh\"auser, Basel, 2004.
 
 \bibitem{Kato1995}
 T.~Kato,

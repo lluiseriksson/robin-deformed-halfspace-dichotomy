@@ -78,6 +78,6 @@ jobs:
                   bad = axioms - allowed
                   if bad:
                       sys.exit(f"Disallowed axioms {bad} in line: {line}")
-          assert count == 18, f"Expected 18 audited theorems, got {count}"
-          print(f"AXIOM_AUDIT_PASS ({count}/18 theorems strictly within {sorted(allowed)})")
+          assert count == 19, f"Expected 19 audited theorems, got {count}"
+          print(f"AXIOM_AUDIT_PASS ({count}/19 theorems strictly within {sorted(allowed)})")
           EOF

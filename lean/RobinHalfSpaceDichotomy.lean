@@ -600,18 +600,24 @@ theorem weak_def_remainder_bound (p q : Int) (hp : 0 <= p) (hle : 2 * p <= q) :
 
 /-! ### Theorem 7: Universal All-Dimension (n >= 4) Counterexample Certificates -/
 
-/-- Exact AM-GM identity `q^2 - 4*t*(q - t) = (q - 2*t)^2 >= 0`, certifying
-    `r^2*(1 - r^2) <= 1/4` and hence `sup r^2 |nabla phi_3|^2 <= 36*(1/4)^4 = 9/64`. -/
-theorem am_gm_quartic_identity (t q : Int) :
-    q * q - 4 * t * (q - t) = (q - 2 * t) * (q - 2 * t) ∧
-    4 * t * (q - t) <= q * q := by
-  let env : Nat -> Int | 0 => t | _ => q
-  have hid : q * q - 4 * t * (q - t) = (q - 2 * t) * (q - 2 * t) :=
+/-- Exact cubic factorization certifying `t * (1 - t)^2 <= 4 / 27` for ALL `t = p / q in [0, 1]`:
+    `4 * q^3 - 27 * p * (q - p)^2 = (3 * p - q)^2 * (4 * q - 3 * p) >= 0`.
+    Squaring yields `sup_{r in [0, 1]} r^2 * |nabla' phi_3(r)|^2 = 36 * (4/27)^2 = 64/81`
+    (attained at `r^2 = 1/3`). -/
+theorem cubic_weighted_slope_bound (p q : Int) (hp : 0 <= p) (hle : p <= q) :
+    4 * q * q * q - 27 * p * (q - p) * (q - p) =
+      (3 * p - q) * (3 * p - q) * (4 * q - 3 * p) ∧
+    27 * p * (q - p) * (q - p) <= 4 * q * q * q := by
+  let env : Nat -> Int | 0 => p | _ => q
+  have hid : 4 * q * q * q - 27 * p * (q - p) * (q - p) =
+      (3 * p - q) * (3 * p - q) * (4 * q - 3 * p) :=
     eq_of_toPoly_eq env
-      (V(1) * V(1) - C(4) * V(0) * (V(1) - V(0)))
-      ((V(1) - C(2) * V(0)) * (V(1) - C(2) * V(0)))
+      (C(4) * V(1) * V(1) * V(1) - C(27) * V(0) * (V(1) - V(0)) * (V(1) - V(0)))
+      ((C(3) * V(0) - V(1)) * (C(3) * V(0) - V(1)) * (C(4) * V(1) - C(3) * V(0)))
       rfl
-  have hsq : 0 <= (q - 2 * t) * (q - 2 * t) := int_sq_nonneg (q - 2 * t)
+  have hpos : 0 <= 4 * q - 3 * p := by omega
+  have hprod : 0 <= (3 * p - q) * (3 * p - q) * (4 * q - 3 * p) :=
+    Int.mul_nonneg (int_sq_nonneg (3 * p - q)) hpos
   exact ⟨hid, by omega⟩
 
 /-- Exact Bernstein-positivity proof that `36 * t * (1 - t)^4 <= 9216 / 3125`
@@ -693,18 +699,31 @@ theorem phi3_slope_max_bernstein (p q : Int) (hp : 0 <= p) (hle : p <= q) :
     Int.mul_nonneg (int_sq_nonneg (5 * p - q)) hpoly
   omega
 
-/-- Exact rational arithmetic chain certifying Corollary 3.2 in ALL dimensions `n >= 4`:
-    `165/2048 < 1/4 <= (n - 3)^2 / 4` for ALL `n >= 4`. -/
-theorem universal_counterexample_chain_all_n (n : Nat) (hn : 4 <= n) :
+/-- Exact rational arithmetic chain certifying Corollary 1.4 in dimension `n = 4`
+    via the Sobolev route (`pi > 3 => ||s||_{L^{3/2}} / S_3 < 3/160`,
+    hence `LHS / S_3 < 11 * (5/3) * (3/160) = 11/32 < 1`). -/
+theorem universal_counterexample_n4_sobolev :
     576 * 5 < 3125 ∧
     3701 * 100 < 3125 * 121 ∧
     3701 * 5 < 3125 * 6 ∧
     3840 < 11 * 361 ∧
     (6331 * 78 + 7) * 3 < 5 * 299520 ∧
-    165 * 4 < 2048 * ((n - 3) * (n - 3)) := by
-  refine ⟨by omega, by omega, by omega, by omega, by omega, ?_⟩
-  have h1 : 1 <= n - 3 := by omega
-  have h2 : 1 <= (n - 3) * (n - 3) := Nat.mul_le_mul h1 h1
+    16 * 3969 = 4 * 126 * 126 ∧
+    4 * 8000 < 3969 * 9 ∧
+    11 * 5 * 3 < 3 * 160 := by
+  exact ⟨by omega, by omega, by omega, by omega, by omega, by omega, by omega, by omega⟩
+
+/-- Exact rational arithmetic chain certifying Corollary 1.4 in ALL dimensions `n >= 5`
+    via the Hardy route (`sup |y'|^2 s <= (1/32)*(64/81) = 2/81`,
+    hence `LHS < 11 * (5/3) * (2/81) = 110/243 < 1 <= (n - 3)^2 / 4`). -/
+theorem universal_counterexample_n_ge_5_hardy (n : Nat) (hn : 5 <= n) :
+    36 * 16 * 81 = 64 * 729 ∧
+    11 * 5 * 2 = 110 ∧
+    3 * 81 = 243 ∧
+    110 * 4 < 243 * ((n - 3) * (n - 3)) := by
+  refine ⟨by omega, by omega, by omega, ?_⟩
+  have h1 : 2 <= n - 3 := by omega
+  have h2 : 4 <= (n - 3) * (n - 3) := Nat.mul_le_mul h1 h1
   omega
 
 /-! ### Theorem 8: Exact Dimensional Dichotomy & Slope Threshold Witnesses -/

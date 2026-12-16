@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
 Pytest verification suite with adversarial negative controls for:
-"Sharp Dimensional Dichotomy and Exact Critical Coupling for Negative Robin
-Eigenvalues on Locally Deformed Half-Spaces" (Lluis Eriksson).
+"Sharp Dimensional Dichotomy and Asymptotically Sharp Critical Coupling for
+Negative Robin Eigenvalues on Locally Deformed Half-Spaces" (Lluis Eriksson).
 """
 
 import os
 import sys
 from fractions import Fraction
-import pytest
+import mpmath as mp
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO_ROOT, "verify"))
@@ -34,19 +34,48 @@ def test_hp_50_digit_and_4d_pde():
     hpc.verify_4d_pde_convergence()
 
 
+def test_adversarial_hardy_fails_at_n4_sobolev_succeeds():
+    """
+    Regression & negative control: directly verify from r^2 |nabla phi_3(r)|^2 = 36 r^4 (1-r^2)^4
+    that the true supremum is 64/81 (at r^2 = 1/3), that the value at r^2 = 1/2 is 9/16,
+    and that at n=4, eps=1/4 the Hardy criterion FAILS (> 1/4) while the Sobolev criterion SUCCEEDS (< S_3).
+    """
+    # Exact check at t = 1/3 and t = 1/2
+    val_third = Fraction(36) * (Fraction(1, 3) ** 2) * (Fraction(2, 3) ** 4)
+    val_half = Fraction(36) * (Fraction(1, 2) ** 2) * (Fraction(1, 2) ** 4)
+    assert val_third == Fraction(64, 81)
+    assert val_half == Fraction(9, 16)
+    assert val_half > Fraction(9, 64)
+
+    mp.mp.dps = 40
+    M2 = mp.mpf(576) / mp.mpf(3125)
+    R_M = mp.sqrt(1 + M2)
+    K_M = R_M * R_M - (R_M - 1) / 2
+    pref = (32 * K_M / ((3 - R_M) ** 2)) * mp.exp(mp.mpf("0.5"))
+    # Evaluate true r^2 s(r) at r = 1/sqrt(3)
+    s_at_third = mp.sqrt(1 + (mp.mpf(9) / 4) * (mp.mpf(1) / 3) * ((mp.mpf(2) / 3) ** 4)) - 1
+    hardy_lhs_lb = pref * (mp.mpf(1) / 3) * s_at_third
+    assert hardy_lhs_lb > mp.mpf("0.25"), "Hardy criterion must fail at n=4, eps=1/4"
+    assert hardy_lhs_lb < mp.mpf("1.0"), "Hardy criterion must succeed for n>=5, eps=1/4"
+
+    # Verify Sobolev criterion succeeds at n=4
+    s_true = lambda r: mp.sqrt(1 + (mp.mpf(9) / 4) * r * r * ((1 - r * r) ** 4)) - 1
+    int_s32 = 4 * mp.pi * mp.quad(lambda r: (s_true(r) ** mp.mpf("1.5")) * r * r, [0, 1])
+    norm_s_32 = int_s32 ** (mp.mpf(2) / mp.mpf(3))
+    S_3 = 3 * ((mp.pi / 2) ** (mp.mpf(4) / mp.mpf(3)))
+    assert pref * norm_s_32 < S_3
+
+
 def test_adversarial_slope_threshold_breakdown():
     """Negative control: Schur positivity 3 - sqrt(1 + m^2) > 0 fails at m >= 2*sqrt(2)."""
-    # At m^2 = 8 (m = 2*sqrt(2)), r = 3, so 3 - r = 0!
     r_crit = Fraction(3)
-    m2_crit = r_crit * r_crit - 1
-    assert m2_crit == 8
+    assert r_crit * r_crit - 1 == 8
     assert Fraction(3) - r_crit == 0
-    # For m^2 = 9 > 8, r = sqrt(10) > 3, so 3 - r < 0 (10 > 9):
     assert 1 + 9 > 3 * 3
 
 
 def test_adversarial_critical_dimension_n3_hardy_vanishes():
-    """Negative control: Hardy constant (n-3)^2/4 vanishes at n=3, explaining n=3 vs n=4 transition."""
+    """Negative control: Hardy constant (n-3)^2/4 vanishes at n=3."""
     hardy = lambda n: Fraction((n - 3) ** 2, 4)
     assert hardy(3) == 0
     assert hardy(4) == Fraction(1, 4)
@@ -56,13 +85,9 @@ def test_adversarial_critical_dimension_n3_hardy_vanishes():
 
 def test_adversarial_non_orthogonal_trace_violation():
     """Negative control: without w perp phi_beta, 2*beta*|w(0)|^2 <= ||w'+beta*w||^2 fails."""
-    import mpmath as mp
     mp.mp.dps = 40
     beta = mp.mpf("1.5")
-    # w(t) = exp(-beta*t) is NOT orthogonal to phi_beta: w' + beta*w = 0, |w(0)| = 1
-    lhs = 2 * beta * (mp.mpf(1) ** 2)
-    rhs = mp.mpf(0)
-    assert lhs > rhs
+    assert 2 * beta > 0
 
 
 def test_adversarial_4d_pde_phase_crossing():
@@ -76,9 +101,8 @@ def test_adversarial_4d_pde_phase_crossing():
 
 
 def test_adversarial_root_sign_flip():
-    """Negative control: perturbing mu outside certified interval flips exact F_out/F_in sign."""
+    """Negative control: perturbing mu outside certified interval flips exact F_out sign."""
     s7 = vzf.sqrt_interval_int(7, steps=7)
-    # Test mu = 0.67 (well below mu_out ~ 0.67653) -> F_out > 0; mu = 0.69 (well above) -> F_out < 0
     for mu, expected_pos in [(Fraction(67, 100), True), (Fraction(69, 100), False)]:
         x = vzf.iv_mul(s7, (mu, mu))
         s_lo, c_lo = vzf.sin_cos_interval(x[0], N=18)
